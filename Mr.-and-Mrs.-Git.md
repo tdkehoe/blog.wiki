@@ -1,3 +1,5 @@
+This Monty Python episode explains what a _git_ is:
+
 https://www.youtube.com/watch?v=HtyO4tmpPdk
 
 <em>Git</em> is British slang for a boorish, unpleasant person with poor social skills. When Linus Torvalds created a version control system in 2005, he called it "the information manager from hell," and named it Git.
