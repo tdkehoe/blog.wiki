@@ -1,4 +1,4 @@
-Evan Moore told us how to Learn To Learn, a.k.a. <em>metacognition</em> (awareness and understanding of one's own thought processes).
+Evan Moore told us how to Learn To Learn. We also learned a new word: <em>metacognition</em> (awareness and understanding of one's own thought processes).
 
 <ol>
 	<li>Set the Stage. Clear the stage, e.g., no distractions or multi-tasking.</li>
