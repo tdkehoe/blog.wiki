@@ -5,24 +5,24 @@ When we think of CSS, we usually think about colors, fonts, etc. But there's ano
 The Domain Object Model (DOM) models a webpage as parent elements and descendant elements, or elements within elements. Each element translates into <em>rendering boxes</em> on the webpage. So a webpage displays boxes within boxes.
                                                           
 
-	&lt;body&gt;
+	<body>
 
-	&nbsp;&nbsp;&lt;header&gt;
-	&nbsp;&nbsp;&nbsp;&nbsp;&lt;nav&gt;
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ul&gt;
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;Home&lt;/li&gt;
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;Contact Us&lt;/li&gt;
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ul&gt;
-	&nbsp;&nbsp;&nbsp;&nbsp;&lt;/nav&gt;
-	&nbsp;&nbsp;&lt;/header&gt;
+	  <header>
+		<nav>
+		  <ul>
+			<li>Home</li>
+			<li>Contact Us</li>
+		  </ul>
+		</nav>
+	  </header>
 
-	&nbsp;&nbsp;&lt;main&gt;
-	&nbsp;&nbsp;&nbsp;&nbsp;&lt;article&gt;
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p>Lorem ipsum&lt;/p&gt;
-	&nbsp;&nbsp;&nbsp;&nbsp;&lt;/article&gt;
-	&nbsp;&nbsp;&nbsp;&nbsp;&lt;/main&gt;
+	  <main>
+		<article>
+		  <p>Lorem ipsum</p>
+		</article>
+		</main>
 
-	&lt;/body&gt;
+	</body>
 
 
 The body is the largest box, i.e., the browser window. The header is another box, the navigation bar is a box within the header, and the Home and Contact Us buttons are box in the navigation bar.
