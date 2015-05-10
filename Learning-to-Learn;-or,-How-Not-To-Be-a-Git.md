@@ -27,4 +27,4 @@ Evan Moore told us how to Learn To Learn. We also learned a new word: <em>metaco
 
 This reminds me of W. Edwards Deming's plan-do-check-act (PDCA) cycle. Plan what your learning objectives are, do (sit down and study), check what you learned, and act (ask questions or act on your knowledge).
 
-<em>Git</em> is British slang for a boorish, unpleasant person with poor social skills. My definition of a git will be a distracted, feckless person who doesn't ask questions.
+<em>Git</em> is British slang for a boorish, unpleasant person with poor social skills. My definition of a git will be a distracted, feckless person who doesn't ask questions. If I'm being a git, let me know!
