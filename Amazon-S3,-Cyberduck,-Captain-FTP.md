@@ -16,7 +16,7 @@ To connect to Amazon S3 you need three items:
 
 An Amazon S3 URL is in the form
 
-<code><em>bucket_name</em>.s3<em>-server_name</em>.amazonaws.com/<em>project_directory/index.html</em></code>
+<code>bucket_name.s3-server_name.amazonaws.com/project_directory/index.html</code>
 
 For example, to view my website, go to
 
@@ -32,12 +32,12 @@ Documentation for the CLI is at https://trac.cyberduck.io/wiki/help/en/howto/cli
 
 To upload to Amazon S3:
 
-<code>duck -u <em>access_key_ID</em> -p <em>secret_access_key</em> --upload s3://<em>bucket_name</em> ~/directory/subdirectory</code>
+<code>duck -u access_key_ID -p secret_access_key --upload s3://bucket_name ~/directory/subdirectory</code>
 
 My bucket_name is g8-websites/thomaskehoe.
 
 To see the contents of a bucket:
 
-<code>duck -u <em>access_key_ID</em> -p <em>secret_access_key</em> --upload s3://<em>bucket_name</em> -l</code>
+<code>duck -u access_key_ID -p secret_access_key --upload s3://bucket_name< -l</code>
 
 <h2>Captain FTP</h2>
