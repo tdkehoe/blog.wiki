@@ -43,13 +43,13 @@ By default browsers determine the height and width of elements by the content si
 
 	nav {
 
-	&nbsp;&nbsp;box-sizing: border-box;
+	  box-sizing: border-box;
 
-	}</code>
+	}
 
-	The three options for box-sizing are:
+The three options for box-sizing are:
 
-	<code>box-sizing: content-box;
+	box-sizing: content-box;
 
 	box-sizing: border-box;
 
@@ -80,11 +80,8 @@ The combined values are top, right, bottom, left. The mnemonic is TRouBLe.
 You may be able to avoid more headaches by using maximum or minimum heights and widths:
 
 	max-width: 50%;
-
 	min-width: 50%;
-
 	max-height: 50%;
-
 	min-height: 50%;
 
 <h3>Overflow Control</h3>
