@@ -18,7 +18,7 @@ Here's a JavaScript object:
 	  Ruby: 'phonebook'
 	}
 
-Wednesday afternoon we learned about <em>dispatch tables</em>, in which a function or method is stored in an hash table. Our assignment was to create a program in which you cal type 
+Wednesday afternoon we learned about <em>dispatch tables</em>, in which a function or method is stored in an hash table. Our assignment was to create a program in which you can type 
 
 	paragraph('Hello, World!')
 
