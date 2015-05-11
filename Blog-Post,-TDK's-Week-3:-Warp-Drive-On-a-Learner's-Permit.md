@@ -15,7 +15,7 @@ Here's a JavaScript object:
 	  OCaml: 'Hashtbl',
 	  OptimJ: 'phoneBook',
 	  PHP: 'phonebook',
-	  Ruby: 'phonebook',
+	  Ruby: 'phonebook'
 	}
 
 Wednesday afternoon we learned about <em>dispatch tables</em>, in which a function or method is stored in an hash table. Our assignment was to create a program in which you cal type 
