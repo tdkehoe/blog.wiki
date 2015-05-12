@@ -30,7 +30,9 @@ or
     var orcName = orcs['name'];
     console.log(orcName);
 
+#Create a JavaScript Array Inside a JavaScript Object
 
+var orcs([
 
   { name: 'Orgoth',
     strength: 9001,
@@ -43,3 +45,6 @@ or
   { name: 'Mark',
     strength: 543,
     weapons: ['Ax of Defense', 'Dagger', 'Sword' ] }
+
+  ]);
+
