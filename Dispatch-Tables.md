@@ -56,10 +56,7 @@ var orcs = [
 
 returns 'Bone ax'.
 
-
-
-
-##Create a JavaScript Array of JavaScript Objects
+##Create a JavaScript Array in a JavaScript Object in a JavaScript Array
 
 var orcs = [
 
@@ -76,3 +73,9 @@ var orcs = [
     weapons: ['Ax of Defense', 'Dagger', 'Sword' ] }
 
   ];
+
+##Access a JavaScript Array in a JavaScript Object in a JavaScript Array
+
+    console.log(orcs[0].weapons[0]);
+
+returns 'Bone ax'.
