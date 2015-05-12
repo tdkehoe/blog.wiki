@@ -16,19 +16,19 @@ A number is needed because arrays are numerical keys.
 
 #Access a JavaScript Object, Dot Notation
 
+    console.log(orcs.name);
+
     var orcName = orcs.name;
     console.log(orcName);
 
 Because object keys are unique no number is needed.
 
-
-
-
-    console.log(orcs.name());
-
 #Access a JavaScript Object, Square Bracket Notation
 
     console.log(orcs['name']);
+or
+    var orcName = orcs['name'];
+    console.log(orcName);
 
 
 
