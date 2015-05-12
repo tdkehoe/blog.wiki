@@ -1,20 +1,20 @@
-#Create a JavaScript Array
+##Create a JavaScript Array
 
     var orcs = ['Orgoth', 'Blaroguhh', 'Mark'];
 
-#Access a JavaScript Array
+##Access a JavaScript Array
 
     console.log(orcs[0]);
 
 A number is needed because arrays are numerical keys.
 
-#Create a JavaScript Object
+##Create a JavaScript Object
 
     var orcs = {name: 'Orgoth', 
             strength: '9001', 
               weapon: 'Bone ax'};
 
-#Access a JavaScript Object, Dot Notation
+##Access a JavaScript Object, Dot Notation
 
     console.log(orcs.name);
 
@@ -23,16 +23,16 @@ A number is needed because arrays are numerical keys.
 
 Because object keys are unique no number is needed.
 
-#Access a JavaScript Object, Square Bracket Notation
+##Access a JavaScript Object, Square Bracket Notation
 
     console.log(orcs['name']);
 or
     var orcName = orcs['name'];
     console.log(orcName);
 
-#Create a JavaScript Array Inside a JavaScript Object
+##Create a JavaScript Array of JavaScript Objects
 
-var orcs([
+var orcs = [
 
   { name: 'Orgoth',
     strength: 9001,
@@ -46,6 +46,8 @@ var orcs([
     strength: 543,
     weapons: ['Ax of Defense', 'Dagger', 'Sword' ] }
 
-  ]);
+  ];
 
-#Access a JavaScript Array Inside a JavaScript Object
+##Create a JavaScript Array of JavaScript Objects
+
+    console.log(orcs.weapons[0]);
