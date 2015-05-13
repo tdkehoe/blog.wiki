@@ -36,6 +36,10 @@ Because the positions are zero-based but length is 1-based.
             strength: '9001', 
               weapon: 'Bone ax'};
 
+Don't put quotes on the property (key) because properties are always strings. 
+
+Put quotes on the method (value) if it is a string.
+
 ##Access a JavaScript Object, Dot Notation
 
     console.log(orc.name);
