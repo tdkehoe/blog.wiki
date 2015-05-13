@@ -22,6 +22,10 @@ A number is needed because arrays are numerical keys.
 
 When there's no value in position 3, or
 
+    orc[length+1] = 'Fred';
+
+or
+
     push()
 
 #JavaScript Objects
@@ -99,3 +103,6 @@ var orcs = [
     console.log(orcs[0].weapons[0]);
 
 returns 'Bone ax'.
+
+
+Object.getOwnPropertyNames
