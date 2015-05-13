@@ -1,14 +1,24 @@
-##Create a JavaScript Array
+#JavaScript Arrays
+
+##Create an Array
 
     var orcs = ['Orgoth', 'Blaroguhh', 'Mark'];
 
-##Access a JavaScript Array
+##Access an Array
 
     console.log(orcs[0]);
+or
+    console.log = ['Orgoth', 'Blaroguhh', 'Mark'] [0];
 
 A number is needed because arrays are numerical keys.
 
-##Create a JavaScript Object
+##Change a Value In an Array
+
+orc[1] = 'strawberry';
+
+#JavaScript Objects
+
+##Create an Object
 
     var orc = {name: 'Orgoth', 
             strength: '9001', 
@@ -32,7 +42,9 @@ or
 
 returns 'Orgoth'.
 
-##Create a JavaScript Array of JavaScript Objects
+#JavaScript Array of JavaScript Objects
+
+##Create an Array of Objects
 
 var orcs = [
 
