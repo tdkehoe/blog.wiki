@@ -14,7 +14,15 @@ A number is needed because arrays are numerical keys.
 
 ##Change a Value In an Array
 
-orc[1] = 'strawberry';
+    orc[1] = 'strawberry';
+
+##Add a Value To an Array
+
+    orc[3] = 'Fred';
+
+When there's no value in position 3, or
+
+    push()
 
 #JavaScript Objects
 
