@@ -22,9 +22,9 @@ A number is needed because arrays are numerical keys.
 
 When there's no value in position 3, or
 
-    orc[length+1] = 'Fred';
+    orc[length] = 'Fred';
 
-or
+Because the positions are zero-based but length is 1-based.
 
     push()
 
