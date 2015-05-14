@@ -43,3 +43,5 @@ That's how we get values into a function. But my classmate Jenny Knuth says, "Wh
 _return_ activates when the function finishes running. We can tell _return_ to output a value. In this case, an array is returned and before it's returned the method _join('')_ runs to concatenate the array. 
 
 Where does _return_ send its values? It replaces _makeAcronym("My aunt Sally")_, i.e., the called function. Remember that a called function includes parentheses, i.e., _function()_. In other words, _function()_ is replaced by the returned value, and you don't have to think about what was in the parentheses, because the parentheses are part of the function.
+
+The join() method replaces the array with a concatenated string, so the output is _MAS_.
