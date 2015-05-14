@@ -18,8 +18,10 @@ The following code takes a string ("My aunt Sally") and returns an acronym ("MAS
 
     console.log(makeAcronym("My aunt Sally"));
 
-Everything in code is symbolizing something else. The program starts at the last line. It says to print ("console.log") something. It's not saying to print "makeAcronym("My aunt Sally")":
+The program starts at the last line. It says to print ("console.log") something. It's not saying to print "makeAcronym("My aunt Sally")":
 
     console.log("makeAcronym("My aunt Sally")");
 
 It's saying to run the function _makeAcronym_ using the parameter (argument) _"My aunt Sally"_.
+
+_**Everything in code is symbolizing something else.**_ _makeAcronym_ is replaced by the block of code between the curly brackets, in the function _makeAcronym_. The function is looking for an argument to replace _stringToSplit_, and finds the argument _"My aunt Sally"_.
