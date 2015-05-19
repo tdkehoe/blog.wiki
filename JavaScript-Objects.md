@@ -20,7 +20,7 @@ Properties (keys) must be unique. Creating a second property (key) with the same
 Objects can be created in four ways. First, decide whether you want to:
 
 * Create the object, then add the properties (keys) and methods (values).
-* Create the object at the same time as he properties (keys) and methods (values).
+* Create the object at the same time as the properties (keys) and methods (values).
 
 Next, decide whether you want to use:
 
