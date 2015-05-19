@@ -31,8 +31,16 @@ Next, decide whether you want to use:
 
     var hotel = {} //Curly braces!
     
-    hotel.name = 
+    hotel.name = 'Quay';
+    hotel.rooms = 40;
+    hotel.booked = 25;
 
+### Object With Properties and Methods; Literal Notation
 
+    var hotel = {
+      name: 'Quay',
+      rooms: 40,
+      booked: 25
+    };
 
 
