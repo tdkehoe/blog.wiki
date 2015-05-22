@@ -25,4 +25,10 @@ The program starts by creating an array with 24 stalls. If a cow is in a stall, 
 
 The program then creates a global variable for the number of cows. It's global because it will be used at the end of the program to tell us how many cows he has.
 
-Next the program creates a function expression, naming the function variable _countCows_.
+Next the program creates a function expression, naming the function variable _countCows_. The function is very simple. It checks if there's a cow in a stall, and if so, increments the number of cows.
+
+Now the program puts it all together. The array _myHerd_ is given the method _forEach_, which runs the function on each item in the array. The function it runs is _countCows_.
+
+Lastly console.log prints out the number of cows.
+
+    My herd has 17 cows.
