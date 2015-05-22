@@ -41,11 +41,11 @@ This will print:
 
 This is because _forEach_ always returns _undefined_.
 
-This also doesn't work:
+Note also that the local variable _numCows_ (the output) was accessible from outside the function.
 
-    var countCows = function(cow) {
-      var numCows = 0;
-      if (cow === true) {
-          numCows++;
-        }
-    };
+Note also that this also works:
+
+    console.log('My herd has ' + numCows + ' cows.');
+    myHerd.forEach(countCows);
+
+I have no idea why _numCows_ is 17 instead of 0 **before** _forEach_ runs.
