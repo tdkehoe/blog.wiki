@@ -1,0 +1,1 @@
+Variables are like politicians: their values change every time they turn around.
