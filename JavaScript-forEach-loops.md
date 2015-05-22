@@ -1,0 +1,28 @@
+My dad's cousin was a dairy farmer in Wisconsin. His barn had 24 milking stalls. Every morning and every evening he opened the gate from the pasture to the barn, and his well-trained cows walked into their stalls. Each cow knew which stall was hers. All he had to do was walk from stall to stall putting the milking machines onto each cow.
+
+He notices one day that some stalls are empty. He wants to know how many cows he has. Rather then count his cows, he writes a JavaScript program to tell him how many cows he has:
+
+    var myHerd = [true,  true,  true,  false,
+      true,  true,  true,  true ,
+      true,  false, true,  false,
+      true,  false, false, true ,
+      true,  true,  true,  true ,
+      false, false, true,  true];
+
+    var numCows = 0;
+
+    var countCows = function(cow) {
+      if (cow === true) {
+          numCows++;
+        }
+    }
+
+    myHerd.forEach(countCows);
+
+    console.log('My herd has ' + numCows + ' cows.');
+
+The program starts by creating an array with 24 stalls. If a cow is in a stall, the value is _true_. An empty stall has a value of _false_. 
+
+The program then creates a global variable for the number of cows. It's global because it will be used at the end of the program to tell us how many cows he has.
+
+Next the program creates a function expression, naming the function variable _countCows_.
