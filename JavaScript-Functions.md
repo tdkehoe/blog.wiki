@@ -49,4 +49,4 @@ Function expressions can be _self-invoking_, such as when the webpage loads the 
         alert("hello!");
     })();
 
-That looks like a function declaration but the two sets of parentheses (the first pair around the function, the second pair after the first pair).
+That looks like a function declaration but there are two sets of parentheses (the first pair around the function, the second pair after the first pair).
