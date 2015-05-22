@@ -12,7 +12,6 @@ He notices one day that some stalls are empty. He wants to know how many cows he
     var numCows = 0;
 
     var countCows = function(cow) {
-
       if (cow === true) {
           numCows++;
         }
