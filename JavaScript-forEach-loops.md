@@ -9,9 +9,9 @@ He notices one day that some stalls are empty. He wants to know how many cows he
       true,  true,  true,  true ,
       false, false, true,  true];
 
-    var numCows = 0;
-
     var countCows = function(cow) {
+      var numCows = 0;
+      
       if (cow === true) {
           numCows++;
         }
@@ -23,12 +23,29 @@ He notices one day that some stalls are empty. He wants to know how many cows he
 
 The program starts by creating an array with 24 stalls. If a cow is in a stall, the value is _true_. An empty stall has a value of _false_. 
 
-The program then creates a global variable for the number of cows. It's global because it will be used at the end of the program to tell us how many cows he has.
-
-Next the program creates a function expression, naming the function variable _countCows_. The function is very simple. It checks if there's a cow in a stall, and if so, increments the number of cows.
+Next the program creates a function expression, naming the function variable _countCows_. The function is very simple. It creates a local variable for the number of cows. Then it checks if there's a cow in a stall, and if so, increments the number of cows.
 
 Now the program puts it all together. The array _myHerd_ is given the method _forEach_, which runs the function on each item in the array. The function it runs is _countCows_.
 
 Lastly console.log prints out the number of cows.
 
     My herd has 17 cows.
+
+Easy, huh? The syntax for _forEach_ is nice and clear. But this doesn't work:
+
+    console.log('My herd has ' + myHerd.forEach(countCows) + ' cows.');
+
+This will print:
+
+    My herd has undefined cows.
+
+This is because _forEach_ always returns _undefined_.
+
+This also doesn't work:
+
+    var countCows = function(cow) {
+      var numCows = 0;
+      if (cow === true) {
+          numCows++;
+        }
+    };
