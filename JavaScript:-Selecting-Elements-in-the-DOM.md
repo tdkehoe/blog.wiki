@@ -17,3 +17,18 @@ This is for elements that have a NameSpace. (What is a NameSpace?)
 Document.getElementById()
 
 You can only get an element by ID from the document (not from any other element).
+
+JavaScript has eight methods to get elements from the DOM of an HTML webpage:
+
+Document.getElementById()
+Document.getElementsByClassName()
+Document.getElementsByName()
+Document.getElementsByTagName()
+Document.getElementsByTagNameNS()
+
+Element.getElementsByClassName()
+Element.getElementsByTagName()
+Element.getElementsByTagNameNS()
+
+
+
