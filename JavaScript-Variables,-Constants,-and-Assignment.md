@@ -10,8 +10,6 @@ Variables can be created in three ways, depending on whether you want a local va
 
 #Variable Assignment
 
-JavaScript variable keyword vs identifier
-
 Describe in precise terms what’s happening with variable assignment using “var keyword”, “identifier”, “value”, “assign” etc…
 
 #Variable Hoisting
@@ -23,3 +21,11 @@ Functions can access variables that are declared later in the program. This is c
 _const prefix = '212';_ declares a constant.
 
 _let_, _var_, and _const_ are _keywords_.
+
+A variable's _identifier_ is its name.
+
+A variable's _value_ is its value.
+
+#Assignment Operators
+
+Variables use a single equals sign _=_ to assignment a _value_ to an _identifier_.
