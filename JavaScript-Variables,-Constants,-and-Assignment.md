@@ -17,3 +17,9 @@ Describe in precise terms what’s happening with variable assignment using “v
 #Variable Hoisting
 
 Functions can access variables that are declared later in the program. This is called _variable hoisting_.
+
+#Constants
+
+_const prefix = '212';_ declares a constant.
+
+_let_, _var_, and _const_ are _keywords_.
