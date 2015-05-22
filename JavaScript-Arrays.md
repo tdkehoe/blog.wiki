@@ -20,3 +20,9 @@ new Array(element0, element1[, ...[, elementN]])
 
     push() //Adds one or more items to the end of array and returns number of items in it
     unshift()
+
+###splice() to Remove and Add Elements To an Array
+
+    arr.splice()
+
+This method enables removing and/or adding one or more elements to an array in a single command.
