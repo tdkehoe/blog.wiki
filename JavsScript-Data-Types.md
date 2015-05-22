@@ -14,4 +14,6 @@ JavaScript is a dynamically typed language. This means that JavaScript will usua
 * _parseInt('380px')_ returns the number _380_.
 * _parseFloat('pi is 3.141592653589793')_ returns _3.141592653589793_.
 
+You can specify the number system with a _radix parameter_.
+
 
