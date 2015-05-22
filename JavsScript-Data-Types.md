@@ -16,4 +16,6 @@ JavaScript is a dynamically typed language. This means that JavaScript will usua
 
 You can specify the number system with a _radix parameter_.
 
+_toString()_ converts a value into a string.
+
 
