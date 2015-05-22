@@ -15,7 +15,7 @@ He notices one day that some stalls are empty. He wants to know how many cows he
       if (cow === true) {
           numCows++;
         }
-    }
+    };
 
     myHerd.forEach(countCows);
 
