@@ -41,3 +41,23 @@ This will print:
     My herd has undefined cows.
 
 This is because _forEach_ always returns _undefined_.
+
+#Alternative Implementation
+
+    var myHerd = [true,  true,  true,  false,
+      true,  true,  true,  true ,
+      true,  false, true,  false,
+      true,  false, false, true ,
+      true,  true,  true,  true ,
+      false, false, true,  true];
+
+    var numCows = 0;
+
+    myHerd.forEach(function(cow) {
+        if (cow === true) {
+            numCows++;
+          }
+    });
+
+    console.log('My herd has ' + numCows + ' cows.');
+
