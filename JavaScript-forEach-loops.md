@@ -9,21 +9,23 @@ He notices one day that some stalls are empty. He wants to know how many cows he
       true,  true,  true,  true ,
       false, false, true,  true];
 
+    var numCows = 0;
+
     var countCows = function(cow) {
-      var numCows = 0;
-      
+
       if (cow === true) {
           numCows++;
         }
     };
 
     myHerd.forEach(countCows);
-
     console.log('My herd has ' + numCows + ' cows.');
 
 The program starts by creating an array with 24 stalls. If a cow is in a stall, the value is _true_. An empty stall has a value of _false_. 
 
-Next the program creates a function expression, naming the function variable _countCows_. The function is very simple. It creates a local variable for the number of cows. Then it checks if there's a cow in a stall, and if so, increments the number of cows.
+The program then creates a global variable _numCows_. This needs to be a global variable to be accessible by _console.log_. Watch out for the Chrome Dev Tools cache remembering variables. (How do you clear the cache?)
+
+Next the program creates a function expression, naming the function variable _countCows_. The function is very simple. Then it checks if there's a cow in a stall, and if so, increments the number of cows.
 
 Now the program puts it all together. The array _myHerd_ is given the method _forEach_, which runs the function on each item in the array. The function it runs is _countCows_.
 
@@ -40,12 +42,3 @@ This will print:
     My herd has undefined cows.
 
 This is because _forEach_ always returns _undefined_.
-
-Note also that the local variable _numCows_ (the output) was accessible from outside the function.
-
-Note also that this also works:
-
-    console.log('My herd has ' + numCows + ' cows.');
-    myHerd.forEach(countCows);
-
-I have no idea why _numCows_ is 17 instead of 0 **before** _forEach_ runs.
