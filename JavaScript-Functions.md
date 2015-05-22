@@ -2,6 +2,30 @@
 
 Functions can either be a variable or a part of a variable. The former is a _declaration_, the latter is an _expression_.
 
+Function declaration:
+
+    function bar() {
+        return 3;
+    }
+
+Function expressions can be _named_, _anonymous_, or _self-invoking_:
+
+    //anonymous function expression
+    var a = function() {
+        return 3;
+    }
+ 
+    //named function expression
+    var a = function bar() {
+        return 3;
+    }
+ 
+    //self invoking function expression
+    (function sayHello() {
+        alert("hello!");
+    })();
+
+
 If you declare a function as a variable, you **don't** use the keyword _var_. The keyword _var_ creates a function expression, i.e., the function is part of the variable.
 
 Function declarations are hoisted, i.e., available in a program before the function is declared.
