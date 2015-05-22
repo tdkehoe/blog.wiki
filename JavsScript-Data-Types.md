@@ -5,5 +5,6 @@ JavaScript has five primitive data types:
 * _boolean_: true or false.
 * _null_: no value.
 * _undefined_: unspecified data type.
+* _symbol_: a new data type whose instances are unique and immutable.
 
 
