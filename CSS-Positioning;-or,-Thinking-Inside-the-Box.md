@@ -118,7 +118,13 @@ and the list items will line up one after the other horizontally.
 
 <h3>Display: none</h3>
 
-<code>display: none;</code> removes an element from the webpage and doesn't leave an empty space. In contrast you leave an empty space with <code>opacity: 0</code> (and bring it back with <code>opacity: 1</code>).
+<code>display: none;</code> removes an element from the webpage and doesn't leave an empty space. In contrast you leave an empty space with <code>opacity: 0</code> (and bring it back with <code>opacity: 1</code>). Another option is 
+
+    visibility: visible;
+    visibility: hidden;
+    visibility: collapse;
+
+    visibility: inherit;
 
 <h3>Display: inline-block</h3>
 
