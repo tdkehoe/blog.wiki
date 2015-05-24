@@ -126,6 +126,8 @@ and the list items will line up one after the other horizontally.
 
     visibility: inherit;
 
+Visibility switches off visible text but leaves instructions for screen readers for blind users.
+
 <h3>Display: inline-block</h3>
 
 <code>display: inline-block;</code> generates an element box with height as well as width that lines up like ducklings. This would be a better choice for a horizontal navigation bar than <code>display: inline;</code>
