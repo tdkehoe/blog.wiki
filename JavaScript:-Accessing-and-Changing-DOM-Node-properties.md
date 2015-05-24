@@ -28,13 +28,13 @@ and have it magically transformed into
 
 That would both save typing and reduce errors.
 
-1 Define a function called $ that takes one string as an argument. The one string can be a simple CSS selector (class, id, or element).
+1. Define a function called $ that takes one string as an argument. The one string can be a simple CSS selector (class, id, or element).
 
-2 The function should determine if the selector is a class, id, or element selector.
+2. The function should determine if the selector is a class, id, or element selector.
 
-3 The function should run either getElementsByClassName, getElementById, or getElementsByTagName (as appropriate).
+3. The function should run either getElementsByClassName, getElementById, or getElementsByTagName (as appropriate).
 
-4 Then the function should return.
+4. Then the function should return.
 
 The webpage should display the funky colored squares.
 
