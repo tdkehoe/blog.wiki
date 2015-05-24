@@ -6,7 +6,7 @@ A "node" is a point where branching occurs, the node being the central or connec
 
 The DOM is a convention for representing HTML documents as a tree with branching elements. Each element in the DOM is a DOM node. Each DOM node is an object with a collection of properties.
 
-We can set CSS styles from JavaScript by accessing DOM nodes and changing the properties associated with the DOM node. For example, to set the <h1> header text color as red and change "Hello" to "These squares are funky", we could code:
+We can set CSS styles from JavaScript by accessing DOM nodes and changing the properties associated with the DOM node. For example, to set the header text color as red and change "Hello" to "These squares are funky", we could code:
 
 	var h1 = document.getElementsByTagName("h1");
 	  h1[0].style.color = "red";
