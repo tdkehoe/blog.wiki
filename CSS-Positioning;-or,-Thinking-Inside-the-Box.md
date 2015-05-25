@@ -226,8 +226,10 @@ uses :before and :after pseudo-elements to fix the problem once.
 
 _Inline-block_ and _float_ are two ways to do CSS layout. There's something of a holy war between the two camps. Don't mix the two styles.
 
-** Inline-block leaves a space (one em) between blocks.
-** Float doesn't leaves a space.
+<ul>
+<li>Inline-block leaves a space (one em) between blocks.</li>
+<li>Float doesn't leaves a space.</li>
+</ul>
 
 <h2>The Flexbox Model</h2>
 
