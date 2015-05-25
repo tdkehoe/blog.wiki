@@ -98,9 +98,9 @@ If your content overflows your box, you can specify how the overflow is handled:
 
 <h2>Display: Inline, Block, and Inline-Blocks</h2>
 
-CSS has two types of boxes: <em>inline</em> and <em>block</em>. Inline elements include most text formatting, such as <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code>. Also <code>&lt;span&gt;</code> and <code>&ltam&gt;</code> are inline. These boxes line up one after the other on a line, like ducklings. They don't break onto the next line. You can add space to increase width but you can't add space to increase height.
+CSS has two types of boxes: <em>inline</em> and <em>block</em>. Inline elements include most text formatting, such as <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code>. Also <code>&lt;span&gt;</code> and <code>&ltam&gt;</code> are inline. These boxes line up one after the other on a line, like ducklings. They don't break onto the next line. You can add space to increase width but you can't add space to increase height. Inline elements are as wide as their content.
 
-Block elements break the line. Examples include <code>&lt;h1&gt;</code>,<code>&lt;p&gt;</code>, <code>&lt;div&gt;</code>, and <code>&lt;li&gt;</code>. You can add space for height and width. Blocks stack on top of (actually, below) each other, unless you do some CSS magic.
+Block elements break the line. Examples include <code>&lt;h1&gt;</code>,<code>&lt;p&gt;</code>, <code>&lt;div&gt;</code>, and <code>&lt;li&gt;</code>. You can add space for height and width. Blocks stack on top of (actually, below) each other, unless you do some CSS magic. Block elements are as wide as their containers.
 
 Images have attributes of both inline and block. Images don't break the line, but you can specify the height.
 
