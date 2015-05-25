@@ -40,9 +40,9 @@ This selects everything and creates virtual first and last children of every ele
 
 This is sort like the Rolling Stones song <em>Some Girls</em>:
 
-<blockquote>French girls they want Cartier
-Italian girls want cars
-American girls want everything in the world
+<blockquote>French girls they want Cartier<br>
+Italian girls want cars<br>
+American girls want everything in the world<br>
 You can possibly imagine</blockquote>
 
 Translated to CSS:
