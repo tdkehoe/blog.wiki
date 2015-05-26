@@ -227,8 +227,8 @@ uses :before and :after pseudo-elements to fix the problem once.
 _Inline-block_ and _float_ are two ways to do CSS layout. There's something of a holy war between the two camps. Don't mix the two styles.
 
 <ul>
-<li>Inline-block leaves a space (one em) between blocks.</li>
-<li>Float doesn't leaves a space.</li>
+<li>Inline-block leaves a space (one em) between blocks. Solutions include setting the body font size as 0 and setting descendant font sizes bigger. Other solutions include comments. </li>
+<li>Float doesn't leaves a space. Float problems include collapsing borders, clearing. Use clearfix with floats.</li>
 </ul>
 
 <h2>The Flexbox Model</h2>
