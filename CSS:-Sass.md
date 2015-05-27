@@ -14,7 +14,7 @@ Make a new directory, change into the new directory, then initialize Sass:
 
     node-sass style.scss style.css -w
 
-This creates a file _style.scss_ in your directory. _style.css_ is *not* yet created. To create _style.css_, open _style.scss_ type anything, and save. _style.css_ should then be created.
+This creates a file _style.scss_ in your directory. _style.css_ is **not** yet created. To create _style.css_, open _style.scss_ type anything, and save. _style.css_ should then be created.
 
 Write your CSS in _style.scss_. Don't make any changes in _style.css_.
 
