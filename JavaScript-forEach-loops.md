@@ -66,3 +66,30 @@ This is because _forEach_ always returns _undefined_.
 Note that the two nested functions. The second (nested) function is needed to specify the function that the forEach runs. The _return value_ is outside the inner function.
 
 A new variable _cows_ is declared to run the function, then is used in the printout. This variable isn't necessary but somehow makes the code more reliable.
+
+##Another forEach Loop In a Function
+
+This program inputs two arrays and outputs one object, with one array the properties (keys) and the second array the methods (values) of the object.
+
+    var array1 = [ "cat", "dog", "fish" ],
+        array2 = [ "lion", "pointer", "trout" ],
+      myObject = {};
+
+    var animalMatch = function(array1, array2) {
+
+        array1.forEach(function(ele, index) {
+
+          myObject[ele] = array2[index];
+
+        });
+        return myObject;
+    };
+
+    animalMatch(array1, array2);
+    console.log(myObject);
+
+The forEach method is attached to array1 but not array2.
+
+What doesn't work is _myObject.array1[index] = array2[index];_. This doesn't work because it's accessing _'cat'_ instead of _cat_. [?]
+
+_myObject.ele = array2[index];_ also doesn't work.
