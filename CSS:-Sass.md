@@ -49,6 +49,14 @@ Mixins and imports are the same thing (partials), except that imports are a sepa
 
 In JavaScript a mixin is similar to a function but not the same.
 
-    @mixin myMixin {
+A mixin combines a partial (@) and a variable ($).
+
+    @mixin myMixin($argument) {
       _CSS here_
     }
+
+Don't put selectors (e.g., h1) in a mixin. Just put in properties.
+
+Multiple parameters can be used:
+
+    @mixin myMixin($border-top, $border-right, $border-bottom, $border-left) {
