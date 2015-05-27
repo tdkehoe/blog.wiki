@@ -66,3 +66,7 @@ Multiple parameters can be used:
     @mixin myMixin($border-top, $border-right, $border-bottom, $border-left) {
 
 Variables can be local (inside the mixin) or global (declared outside the mixin).
+
+Mixins can have defaults. Then if you don't pass a value, it fills in the default. Good for multiple arguments:
+
+    @mixin myMixin($border-top: 10px, $border-right: 10px, $border-bottom: 10px, $border-left: 10px) {
