@@ -48,3 +48,7 @@ Your _@import_ lines should be after your variables, if the partials reference t
 Mixins and imports are the same thing (partials), except that imports are a separate file and mixins are in the same file. Also you can pass a variable into a mixin but not to an import. 
 
 In JavaScript a mixin is similar to a function but not the same.
+
+    @mixin myMixin {
+      _CSS here_
+    }
