@@ -1,4 +1,6 @@
-#Install Sass App
+#Install and Initialize Sass
+
+##Install Sass App
 
 To install the Sass app:
 
@@ -8,7 +10,7 @@ _-g_ is the global install. Leave it off to install in a single directory.
 
 You only need to do a global install once.
 
-#Create a New Project With Sass
+##Create a New Project With Sass
 
 Make a new directory, change into the new directory, then initialize Sass:
 
@@ -18,7 +20,7 @@ This creates a file _style.scss_ in your directory. _style.css_ is **not** yet c
 
 Write your CSS in _style.scss_. Don't make any changes in _style.css_.
 
-#Install Sass in an Existing Project
+##Install Sass in an Existing Project
 
 Branch your existing project:
 
@@ -37,3 +39,5 @@ Now initialize Sass:
     node-sass style.scss style.css -w
 
 Open _style.scss_, write something, and save. Your old _style.css_ file should now be _style.scss_, where you will write your CSS. A new file _style.css_ will be created. Don't make any changes in _style.css_.
+
+#Using Sass
