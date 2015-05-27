@@ -42,3 +42,5 @@ Open _style.scss_, write something, and save. Your old _style.css_ file should n
 
 #Using Sass
 See http://sass-lang.com/guide.
+
+Your _@import_ lines should be after your variables, if the partials reference the variables.
