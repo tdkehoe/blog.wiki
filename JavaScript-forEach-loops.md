@@ -62,3 +62,5 @@ This is because _forEach_ always returns _undefined_.
 
     var cows = countCows(myHerd);
     console.log('My herd has ' + cows + ' cows.');
+
+Note that the two nested functions.
