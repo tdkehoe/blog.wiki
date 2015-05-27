@@ -238,3 +238,26 @@ https://www.youtube.com/watch?v=DLGrXGEMOSo
 
 #Branching and Merging
 
+To create a new local branch:
+
+    git branch dolphins
+
+To move to the new branch:
+
+    git checkout dolphins
+
+To move back to the master branch:
+
+    git checkout master
+
+To show all branches:
+
+    glog
+
+or
+
+    glog --all
+
+To upload the new branch to GitHub:
+
+    git push origin dolphins
