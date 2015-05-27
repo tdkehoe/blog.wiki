@@ -44,24 +44,21 @@ This is because _forEach_ always returns _undefined_.
 
 #forEach Loop In a Function
 
-var myHerd = [true,  true,  true,  false,
-    true,  true,  true,  true ,
-    true,  false, true,  false,
-    true,  false, false, true ,
-    true,  true,  true,  true ,
-    false, false, true,  true];
+    var myHerd = [true,  true,  true,  false,
+        true,  true,  true,  true ,
+        true,  false, true,  false,
+        true,  false, false, true ,
+        true,  true,  true,  true ,
+        false, false, true,  true];
 
-var numCows = 0;
+    var numCows = 0;
 
-var countCows = function(myHerd) {
-    myHerd.forEach(function(cow) {
-        if (cow === true) numCows++;
-    });
-    return numCows;
-};
+    var countCows = function(myHerd) {
+        myHerd.forEach(function(cow) {
+          if (cow === true) numCows++;
+        });
+        return numCows;
+    };
 
-var cows = countCows(myHerd);
-console.log('My herd has ' + cows + ' cows.');
-
-    console.log('My herd has ' + numCows + ' cows.');
-
+    var cows = countCows(myHerd);
+    console.log('My herd has ' + cows + ' cows.');
