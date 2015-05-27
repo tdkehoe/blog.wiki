@@ -63,4 +63,6 @@ This is because _forEach_ always returns _undefined_.
     var cows = countCows(myHerd);
     console.log('My herd has ' + cows + ' cows.');
 
-Note that the two nested functions.
+Note that the two nested functions. The second (nested) function is needed to specify the function that the forEach runs. The _return value_ is outside the inner function.
+
+A new variable _cows_ is declared to run the function, then is used in the printout. This variable isn't necessary but somehow makes the code more reliable.
