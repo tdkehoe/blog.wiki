@@ -57,6 +57,12 @@ A mixin combines a partial (@) and a variable ($).
 
 Don't put selectors (e.g., h1) in a mixin. Just put in properties.
 
+You can then pass a value to the argument: 
+    
+    .box { @include border-radius(10px); }
+
 Multiple parameters can be used:
 
     @mixin myMixin($border-top, $border-right, $border-bottom, $border-left) {
+
+Variables can be local (inside the mixin) or global (declared outside the mixin).
