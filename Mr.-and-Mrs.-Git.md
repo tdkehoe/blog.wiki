@@ -235,3 +235,6 @@ That's a basic of Git and GitHub. More stuff later...
 And then there's <em>Repo Man</em>:
 
 https://www.youtube.com/watch?v=DLGrXGEMOSo
+
+#Branching and Merging
+
