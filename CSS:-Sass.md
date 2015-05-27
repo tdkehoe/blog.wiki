@@ -41,3 +41,4 @@ Now initialize Sass:
 Open _style.scss_, write something, and save. Your old _style.css_ file should now be _style.scss_, where you will write your CSS. A new file _style.css_ will be created. Don't make any changes in _style.css_.
 
 #Using Sass
+See http://sass-lang.com/guide.
