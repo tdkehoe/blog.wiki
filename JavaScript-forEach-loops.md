@@ -1,6 +1,6 @@
-My dad's cousin was a dairy farmer in Wisconsin. His barn had 24 milking stalls. Every morning and every evening he opened the gate from the pasture to the barn, and his well-trained cows walked into their stalls. Each cow knew which stall was hers. All he had to do was walk from stall to stall putting the milking machines onto each cow.
+A dairy farmer has a barn with 24 milking stalls. Every morning and every evening he opens the gate from the pasture to the barn, and his well-trained cows walk into their stalls. Each cow knows which stall is hers.
 
-He notices one day that some stalls are empty. He wants to know how many cows he has. Rather then count his cows, he writes a JavaScript program to tell him how many cows he has:
+The farmer installs a sensor in each stall to sense if a cow is in the stall. He writes a JavaScript app to count the cows:
 
     var myHerd = [true,  true,  true,  false,
       true,  true,  true,  true ,
@@ -44,20 +44,24 @@ This is because _forEach_ always returns _undefined_.
 
 #Alternative Implementation
 
-    var myHerd = [true,  true,  true,  false,
-      true,  true,  true,  true ,
-      true,  false, true,  false,
-      true,  false, false, true ,
-      true,  true,  true,  true ,
-      false, false, true,  true];
+var myHerd = [true,  true,  true,  false,
+    true,  true,  true,  true ,
+    true,  false, true,  false,
+    true,  false, false, true ,
+    true,  true,  true,  true ,
+    false, false, true,  true];
 
-    var numCows = 0;
+var numCows = 0;
 
+var countCows = function(myHerd) {
     myHerd.forEach(function(cow) {
-        if (cow === true) {
-            numCows++;
-          }
+        if (cow === true) numCows++;
     });
+    return numCows;
+};
+
+var cows = countCows(myHerd);
+console.log('My herd has ' + cows + ' cows.');
 
     console.log('My herd has ' + numCows + ' cows.');
 
