@@ -44,3 +44,5 @@ Open _style.scss_, write something, and save. Your old _style.css_ file should n
 See http://sass-lang.com/guide.
 
 Your _@import_ lines should be after your variables, if the partials reference the variables.
+
+Mixins and imports and the same thing (partials), except that imports are a separate file and mixins are in the same file.
