@@ -63,7 +63,7 @@ This is usually the clearest way to create objects.
 
 This program iterates through an array to find the longest string, then creates an array with a single property consisting of the longest string as the name and the length of the string as the value.
 
-    arry = ["truck", "sidewalk", "book", "verylongword"];
+    arry = ["truck", "sidewalk", "book"];
 
     var longestElement = arry[0];
 
@@ -90,6 +90,36 @@ This program iterates through an array to find the longest string, then creates 
 
     console.log(longestString);
 
+The goal is to output
+
+    Object {sidewalk: 8}
+
+Let's examine each way to add a property to the object, and their output:
+
+    var longestString = Object();
+    longestString["longestElement"] = longestElement.length;
+    Object {longestElement: 8}
+
+This doesn't work because the variable name is in quotes.
+
+    var longestString = Object();
+    longestString.longestElement = longestElement.length;
+    Object {longestElement: 8}
+
+Dot notation apparently is functionally the same as square brackets with quotes, i.e., dot notation automatically adds quotes to the name.
+
+    var longestString = {
+      longestElement: longestElement.length
+    }
+    Object {longestElement: 8}
+
+Constructor notation apparently also automatically adds quotes to the name.
+
+    var longestString = Object();
+    longestString[longestElement] = longestElement.length;
+    Object {sidewalk: 8}
+
+This works. It's apparently to only way to add a property to an object using a variable as the name, without automatically putting quotes around the name.
 
 #Accessing Objects
 
