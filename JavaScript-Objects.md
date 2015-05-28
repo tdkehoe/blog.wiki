@@ -40,6 +40,7 @@ In the first property, _make_ is the name and _"Ford"_ is the value.
     myCar["year"] = 1969;
 
 or
+
     var myCar = {
     myCar["make"] = "Ford";
     myCar["model"] = "Mustang";
