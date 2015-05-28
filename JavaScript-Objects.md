@@ -1,49 +1,70 @@
 JavaScript objects are the same as Ruby hashes. Some languages call these dictionaries.
 
-Objects are collections of key-value pairs. That is, objects are pairs consisting of a key with a value. Similarly, Javascript arrays are also pairs of keys and values, but in arrays the keys are ordered numbers (0, 1, 2, etc.). In objects, keys are strings, not numbers.
+Objects are collections of _name-value pairs_. Each name-value pair is _property_. That is, properties consist of a name with a value. Similarly, Javascript arrays are also pairs of names (or keys) and values, but in arrays the names are ordered numbers (0, 1, 2, etc.). In objects, names are strings, not numbers.
 
-But they're not called keys and values. They're called _properties_ and _methods_.
+Values can be any datatype, such as strings, numbers, boolean, null, undefined, or symbol. Values can also be a function, in which case the property is called a _method_. A method is the same as a named function.
 
-Methods (values) can be any datatype:
+Names must be unique. Creating a second property with the same name as another property will overwrite the value associated with the first instance of the name.
 
-* strings
-* numbers
-* boolean (true, false)
-* null
-* undefined
-* functions
-* other objects? 
+# Creating Objects
 
-Properties (keys) must be unique. Creating a second property (key) with the same name will overwrite the value associated with the second property (key).
+A object can be created in several ways:
 
-## Creating Objects
-Objects can be created in four ways. First, decide whether you want to:
+    var myCar = new Object(); //Parentheses!
 
-* Create the object, then add the properties (keys) and methods (values).
-* Create the object at the same time as the properties (keys) and methods (values).
+    var myCar = {} //Curly braces!
 
-Next, decide whether you want to use:
+An object can also be created at the same time as its properties (below).
 
-* Literal notation
-* Object constructor notation
+##Dot Notation
 
-### Object First, Properties and Methods Later; Literal Notation
+    var myCar = new Object(); //Parentheses!
+    myCar.make = "Ford";
+    myCar.model = "Mustang";
+    myCar.year = 1969;
 
-    var hotel = {} //Curly braces!
-    
-    hotel.name = 'Quay';
-    hotel.rooms = 40;
-    hotel.booked = 25;
+or 
+    var myCar = {} //Curly braces!
+    myCar.make = "Ford";
+    myCar.model = "Mustang";
+    myCar.year = 1969;
 
-### Object With Properties and Methods; Literal Notation
+In the first property, _make_ is the name and _"Ford"_ is the value.
 
-    var hotel = {
-      name: 'Quay',
-      rooms: 40,
-      booked: 25
-    };
+##Square Brackets Notation
+
+    var myCar = new Object();
+    myCar["make"] = "Ford";
+    myCar["model"] = "Mustang";
+    myCar["year"] = 1969;
+
+or
+    var myCar = {
+    myCar["make"] = "Ford";
+    myCar["model"] = "Mustang";
+    myCar["year"] = 1969;
+    }
+
+Note that quotation marks are used around the names. Note also that square brackets are used, which is confusing if you associate square brackets with arrays.
+
+##Constructor Notation
+
+    var myCar = {
+    make = "Ford";
+    model = "Mustang";
+    year = 1969;
+    }
+
+This is usually the clearest way to create objects.
 
 #Accessing Objects
+
+##Dot Notation
+You access the properties of an object with _dot-notation_:
+
+    myCar.make = "Ford";
+    myCar.model = "Mustang";
+    myCar.year = 1969;
 
 #Adding Elements To an Object
 
