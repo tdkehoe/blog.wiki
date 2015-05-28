@@ -129,19 +129,19 @@ This works. Square bracket notation is superior because it can be used with stri
 
 #Accessing Objects
 
-##Dot Notation
 You access the properties of an object with _dot-notation_:
 
     var carMake = myCar.make;
     var carModel = myCar.model;
 
-##Square Brackets Notation
 _Square bracket notation_ is more reliable, for example, you can use a name with a space, e.g., "My name".
 
     var carMake = myCar["make"];
     var carModel = myCar['model'];
 
-#Adding Elements To an Object
+##Getter Methods
+
+#Adding Properties To an Object
 
 This is easy. You just declare the property:
 
@@ -155,7 +155,11 @@ This is easy. You just declare the property:
 
     myCar[make] = "Ford"; // Square bracket with a variable
 
-#Removing Elements From an Object
+#Changing Properties in an Object
+
+##Setter Method
+
+#Removing Properties From an Object
 
 Suppose we no longer car about the year of cars in our object:
 
