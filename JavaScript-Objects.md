@@ -59,6 +59,12 @@ Note that quotation marks are used around the names. Note also that square brack
 
 This is usually the clearest way to create objects.
 
+##Constructor
+This makes a function that then makes objects by calling the function. The objects have the parameters specified in the function.
+
+##Object.create()
+This allows you to choose the prototype object for the object you want to create, without having to define a constructor function.
+
 ##Example: Longest String in an Array
 
 This program iterates through an array to find the longest string, then creates an array with a single property consisting of the longest string as the name and the length of the string as the value.
@@ -151,6 +157,10 @@ This is easy. You just declare the property:
 
 #Removing Elements From an Object
 
+Suppose we no longer car about the year of cars in our object:
+
+    delete myCar.year;
+
 #Methods to Iterate Objects
 
 _for...in_ iterates over all the enumerable properties of an object. It's similar to _forEach()_ with arrays.
@@ -158,3 +168,9 @@ _for...in_ iterates over all the enumerable properties of an object. It's simila
 _Object.keys(o)_ returns an array with all the own (not in the prototype chain) enumerable properties' names ("keys") of an object o.
 
 _Object.getOwnPropertyNames(o)_ This method returns an array containing all own properties' names (enumerable or not) of an object o.
+
+#Methods: Putting Functions in Objects
+
+##This
+
+_this_ enables refering to the object from a method.
