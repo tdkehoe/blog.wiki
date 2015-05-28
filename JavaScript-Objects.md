@@ -137,5 +137,17 @@ _Square bracket notation_ is more reliable, for example, you can use a name with
 
 #Adding Elements To an Object
 
+This is easy. You just declare the property:
+
+    myCar.make = "Ford"; // Dot notation
+
+    myCar["make"] = "Ford"; // Square bracket notation with a string
+
+    var myCar = { // Constructor notation
+      make = "Ford";
+    }
+
+    myCar[make] = "Ford"; // Square bracket with a variable
+
 #Removing Elements From an Object
 
