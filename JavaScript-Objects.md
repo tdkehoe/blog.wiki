@@ -121,6 +121,8 @@ Constructor notation apparently also automatically adds quotes to the name.
 
 This works. It's apparently to only way to add a property to an object using a variable as the name, without automatically putting quotes around the name.
 
+To summarize, square bracket notation is superior because it can be used with strings or variables. Square bracket notation explicitly distinguishes strings and variables, i.e., you have to put quotes around strings, and not put quotes around variables. Dot notation and constructor notation assume that all names are strings.
+
 #Accessing Objects
 
 ##Dot Notation
