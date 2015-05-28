@@ -42,7 +42,7 @@ This will print:
 
 This is because _forEach_ always returns _undefined_.
 
-#forEach In a Function
+#forEach in a Function
 
     var myHerd = [true,  true,  true,  false,
         true,  true,  true,  true ,
