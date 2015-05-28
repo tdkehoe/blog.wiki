@@ -96,3 +96,11 @@ Adding elements to an object is easy, you just write _myObject[key] = 'value'_
 What doesn't work is _myObject.array1[index] = array2[index];_. This doesn't work because forEach has already been told to iterate through array1, in the previous line: _array1.forEach(function(ele, index) {_. This is telling the forEach loop to iterate through array1, with the variable _ele_ standing in for each element of array1. The non-working code tries to tell the forEach loop to do what it's already been told.
 
 _myObject.ele = array2[index];_ also doesn't work. It returns _Object {ele: "trout"}_. In other words, this puts  _ele_ into the properties (keys) of the method, not the value of the variable _ele_. Then it iterates through the array, adding the methods (values) from array2. But duplicate properties (keys) aren't allowed, so only one property-method pair remains in the object, with the final value.
+
+#every() and some()
+
+Two methods are related to forEach():
+
+* The every() method tests whether all elements in the array pass the test implemented by the provided function.
+
+* The some() method tests whether some element in the array passes the test implemented by the provided function.
