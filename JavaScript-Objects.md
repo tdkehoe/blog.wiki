@@ -68,6 +68,9 @@ You access the properties of an object with _dot-notation_:
     myCar.model = "Mustang";
     myCar.year = 1969;
 
+##Square Brackets Notation
+_Square bracket notation_ is more reliable, for example, you can use a name with a space, e.g., "My name".
+
 #Adding Elements To an Object
 
 #Removing Elements From an Object
