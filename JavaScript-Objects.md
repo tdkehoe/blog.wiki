@@ -49,7 +49,7 @@ or
 
 Note that quotation marks are used around the names. Note also that square brackets are used, which is confusing if you associate square brackets with arrays.
 
-##Constructor Notation
+##Object Initializer
 
     var myCar = {
     make = "Ford";
