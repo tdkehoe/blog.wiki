@@ -126,12 +126,14 @@ This works. It's apparently to only way to add a property to an object using a v
 ##Dot Notation
 You access the properties of an object with _dot-notation_:
 
-    myCar.make = "Ford";
-    myCar.model = "Mustang";
-    myCar.year = 1969;
+    var carMake = myCar.make;
+    var carModel = myCar.model;
 
 ##Square Brackets Notation
 _Square bracket notation_ is more reliable, for example, you can use a name with a space, e.g., "My name".
+
+    var carMake = myCar["make"];
+    var carModel = myCar['model'];
 
 #Adding Elements To an Object
 
