@@ -24,6 +24,7 @@ An object can also be created at the same time as its properties (below).
     myCar.year = 1969;
 
 or 
+
     var myCar = {} //Curly braces!
     myCar.make = "Ford";
     myCar.model = "Mustang";
