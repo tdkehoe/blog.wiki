@@ -139,11 +139,11 @@ _Square bracket notation_ is more reliable, for example, you can use a name with
 
 This is easy. You just declare the property:
 
-    myCar.make = "Ford"; // Dot notation
+    myCar.make = "Ford"; // Dot notation with a string
 
     myCar["make"] = "Ford"; // Square bracket notation with a string
 
-    var myCar = { // Constructor notation
+    var myCar = { // Constructor notation with a string
       make = "Ford";
     }
 
