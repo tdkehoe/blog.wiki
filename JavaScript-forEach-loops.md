@@ -67,8 +67,7 @@ Note that the two nested functions. The second (nested) function is needed to sp
 
 A new variable _cows_ is declared to run the function, then is used in the printout. This variable isn't necessary but somehow makes the code more reliable.
 
-##Another forEach Loop In a Function
-
+##Iterating Two Arrays With One forEach Method
 This program inputs two arrays and outputs one object, with one array the properties (keys) and the second array the methods (values) of the object.
 
     var array1 = [ "cat", "dog", "fish" ],
@@ -88,11 +87,11 @@ This program inputs two arrays and outputs one object, with one array the proper
     animalMatch(array1, array2);
     console.log(myObject);
 
-The forEach method is attached to array1 but not array2.
+The "trick" is that the iterator of the forEach method can be used to iterate through a second array. I.e., as the forEach is iterating through the first array it's also iterating through the second array. In other words, set up the forEach loop as if it were only iterating through the first array, with the _ele_ variable accessing array1. Then add the second array to the function nested into the forEach method.
 
 _console.log(ele)_ returns _cat_, _dog_, _fish_, i.e., iterates through array1.
 
-What's not obvious is the _ele_ accesses array1, not array2. Another way to think of this is that a forEach loop can only work on one array, so the elements come from the first array. This might seem to be a problem, i.e., the second array can never be the elements of the forEach loop. But we can get around this problem by accessing the second array within the forEach loop.
+Adding elements to an object is easy, you just write _myObject[key] = 'value'_ 
 
 All we need to do is use the first array (that the forEach loop can access) to specify the properties (keys) of the object, then access the second array to specify the methods (values) of the object.
 
