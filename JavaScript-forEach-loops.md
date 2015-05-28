@@ -1,4 +1,4 @@
-A dairy farmer has a barn with 24 milking stalls. Every morning and every evening he opens the gate from the pasture to the barn, and his well-trained cows walk into their stalls. Each cow knows which stall is hers.
+A dairy farmer has a barn with 24 milking stalls. Every morning and every evening he opens the gate from the pasture to the barn, and his well-trained cows walk into their stalls.
 
 The farmer installs a sensor in each stall to sense if a cow is in the stall. He writes a JavaScript app to count the cows:
 
