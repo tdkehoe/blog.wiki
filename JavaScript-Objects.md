@@ -59,6 +59,38 @@ Note that quotation marks are used around the names. Note also that square brack
 
 This is usually the clearest way to create objects.
 
+##Example: Longest String in an Array
+
+This program iterates through an array to find the longest string, then creates an array with a single property consisting of the longest string as the name and the length of the string as the value.
+
+    arry = ["truck", "sidewalk", "book", "verylongword"];
+
+    var longestElement = arry[0];
+
+    var longString = function(array) {
+
+        array.forEach(function(ele, index){
+            if (ele.length >  longestElement.length ) { longestElement = ele };
+
+        })
+    };
+
+    longString(arry);
+
+    var longestString = Object();
+    longestString[longestElement] = longestElement.length; // works
+
+    // longestString.longestElement = longestElement.length; // doesn't work
+
+    // longestString["longestElement"] = longestElement.length; // doesn't work
+
+    // var longestString = {
+    //   longestElement: longestElement.length
+    // } // doesn't work'
+
+    console.log(longestString);
+
+
 #Accessing Objects
 
 ##Dot Notation
