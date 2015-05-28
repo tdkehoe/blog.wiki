@@ -151,3 +151,7 @@ This is easy. You just declare the property:
 
 #Removing Elements From an Object
 
+#for...in
+
+_for...in_ iterates over all the enumerable properties of an object. It's similar to _forEach()_ with arrays.
+
