@@ -101,6 +101,6 @@ _myObject.ele = array2[index];_ also doesn't work. It returns _Object {ele: "tro
 
 Two methods are related to forEach():
 
-* The every() method tests whether all elements in the array pass the test implemented by the provided function.
+* The _every()_ method tests whether all elements in the array pass the test implemented by the provided function.
 
-* The some() method tests whether some element in the array passes the test implemented by the provided function.
+* The _some()_ method tests whether some element in the array passes the test implemented by the provided function.
