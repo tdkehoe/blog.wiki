@@ -106,22 +106,20 @@ This doesn't work because the variable name is in quotes.
     longestString.longestElement = longestElement.length;
     Object {longestElement: 8}
 
-Dot notation apparently is functionally the same as square brackets with quotes, i.e., dot notation automatically adds quotes to the name.
+Dot notation treats all names as quotes, i.e., automatically adds quotes to the name.
 
     var longestString = {
       longestElement: longestElement.length
     }
     Object {longestElement: 8}
 
-Constructor notation apparently also automatically adds quotes to the name.
+Constructor notation treats all names as quotes, i.e., automatically adds quotes to the name.
 
     var longestString = Object();
     longestString[longestElement] = longestElement.length;
     Object {sidewalk: 8}
 
-This works. It's apparently to only way to add a property to an object using a variable as the name, without automatically putting quotes around the name.
-
-To summarize, square bracket notation is superior because it can be used with strings or variables. Square bracket notation explicitly distinguishes strings and variables, i.e., you have to put quotes around strings, and not put quotes around variables. Dot notation and constructor notation assume that all names are strings.
+This works. Square bracket notation is superior because it can be used with strings or variables. Square bracket notation explicitly distinguishes strings and variables, i.e., you have to put quotes around strings, and not put quotes around variables. Dot notation and constructor notation assume that all names are strings.
 
 #Accessing Objects
 
@@ -160,4 +158,3 @@ _for...in_ iterates over all the enumerable properties of an object. It's simila
 _Object.keys(o)_ returns an array with all the own (not in the prototype chain) enumerable properties' names ("keys") of an object o.
 
 _Object.getOwnPropertyNames(o)_ This method returns an array containing all own properties' names (enumerable or not) of an object o.
-
