@@ -151,7 +151,11 @@ This is easy. You just declare the property:
 
 #Removing Elements From an Object
 
-#for...in
+#Methods to Iterate Objects
 
 _for...in_ iterates over all the enumerable properties of an object. It's similar to _forEach()_ with arrays.
+
+_Object.keys(o)_ returns an array with all the own (not in the prototype chain) enumerable properties' names ("keys") of an object o.
+
+_Object.getOwnPropertyNames(o)_ This method returns an array containing all own properties' names (enumerable or not) of an object o.
 
