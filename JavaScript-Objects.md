@@ -43,4 +43,9 @@ Next, decide whether you want to use:
       booked: 25
     };
 
+#Accessing Objects
+
+#Adding Elements To an Object
+
+#Removing Elements From an Object
 
