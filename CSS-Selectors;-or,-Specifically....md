@@ -4,6 +4,8 @@ CSS declarations have three components:
 	  property: value;
 	}
 
+Together the three components are a _block_.
+
 This blog post has three sections:
 
 <ul>
