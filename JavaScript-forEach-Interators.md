@@ -68,7 +68,7 @@ Note that the two nested functions. The second (nested) function is needed to sp
 A new variable _cows_ is declared to run the function, then is used in the printout. This variable isn't necessary but somehow makes the code more reliable.
 
 ##Iterating Two Arrays With One forEach Method
-This program inputs two arrays and outputs one object, with one array the properties (keys) and the second array the methods (values) of the object.
+This program inputs two arrays and outputs one object, with one array inserting the names and the second array inserting the values of the object.
 
     var array1 = [ "cat", "dog", "fish" ],
         array2 = [ "lion", "pointer", "trout" ],
@@ -87,15 +87,15 @@ This program inputs two arrays and outputs one object, with one array the proper
     animalMatch(array1, array2);
     console.log(myObject);
 
-The "trick" is that the iterator of the forEach method can be used to iterate through a second array. I.e., as the forEach is iterating through the first array it's also iterating through the second array. In other words, set up the forEach loop as if it were only iterating through the first array, with the _ele_ variable accessing array1. Then add the second array to the function nested into the forEach method.
+The "trick" is that the iterator of the forEach() method can be used to iterate through a second array. I.e., as the forEach is iterating through the first array it's also iterating through the second array. Set up the forEach() method as if it were only iterating through the first array, with the _ele_ variable accessing array1. Then add the second array to the function nested into the forEach method.
 
 _console.log(ele)_ returns _cat_, _dog_, _fish_, i.e., iterates through array1.
 
-Adding elements to an object is easy, you just write _myObject[key] = 'value'_ 
+Adding properties to an object is easy. For strings you just write _myObject["name"] = "value"_ 
 
-What doesn't work is _myObject.array1[index] = array2[index];_. This doesn't work because forEach has already been told to iterate through array1, in the previous line: _array1.forEach(function(ele, index) {_. This is telling the forEach loop to iterate through array1, with the variable _ele_ standing in for each element of array1. The non-working code tries to tell the forEach loop to do what it's already been told.
+What doesn't work is _myObject.array1[index] = array2[index];_. This doesn't work because forEach has already been told to iterate through array1, in the previous line: _array1.forEach(function(ele, index) {_. This is telling the forEach() method to iterate through array1, with the variable _ele_ standing in for each element of array1. The non-working code tries to tell the forEach() method to do what it's already been told.
 
-_myObject.ele = array2[index];_ also doesn't work. It returns _Object {ele: "trout"}_. In other words, this puts  _ele_ into the properties (keys) of the method, not the value of the variable _ele_. Then it iterates through the array, adding the methods (values) from array2. But duplicate properties (keys) aren't allowed, so only one property-method pair remains in the object, with the final value.
+_myObject.ele = array2[index];_ also doesn't work. It returns _Object {ele: "trout"}_. Dot notation treats the name as a string, not as a variable name, i.e., functionally the same as _myObject["ele"] = array2[index]_. The forEach() method iterates through the array, inserting the values from array2. But duplicate names aren't allowed, so only one property remains in the object, with the final value.
 
 #every() and some()
 
