@@ -69,6 +69,30 @@ This makes a function that then makes objects by calling the function. The objec
 ##Object.create()
 This allows you to choose the prototype object for the object you want to create, without having to define a constructor function.
 
+##Objects Inside an Array
+
+    var myArray = [
+      {width: 20, color: red},
+      {width: 40, color: blue}
+    ]
+
+To access "blue":
+
+    myArray[1].color;
+
+or
+
+    myArray[1] ['color'];
+
+To access a function in an array:
+
+    myArray[1].myMethod
+
+or
+
+    myArray[1] [myMethod] // no quotes because myMethod is a function
+
+
 ##Example: Longest String in an Array
 
 This program iterates through an array to find the longest string, then creates an array with a single property consisting of the longest string as the name and the length of the string as the value.
