@@ -261,6 +261,8 @@ One <a href="https://learnboost.github.io/stylus/docs/operators.html">website</a
 
 The <em>descendant combinator</em> selects every &lt;p&gt; that is a child of &lt;article&gt;. This is inherited to grandchildren, great-grandchildren, etc.
 
+Try not to nest selectors more than three deep. You can skip a middle selector, e.g., _article p_ might skip an _h1_ in between.
+
 <h3>Child combinator</h3>
 
 	article > p {
