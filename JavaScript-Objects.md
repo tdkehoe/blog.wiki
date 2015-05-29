@@ -161,6 +161,10 @@ This is easy. You just declare the property:
 
 #Changing Properties in an Object
 
+Change a property value just like adding the property:
+
+    myCar["make"] = "Ford";
+
 ##Setter Method
 
 #Removing Properties From an Object
