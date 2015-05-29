@@ -42,19 +42,23 @@ In the first property, _make_ is the name and _"Ford"_ is the value.
 or
 
     var myCar = {
-    myCar["make"] = "Ford";
-    myCar["model"] = "Mustang";
-    myCar["year"] = 1969;
+    myCar["make"] = "Ford", // Comma, not semi-colon
+    myCar["model"] = "Mustang",
+    myCar["year"] = 1969 // No comma
     }
+
+or
+
+    myCar["make"] ["Ford"];
 
 Note that quotation marks are used around the names. Note also that square brackets are used, which is confusing if you associate square brackets with arrays.
 
 ##Object Initializer
 
     var myCar = {
-    make = "Ford";
-    model = "Mustang";
-    year = 1969;
+    make = "Ford",
+    model = "Mustang",
+    year = 1969
     }
 
 This is usually the clearest way to create objects.
