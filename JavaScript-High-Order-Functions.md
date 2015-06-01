@@ -88,6 +88,8 @@ Note the second _return_. There are two functions so two _returns_ are needed. T
 
 This tests is each element of the array is greater than ten, which returns a boolean (true or false). If the value is true then the element is pushed to the second array _results_.
 
+_if (callback(arr[i]) === true)_ can also be written _if (callback(arr[i]))_ (but is less readable).
+
 #Creating a reduce() Iterator
 
 
