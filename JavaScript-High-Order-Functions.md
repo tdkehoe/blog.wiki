@@ -1,0 +1,28 @@
+A function that takes another function as an argument is a _high-order function_.
+
+Suppose you are a coder in North Korea. Your job is to put a banner across every webpage extolling the greatness of the Supreme Leader. You could write this function:
+
+    var longLiveKimJongUn = function() {
+        console.log("Long Live Kim Jong-un!");
+    }
+
+Whenever the function is called, the banner is printed.
+
+But you have an idea. You set up a query on the location of the user. If the user is in North Korea the banner says Long Live Kim Jong-un!" But if the user is in the free world the banner says "Help! I'm being held prisoner in North Korea and forced to write JavaScript!"
+
+    var longLiveKimJongUn = function(callback) {
+        callback();
+    }
+
+    var locationNorthKorea = function() {
+        console.log("Long Live Kim Jong-un!");
+    }
+
+    var locationFreeWorld = function() {
+        console.log("Help! I'm being held prisoner in North Korea and forced to write JavaScript!");
+    }
+
+    longLiveKimJongUn(locationNorthKorea);
+
+The function _longLiveKimJongUn_ takes the location query as its parameter. The function runs _callback_, which selects which function to run (depending on the user's location). The nested function then prints the banner.
+
