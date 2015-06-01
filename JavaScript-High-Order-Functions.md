@@ -47,7 +47,6 @@ To run _forEach()_ you must include as parameters an array _arr_ and a function.
 #Creating a map() Iterator
 
      var map = function(arr, callback) {
-        debugger;
         var results = [];
         for (var i = 0; i < arr.length; i++) {
             results.push(callback(arr[i]));
@@ -55,22 +54,23 @@ To run _forEach()_ you must include as parameters an array _arr_ and a function.
         return results;
     };
 
-    var arr =[1,2,3,4];
+    var arr = [1,2,3,4];
 
-    console.log(map(arr, function(item) { return item * 10 }));
+    console.log(map (arr, function(item) { return item * 10 }) );
 
 _map()_ differs from forEach() in that it creates a second array with the results, when _forEach()_ replaces the original array with the results. 
 
 First, we need to declare the second array (_results_). 
 
-Next, _callback_ symbolizes the second (nested) function. The nested function is anonymous. You can think of its name as _callback_. In this case the nested function is _item * 10_, so _callback_ becomes _item * 10_.
+Next, _callback_ symbolizes the second (nested) function. The nested function is anonymous. You can think of its name as _callback_. In this case the anonymous function is _item * 10_, so _callback_ becomes _item * 10_.
 
-_item_ is a parameter of the inner function. In the outer function _item_ is replaced by _arr_. 
+_item_ is a parameter of the anonymous function. In the _map_ function _item_ is replaced by _arr[i]. [?]
 
+Then we _push()_ the original elements, one by one, as modified by the _callback_ function into the new array _results_.
 
-Then we _push()_ the original elements, one by one, as modified by the _callback_ function. Then the array _results_ are returned.
+Then the array _results_ are returned.
 
-Note the second _return_. This assigns the value of _callback(arr[i])_ to _function(item) {return item * 10;}_.
+Note the second _return_. There are two functions so two _returns_ are needed. The second _return_ assigns the value of _callback(arr[i])_ to _function(item) {return item * 10;}_. In other words, the new value (ten times the old value) replaces the anonymous function.
 
 Remember that the array _results_ is built not by running the function _map()_ four times, but by looping between the two functions.
 
