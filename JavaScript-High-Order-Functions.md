@@ -74,6 +74,20 @@ Note the second _return_. There are two functions so two _returns_ are needed. T
 
 #Creating a filter() Iterator
 
+    var filter = function(arr, callback) {
+        var results = [];
+        for (var i = 0; i < arr.length; i++) {
+            if (callback(arr[i]) === true) {results.push(arr[i])};
+        }
+        return results;
+    };
+
+    var arr = [5,10,15,20];
+
+    console.log(filter (arr, function(item) { return item > 10 }) );
+
+This tests is each element of the array is greater than ten, which returns a boolean (true or false). If the value is true then the element is pushed to the second array _results_.
+
 #Creating a reduce() Iterator
 
 
