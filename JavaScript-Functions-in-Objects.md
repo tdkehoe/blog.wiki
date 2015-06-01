@@ -14,7 +14,7 @@ This program creates two plants, a rose and a pine. The user enters up to five p
             if (water > 0) { myPlant.height = myPlant.height + (2 * water) };
             if (food > 0) { myPlant.height = myPlant.height + (1 * food) };
             if (myPlant.height > 12) {myPlant.height = 12};
-            if (sun > 0) { myPlant.flower = "has" };;
+            if (sun > 0) { myPlant.flower = "has" };
             if (antifreeze > 0) { myPlant.state = 'dead' };
             if (water > 4 && food > 4) { myPlant.state = 'dead' };
           }
