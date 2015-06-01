@@ -26,7 +26,7 @@ But you have an idea. You set up a query on the location of the user. If the use
 
 The function _longLiveKimJongUn_ takes the location query as its parameter. The function runs _callback_, which selects which function to run (depending on the user's location). The nested function then prints the banner.
 
-#Creating a forEach Iterator
+#Creating a forEach() Iterator
 
 To save time writing iterators you create a function:
 
@@ -43,5 +43,25 @@ To save time writing iterators you create a function:
     });
 
 To run _forEach()_ you must include as parameters an array _arr_ and a function. The inner function takes one parameter _item_. What does this do?
+
+#Creating a map() Iterator
+
+    var map = function(arr, callback) {
+        var results = [];
+        for (var i = 0; i < arr.length; i++) {
+            results.push(callback(arr[i]));
+        }
+        return results;
+    };
+
+    var arr =[1,2,3,4];
+
+    map(arr, function(item) {
+        return (item * 10); 
+    });
+
+_map()_ differs from forEach() in that it creates a second array with the results, when _forEach()_ replaces the original array with the results. To do this we need to declare the second array (_results_). Then we _push()_ the original elements, one by one, as modified by the _callback_ function. Then the array _results_ are returned.
+
+The final trick is a second _return_. 
 
 
