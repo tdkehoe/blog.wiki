@@ -26,3 +26,22 @@ But you have an idea. You set up a query on the location of the user. If the use
 
 The function _longLiveKimJongUn_ takes the location query as its parameter. The function runs _callback_, which selects which function to run (depending on the user's location). The nested function then prints the banner.
 
+#Creating a forEach Iterator
+
+To save time writing iterators you create a function:
+
+    var forEach = function(arr, callback) {
+        for (var i = 0; i < arr.length; i++) {
+            callback(arr[i]);
+        }
+    };
+
+    var arr =[1,2,3,4];
+
+    forEach(arr, function(item) {
+        console.log(item);
+    });
+
+To run _forEach()_ you must include as parameters an array _arr_ and a function. The inner function takes one parameter _item_. What does this do?
+
+
