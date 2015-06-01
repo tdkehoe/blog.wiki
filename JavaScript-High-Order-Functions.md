@@ -47,6 +47,7 @@ To run _forEach()_ you must include as parameters an array _arr_ and a function.
 #Creating a map() Iterator
 
     var map = function(arr, callback) {
+        debugger;
         var results = [];
         for (var i = 0; i < arr.length; i++) {
             results.push(callback(arr[i]));
@@ -56,12 +57,16 @@ To run _forEach()_ you must include as parameters an array _arr_ and a function.
 
     var arr =[1,2,3,4];
 
-    map(arr, function(item) {
-        return (item * 10); 
+    var newArray = map(arr, function(item) {
+        return item * 10;
     });
+
+    console.log(newArray);
 
 _map()_ differs from forEach() in that it creates a second array with the results, when _forEach()_ replaces the original array with the results. To do this we need to declare the second array (_results_). Then we _push()_ the original elements, one by one, as modified by the _callback_ function. Then the array _results_ are returned.
 
-The final trick is a second _return_. 
+The final trick is a second _return_. This assigns the value of _callback(arr[i])_ to _function(item) {return item * 10;}_.
+
+Remember that the array _results_ is built not by running the function _map()_ four times, but by looping between the two functions.
 
 
