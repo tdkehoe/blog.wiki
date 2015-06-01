@@ -72,6 +72,8 @@ Then the array _results_ are returned.
 
 Note the second _return_. There are two functions so two _returns_ are needed. The second _return_ assigns the value of _callback(arr[i])_ to _function(item) {return item * 10;}_. In other words, the new value (ten times the old value) replaces the anonymous function.
 
+#Creating a filter() Iterator
 
+#Creating a reduce() Iterator
 
 
