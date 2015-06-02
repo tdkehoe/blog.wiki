@@ -39,10 +39,16 @@ To save time writing iterators you create a function:
     var arr =[1,2,3,4];
 
     forEach(arr, function(item) {
-        console.log(item);
+        console.log(item + 10);
     });
 
-To run _forEach()_ you must include as parameters an array _arr_ and a function. The inner function takes one parameter _item_. What does this do?
+    //11, 12, 13, 14
+
+To run _forEach()_ you must include as parameters an array _arr_ and a function. In the _forEach_ function the _callback_ parameter is replaced with the anonymous inner function, and the anonymous function's parameter _item_ is replaced with each element _arr[i]_.
+
+This high order function is unusual because it has no _return_ statements. The results are passed out of the functions because the anonymous function includes _console.log_. To use the results we'd have to use two _return_ statements:
+
+
 
 #Creating a map() Iterator
 
