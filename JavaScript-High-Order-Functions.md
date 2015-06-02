@@ -1,12 +1,10 @@
 A function that takes another function as an argument is a _high-order function_.
 
-Suppose you are in prison in North Korea, being forced to develop websites. Your job is to put a banner across every webpage extolling the greatness of the Supreme Leader. You could write this function:
+Suppose you are in prison in North Korea, being forced to code JavaScript. Your job is to write a virus that will replace **h1** headings with "Long Live Kim Jong-un!". You write this function:
 
     var longLiveKimJongUn = function() {
-        console.log("Long Live Kim Jong-un!");
+        .h1.inner.HTML("Long Live Kim Jong-un!");
     }
-
-Whenever the function is called, the banner is printed.
 
 But you want to escape. You set up a query on the location of the user and write a function inside the function. If the user is in North Korea the banner says "Long Live Kim Jong-un!" But if the user is in the free world the banner says "Help! I'm being held prisoner in North Korea and forced to write JavaScript!"
 
