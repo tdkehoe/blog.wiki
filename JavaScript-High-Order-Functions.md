@@ -99,12 +99,12 @@ _if (callback(arr[i]) === true)_ can also be written _if (callback(arr[i]))_ (bu
 #Creating a reduce() Iterator
 
     var reduce = function(arr, callback, start) {
-        var reduced = 0;
+      var reduced = 0;
 
-        for (var i = start; i < arr.length; i++) {
-           reduced += callback(arr[i-1], arr[i]);
-        }
-        return reduced;
+      for (var i = start; i < arr.length; i++) {
+         reduced += callback(arr[i-1], arr[i]);
+      }
+      return reduced;
     };
 
     // var arr = ["this ", "is ", "a ", "string"];
@@ -112,6 +112,7 @@ _if (callback(arr[i]) === true)_ can also be written _if (callback(arr[i]))_ (bu
     var arr = [1,2,3,4];
 
     console.log(reduce (arr, function(prev, cur) { return prev + cur; }, 0) );
+
 
 This adds all the elements of an array:
 
