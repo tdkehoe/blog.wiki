@@ -62,13 +62,13 @@ This program is useful for seeing the results but it doesn't return an array so 
 
     console.log(map (arr, function(item) { return item * 10 }) );
 
-_map()_ differs from forEach() in that it creates a second array with the results, when _forEach()_ replaces the original array with the results. 
+_map()_ differs from forEach() in that it creates a second array with the results. 
 
 First, we need to declare the second array (_results_). 
 
 Next, _callback_ symbolizes the second (nested) function. The nested function is anonymous. You can think of its name as _callback_. In this case the anonymous function is _item * 10_, so _callback_ becomes _item * 10_.
 
-_item_ is a parameter of the anonymous function. In the _map_ function _item_ is replaced by _arr[i]. [?]
+_item_ is a parameter of the anonymous function. In the _map_ function _item_ is replaced by _arr[i].
 
 Then we _push()_ the original elements, one by one, as modified by the _callback_ function into the new array _results_.
 
