@@ -95,7 +95,7 @@ _if (callback(arr[i]) === true)_ can also be written _if (callback(arr[i]))_ (bu
     var reduce = function(arr, callback, start) {
         var reduced = 0;
 
-        for (var i = 1; i < arr.length; i++) {
+        for (var i = start; i < arr.length; i++) {
            reduced += callback(arr[i-1], arr[i]);
         }
         return reduced;
@@ -112,7 +112,9 @@ This adds all the elements of an array:
     [1,2,3,4] --> 10
     ["this ", "is ", "a ", "string"] --> this is a string
 
-The _start_ (third) parameter doesn't work. This parameter should make the function work with strings. Starting at 1 fixes a problem with _arr[-1]_ doesn't exist.
+The _start_ (third) parameter sets the element on which the iterator starts. _1_ is the default. _0_ doesn't work because _arr[-1]_ doesn't exist.
+
+The program doesn't work perfectly with strings because _0_ is concatenated to the start of the string. This could be fixed by checking for type and setting _reduced_ as _null_ for strings. There might be a better way to solve this problem.
 
 The _+=_ operator adds each pass to the previous passes. However, this operator doesn't work if the variable _reduced_ starts as _null_ or _undefined_. Setting this variable at 0 fixes this problem.
 
