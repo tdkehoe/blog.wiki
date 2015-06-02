@@ -31,18 +31,30 @@ The function _longLiveKimJongUn_ takes the location query as its parameter. The 
 To save time writing iterators you create a function:
 
     var forEach = function(arr, callback) {
-        for (var i = 0; i < arr.length; i++) {
-            callback(arr[i]);
-        }
+      for (var i = 0; i < arr.length; i++) {
+          arr[i] = callback(arr[i]);
+      }
+      return arr;
     };
 
-    var arr =[1,2,3,4];
+    var arr = [1,2,3,4];
 
-    forEach(arr, function(item) {
-        console.log(item + 10);
-    });
+    console.log (forEach(arr, function(item) { return item + 10 }));
 
-    //11, 12, 13, 14
+    //[11, 12, 13, 14]
+
+The _forEach()_ iterator replaces the input array with the manipulated output array. 
+
+There are two functions. An anonymous function is nested inside the outer _forEach_ function. There are two _return_ statements because there are two functions, i.e., each function must have its own _return_ statement.
+
+The _forEach_ function has two parameters. _arr_ is the array. The second argument is _callback_. _callback_ symbolizes or is replaced by the anonymous function.
+
+The manipulation of each element is done in the anonymous function. This enables the user to easily change the manipulation, e.g., multiple by 10 instead of add 10.
+
+In the _forEach_ function a _for_ loop iterates through the array replacing each element with a manipulated element. When the _for_ loop finishes, the manipulated array is returned.
+
+The second _return_ statement, in the anonymous function, is needed to return a result to the outer _forEach_ function. Without the inner _return_ statment the results would be _[undefined, undefined, undefined, undefined]_.
+
 
 To run _forEach()_ you must include as parameters an array _arr_ and a function. In the _forEach_ function the _callback_ parameter is replaced with the anonymous inner function, and the anonymous function's parameter _item_ is replaced with each element _arr[i]_.
 
