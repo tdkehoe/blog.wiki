@@ -71,9 +71,9 @@ _map()_ differs from _forEach()_ in that it creates a second array with the resu
 
 First, we need to declare the second array (_results_). 
 
-Next, _callback_ symbolizes the second (nested) function. The nested function is anonymous. You can think of its name as _callback_. In this case the anonymous function is _item * 10_, so _callback_ becomes _item * 10_.
+Next, _callback_ abstracts the second (nested) function. The nested function is anonymous. You can think of its name as _callback_. In this case the anonymous function is _item * 10_, so _callback_ becomes _item * 10_.
 
-_item_ is a parameter of the anonymous function. In the _map_ function _item_ is replaced by _arr[i].
+_item_ is a parameter of the anonymous function. In the _map_ function _item_ is replaced by _arr[i]_.
 
 Then we _push()_ the original elements, one by one, as modified by the _callback_ function into the new array _results_.
 
