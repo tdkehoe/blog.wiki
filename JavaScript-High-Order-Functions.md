@@ -24,7 +24,7 @@ But you want to escape. You set up a query on the location of the user and write
 
     longLiveKimJongUn(locationNorthKorea);
 
-The function _longLiveKimJongUn_ takes the location query as its parameter. The function runs _callback_, which selects which function to run (depending on the user's location). The nested function then prints the banner.
+The function _longLiveKimJongUn_ takes the location query as its parameter. The parameter _callback_ symbolizes or is replaced by (abstracts?) the anonymous inner functions. The anonymous inner function then prints the banner.
 
 #Creating a forEach() Iterator
 
