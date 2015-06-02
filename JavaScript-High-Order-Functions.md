@@ -46,11 +46,7 @@ To save time writing iterators you create a function:
 
 To run _forEach()_ you must include as parameters an array _arr_ and a function. In the _forEach_ function the _callback_ parameter is replaced with the anonymous inner function, and the anonymous function's parameter _item_ is replaced with each element _arr[i]_.
 
-_callback(arr[i])_ is always _undefined_.
-
-This high order function is unusual because it has no _return_ statements. The results are passed out of the functions because the anonymous function includes _console.log_. To get an array out of this program we'd have to use two _return_ statements:
-
-
+This program is useful for seeing the results but it doesn't return an array so the results are difficult to use. The _map()_ method (below) is similar to _forEach()_ but returns an array. This _forEach()_ program can't pass out results because it has no _return_ statements. The results are passed out of the functions because the anonymous function includes _console.log_. _callback(arr[i])_ is always _undefined_.
 
 #Creating a map() Iterator
 
