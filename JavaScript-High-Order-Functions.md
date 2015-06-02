@@ -51,7 +51,7 @@ The manipulation of each element is done in the anonymous function. This enables
 
 In the _forEach_ function a _for_ loop iterates through the array replacing each element with a manipulated element. When the _for_ loop finishes, the manipulated array is returned.
 
-The second _return_ statement, in the anonymous function, is needed to return a result to the outer _forEach_ function. Without the inner _return_ statment the results would be _[undefined, undefined, undefined, undefined]_.
+The second _return_ statement, in the anonymous function, is needed to return a result to the outer _forEach_ function. Without the inner _return_ statement the results would be _[undefined, undefined, undefined, undefined]_.
 
 #Creating a map() Iterator
 
