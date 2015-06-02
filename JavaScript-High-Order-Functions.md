@@ -46,7 +46,9 @@ To save time writing iterators you create a function:
 
 To run _forEach()_ you must include as parameters an array _arr_ and a function. In the _forEach_ function the _callback_ parameter is replaced with the anonymous inner function, and the anonymous function's parameter _item_ is replaced with each element _arr[i]_.
 
-This high order function is unusual because it has no _return_ statements. The results are passed out of the functions because the anonymous function includes _console.log_. To use the results we'd have to use two _return_ statements:
+_callback(arr[i])_ is always _undefined_.
+
+This high order function is unusual because it has no _return_ statements. The results are passed out of the functions because the anonymous function includes _console.log_. To get an array out of this program we'd have to use two _return_ statements:
 
 
 
@@ -124,4 +126,3 @@ The _start_ (third) parameter sets the element on which the iterator starts. _1_
 The program doesn't work perfectly with strings because _0_ is concatenated to the start of the string. This could be fixed by checking for type and setting _reduced_ as _null_ for strings. There might be a better way to solve this problem.
 
 The _+=_ operator adds each pass to the previous passes. However, this operator doesn't work if the variable _reduced_ starts as _null_ or _undefined_. Setting this variable at 0 fixes this problem.
-
