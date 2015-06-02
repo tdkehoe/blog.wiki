@@ -8,7 +8,7 @@ Suppose you are in prison in North Korea, being forced to develop websites. Your
 
 Whenever the function is called, the banner is printed.
 
-But you want to escape. You set up a query on the location of the user. If the user is in North Korea the banner says "Long Live Kim Jong-un!" But if the user is in the free world the banner says "Help! I'm being held prisoner in North Korea and forced to write JavaScript!"
+But you want to escape. You set up a query on the location of the user and write a function inside the function. If the user is in North Korea the banner says "Long Live Kim Jong-un!" But if the user is in the free world the banner says "Help! I'm being held prisoner in North Korea and forced to write JavaScript!"
 
     var longLiveKimJongUn = function(callback) {
         callback();
