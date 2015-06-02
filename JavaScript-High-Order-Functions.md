@@ -67,7 +67,7 @@ The second _return_ statement, in the anonymous function, is needed to return a 
 
     console.log(map (arr, function(item) { return item * 10 }) );
 
-_map()_ differs from forEach() in that it creates a second array with the results. 
+_map()_ differs from _forEach()_ in that it creates a second array with the results. 
 
 First, we need to declare the second array (_results_). 
 
