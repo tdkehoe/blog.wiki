@@ -45,7 +45,7 @@ The _forEach()_ iterator replaces the input array with the manipulated output ar
 
 There are two functions. An anonymous function is nested inside the outer _forEach_ function. There are two _return_ statements because there are two functions, i.e., each function must have its own _return_ statement.
 
-The _forEach_ function has two parameters. _arr_ is the array. The second argument is _callback_. _callback_ symbolizes or is replaced by the anonymous function.
+The _forEach_ function has two parameters. _arr_ is the array. The second argument is _callback_. _callback_ abstracts (symbolizes or is replaced by) the anonymous function.
 
 The manipulation of each element is done in the anonymous function. This enables the user to easily change the manipulation, e.g., multiple by 10 instead of add 10.
 
