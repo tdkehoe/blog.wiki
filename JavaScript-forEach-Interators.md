@@ -67,6 +67,19 @@ Note that the two nested functions. The second (nested) function is needed to sp
 
 A new variable _cows_ is declared to run the function, then is used in the printout. This variable isn't necessary but somehow makes the code more reliable.
 
+##forEach Is a High Order Function
+
+Note that this example has two functions in addition to the _forEach_ method. The named function _countCows_ take one parameter, the array. The _forEach_ method is nested in the named function. Inside the _forEach_ method is an anonymous function. The anonymous function is almost always used with _forEach_. The anonymous function takes three parameters: _element value_, _element index_, and the _array_ being traversed. In this case we specify the _element value_ (cow), leave the index empty (forEach will supply an iterator), and the array is specified via dot notation. However the following function doesn't work:
+
+    var countCows = function(myHerd) {
+        forEach(function(cow, i, myHerd) {
+          if (cow === true) numCows++;
+        });
+        return numCows;
+    };
+
+_forEach_ must append an array via dot notation.
+
 ##Iterating Two Arrays With One forEach Method
 This program inputs two arrays and outputs one object, with one array inserting the names and the second array inserting the values of the object.
 
