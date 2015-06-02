@@ -1,6 +1,6 @@
 A function that takes another function as an argument is a _high-order function_.
 
-Suppose you are a coder in North Korea. Your job is to put a banner across every webpage extolling the greatness of the Supreme Leader. You could write this function:
+Suppose you are in prison in North Korea, being forced to develop websites. Your job is to put a banner across every webpage extolling the greatness of the Supreme Leader. You could write this function:
 
     var longLiveKimJongUn = function() {
         console.log("Long Live Kim Jong-un!");
@@ -8,7 +8,7 @@ Suppose you are a coder in North Korea. Your job is to put a banner across every
 
 Whenever the function is called, the banner is printed.
 
-But you have an idea. You set up a query on the location of the user. If the user is in North Korea the banner says Long Live Kim Jong-un!" But if the user is in the free world the banner says "Help! I'm being held prisoner in North Korea and forced to write JavaScript!"
+But you want to escape. You set up a query on the location of the user. If the user is in North Korea the banner says "Long Live Kim Jong-un!" But if the user is in the free world the banner says "Help! I'm being held prisoner in North Korea and forced to write JavaScript!"
 
     var longLiveKimJongUn = function(callback) {
         callback();
