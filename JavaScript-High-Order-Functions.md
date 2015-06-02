@@ -55,11 +55,6 @@ In the _forEach_ function a _for_ loop iterates through the array replacing each
 
 The second _return_ statement, in the anonymous function, is needed to return a result to the outer _forEach_ function. Without the inner _return_ statment the results would be _[undefined, undefined, undefined, undefined]_.
 
-
-To run _forEach()_ you must include as parameters an array _arr_ and a function. In the _forEach_ function the _callback_ parameter is replaced with the anonymous inner function, and the anonymous function's parameter _item_ is replaced with each element _arr[i]_.
-
-This program is useful for seeing the results but it doesn't return an array so the results are difficult to use. The _map()_ method (below) is similar to _forEach()_ but returns an array. This _forEach()_ program can't pass out results because it has no _return_ statements. The results are passed out of the functions because the anonymous function includes _console.log_. _callback(arr[i])_ is always _undefined_.
-
 #Creating a map() Iterator
 
      var map = function(arr, callback) {
