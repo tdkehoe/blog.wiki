@@ -7,3 +7,7 @@ Other junior devs listen to podcasts on 2x speed, twice. _World-class_ junior de
 My ex-girlfriend broke up with me when I defined her as an object.
 
 Ecmascript cream.
+
+When we don't know the answer we respond "Undefined."
+
+We count everything in zero-base.
