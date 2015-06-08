@@ -8,6 +8,7 @@ In hopes of furthering your career you contribute a new method to the code base.
       if (nationality === "German") {return "Serve sauerkraut to Germans."};
       if (nationality === "Korean") {return "Serve kim chee to Koreans."};
       if (nationality === "American") {return "Serve cole slaw to Americans."};
+      ...
     }
 
 You want to write something like this:
