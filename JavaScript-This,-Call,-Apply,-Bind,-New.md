@@ -1,0 +1,15 @@
+*1.  _this_ is an object that can access properties of an object within a prototype function. The context rules are that if _this_ is called outside a function it goes up the prototype chain to the environment, typically the window object. You can then access or set global properties. If _this_ is called inside a function then it goes to its prototype function and accesses properties of an object in the prototype function, i.e., the local properties.
+
+*2.  _apply_ includes an array as a parameter to pass values to the function. _call_ passes the values separated by commas, without an array. Otherwise they are identical. If your values are already in an array then use _apply_. If your values aren't already in an array then use _call_.
+
+*3. _bind_ creates a new function, with an object in the function, and properties set in the object. You can then call the new function without referring to or going through the original function. The properties in the object in the original function can change without affecting the new function. Also you can run the new function on another object that was created as an instance of the original function, to make two instances of the function interact (with the bound properties persisting).
+
+*4. _new_ indicates a _constructor_ to make objects. Constructors can make new objects that are instances of a prototype function, without two lines in the prototype function: 
+
+    var object = {}
+    ...
+    return object;
+
+Also you change _object.name = name_ to this.name = name_.
+
+Also with a constructor you can put methods outside the prototype function by using _this_ to reference the prototype function.
