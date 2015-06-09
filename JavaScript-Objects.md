@@ -167,6 +167,28 @@ _Square bracket notation_ is more reliable, for example, you can use a name with
     var carMake = myCar["make"];
     var carModel = myCar['model'];
 
+##Accessing Objects Within Objects
+
+JavaScript Object Notation (JSON) enables accessing properties of ab object that is a property of another object.
+
+    var pause_menu = {
+      pause_button : { someProperty : "prop1", someOther : "prop2" },
+      resume_button : { resumeProp : "prop", resumeProp2 : false },
+      quit_button : false
+    };
+
+    pause_menu.pause_button.someProperty //evaluates to "prop1"
+
+Using dot notation you concatenate, starting with the outermost object on the left and working inward towards the right, each object, ending with the property on the right:
+
+    object.object.property
+
+Or you can think of this as a chain of object-property pairs:
+
+    object.property.object.property
+
+with the caveat that the middle _property.object_ pair is one item, i.e., the inner object is a property of the outer object.
+
 ##Getter Methods
 
 #Adding Properties To an Object
