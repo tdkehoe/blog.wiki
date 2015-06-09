@@ -2,7 +2,51 @@
 
 ##Determine the rules that define _this_. 
 
-Functions and objects are the yin and yang of JavaScript, or the masculine and feminine. Nesting objects on objects is easy. 
+Functions and objects are the yin and yang of JavaScript, or the masculine and feminine. Functions do things; objects store things.
+
+Nesting objects in objects is easy. Objects store things, including other objects. Properties can be objects, and vice versa. We can access a property of an object nested in an object using dot notation:
+
+    object.object.property
+
+That could also be written as:
+
+    object.property.property
+
+because the middle item is both an object and a property.
+
+A second configuration is a function inside an object. This is called a _method_. This is easy too, because objects are good at storing things. You use dot notation to access the function, just like any other property of the object:
+
+    object.function(parameter)
+
+A third configuration is a function inside a function, also known as a _higher-order function_. This is trickier because functions aren't made to store things. You have to pass input as parameters down through the functions, then return output from the inner function to the outer function, and finally return output out of the outer function. This can be confusing and difficult, but it's a single process (passing input and output).
+
+The fourth configuration is an object inside a function. Functions don't store things so you can't just put an object in function the way you put an object inside an object, or a function inside an object. Function _do_ things, they don't _store_ things. But a function can create an object. This is called _constructing_ an object, or a _constructor function_. Constructor functions are designated with an initial capital letter.
+
+The trick is that you can't name the object. The object must be an _anonymous object_. Because the object doesn't have a name you can't write:
+
+    function.object.property
+
+Or if you have a function stored in an object that's in a function, you can't write:
+
+    function.object.function(parameter)
+
+Instead of naming the object you use two special names: _prototype_ and _this_.
+
+To create an anonymous object you must name the function it's inside. As noted above, the convention is to capitalize the function name:
+
+    Function.prototype.function = function() {
+      this.property = value;
+    }
+
+_prototype_ is the name of the anonymous object, but _prototype_ is always concatenated to its constructor (function) name, i.e., _Function.prototype_.
+
+_this_ is the name of the anonymous object when it's not concatenated to its constructor function. When _this_ is used inside a function, _this_ is the name of anonymous object that the constructor function constructs.
+
+
+
+
+
+
 
 _this_ is an object that can access properties of an object within a prototype function. The context rules are that if _this_ is called outside a function it goes up the prototype chain to the environment, typically the window object. You can then access or set global properties. If _this_ is called inside a function then it goes to its prototype function and accesses properties of an object in the prototype function, i.e., the local properties.
 
