@@ -32,23 +32,43 @@ Or if you have a function stored in an object that's in a function, you can't wr
 
 Instead of naming the object you use two special names: _prototype_ and _this_.
 
-To create an anonymous object you must name the function it's inside. As noted above, the convention is to capitalize the function name:
+To create an anonymous object you must name the function it's inside. As noted above, the convention is to capitalize the function name.
 
-    Function.prototype.function = function() {
+_prototype_ is the name of the anonymous object, but _prototype_ is always concatenated between its constructor function and a method, another function that is a property of the anonymous object:
+
+    Function.prototype.function
+
+This is why its called a _prototype chain_: _prototype_ is always chained between two functions.
+
+_this_ is the name of the anonymous object when it's not concatenated to its constructor function and one of its methods. _this_ is never chained to a function (there is no _this chain_). Instead, _this_ always concatenates to a property that holds a value (never a method).
+
+    this.property
+
+When _this_ is used inside a function, _this_ is the name of the anonymous object that the constructor function constructs.
+
+>On a sidenote, _this_ can be used outside of functions. In this case it is the name of the global object or environment, usually the window.
+
+There's a third keyword that goes with _prototype_ and _this_: _new_. _new_ creates a new object that is an instantiation of the constructor function. The new objects are not anonymous, i.e., they have names. The new, named objects inherit the properties of the anonymous or prototype object. Even after the child object is created, when more properties are added to the anonymous parent object, the child object inherits the new properties.
+
+Just as there are three keywords (_prototype_, _this_, and _new_) there are three constructions to use these keywords:
+
+    function Name(param1, param2) {
+      this.param1 = param1;
+      this.param2 = param2;
+      this.prop3 = false;
+      this.prop4 = array;
+      this.prop5 = function() {
+        ...
+      }
+    }
+
+    Name.prototype.method = function() {
       this.property = value;
     }
 
-_prototype_ is the name of the anonymous object, but _prototype_ is always concatenated to its constructor (function) name, i.e., _Function.prototype_.
+    name = new Name(param1, param2);
 
-_this_ is the name of the anonymous object when it's not concatenated to its constructor function. When _this_ is used inside a function, _this_ is the name of anonymous object that the constructor function constructs.
-
-
-
-
-
-
-
-_this_ is an object that can access properties of an object within a prototype function. The context rules are that if _this_ is called outside a function it goes up the prototype chain to the environment, typically the window object. You can then access or set global properties. If _this_ is called inside a function then it goes to its prototype function and accesses properties of an object in the prototype function, i.e., the local properties.
+Note that the common element of these three constructions is _Name_, or the capitalized constructor function.
 
 ##Design new examples that demonstrate the rules for _this_.
 
