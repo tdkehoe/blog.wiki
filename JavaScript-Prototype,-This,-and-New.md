@@ -16,39 +16,47 @@ because the middle item is both an object and a property.
 
 A second configuration is a function inside an object. This is called a _method_. This is easy too, because objects are good at storing things. You use dot notation to access the function, just like any other property of the object:
 
-    object.function(parameter)
+    object.method(parameter)
 
 A third configuration is a function inside a function, also known as a _higher-order function_. This is trickier because functions aren't made to store things. You have to pass input as parameters down through the functions, then return output from the inner function to the outer function, and finally return output out of the outer function. This can be confusing and difficult, but it's a single process (passing input and output).
 
-The fourth configuration is an object inside a function. Functions don't store things so you can't just put an object in function the way you put an object inside an object, or a function inside an object. Function _do_ things, they don't _store_ things. But a function can create an object. This is called _constructing_ an object, or a _constructor function_. Constructor functions are designated with an initial capital letter.
+The fourth configuration is an object inside a function. Functions don't store things so you can't just put an object in function the way you put an object inside an object, or a function inside an object. Function _do_ things, they don't _store_ things. An object in a function only exists while the function is running. The object vanishes when the function finishes running, which makes such an object nearly useless for storing things. The one situation in which this is useful is for a function that creates objects. This is called a _constructor function_. Constructor functions are designated with an initial capital letter.
 
-The trick is that you can't name the object. The object must be an _anonymous object_. Because the object doesn't have a name you can't write:
+The object in a constructor function is an _anonymous object_. The anonymous object isn't the object that the constructor function creates; the constructor function creates named objects that continue to exist after the function stops running. The anonymous object is the _prototype_ of the named objects that the constructor function creates. 
+
+There's no point in naming an object that is about to vanish. If the object had a name it wouldn't vanish and would exist outside the function.
+
+Because the anonymous object doesn't have a name you can't write:
 
     function.object.property
 
 Or if you have a function stored in an object that's in a function, you can't write:
 
-    function.object.function(parameter)
+    function.object.method(parameter)
 
-Instead of naming the object you use two special names: _prototype_ and _this_.
+The anonymous object has two special names: _prototype_ and _this_.
 
-To create an anonymous object you must name the function it's inside. As noted above, the convention is to capitalize the function name.
+To create an anonymous object you name the function it's inside. As noted above, the convention is to capitalize the function name.
 
-_prototype_ is the name of the anonymous object, but _prototype_ is always concatenated between its constructor function and a method, another function that is a property of the anonymous object:
+_prototype_ is the name of the anonymous object, but _prototype_ is always concatenated between its constructor function and a method, or another function that is a property of the anonymous object:
 
-    Function.prototype.function
+    Function.prototype.method
 
 This is why its called a _prototype chain_: _prototype_ is always chained between two functions.
 
-_this_ is the name of the anonymous object when it's not concatenated to its constructor function and one of its methods. _this_ is never chained to a function (there is no _this chain_). Instead, _this_ always concatenates to a property that holds a value (never a method).
+>The _prototype chain_ continues outward to access properties of more objects and functions, e.g., _object/Function.prototype.method_. Eventually the _prototype_ chain reaches the global object or environment (typically the window), where you can access global properties.
+
+_this_ is the name of the anonymous object when it's not concatenated to its constructor function and one of its methods. _this_ is never chained to a method (there is no _this chain_). Instead, _this_ always concatenates to a property that holds a value (never a method).
 
     this.property
 
-When _this_ is used inside a function, _this_ is the name of the anonymous object that the constructor function constructs.
+When _this_ is used inside a function, _this_ is the name of the anonymous object that the constructor function's anonymous object.
 
 >On a sidenote, _this_ can be used outside of functions. In this case it is the name of the global object or environment, usually the window.
 
-There's a third keyword that goes with _prototype_ and _this_: _new_. _new_ creates a new object that is an instantiation of the constructor function. The new objects are not anonymous, i.e., they have names. The new, named objects inherit the properties of the anonymous or prototype object. Even after the child object is created, when more properties are added to the anonymous parent object, the child object inherits the new properties.
+There's a third keyword that goes with _prototype_ and _this_: _new_. _new_ creates a new object that is an instantiation of the constructor function. The new objects are not anonymous, i.e., they have names. The new, named objects inherit the properties of the anonymous or prototype object. Even after the named, child object is created, when more properties are added to the anonymous parent object, the child object inherits the new properties.
+
+>That suggests that _this_ runs the constructor function, bringing the anonymous object back into existence long enough to add properties.
 
 Just as there are three keywords (_prototype_, _this_, and _new_) there are three constructions to use these keywords:
 
@@ -70,20 +78,26 @@ Just as there are three keywords (_prototype_, _this_, and _new_) there are thre
 
 Note that the common element of these three constructions is _Name_, or the capitalized constructor function.
 
-##Design new examples that demonstrate the rules for _this_.
+#Literal Creation of Objects
 
+There's another way to make new objects. Compared to a constructor function, you add two lines, and use the function name instead of _this_:
 
+    function Name(param1, param2) {
+      **var object = {}**
+      **name**.param1 = param1;
+      **name**.param2 = param2;
+      **name**.prop3 = false;
+      **name**.prop4 = array;
+      **name**.prop5 = function() {
+      **return object;**
+      }
+    }
 
-
-*2.  _apply_ includes an array as a parameter to pass values to the function. _call_ passes the values separated by commas, without an array. Otherwise they are identical. If your values are already in an array then use _apply_. If your values aren't already in an array then use _call_.
-
-*3. _bind_ creates a new function, with an object in the function, and properties set in the object. You can then call the new function without referring to or going through the original function. The properties in the object in the original function can change without affecting the new function. Also you can run the new function on another object that was created as an instance of the original function, to make two instances of the function interact (with the bound properties persisting).
 
 *4. _new_ indicates a _constructor_ to make objects. Constructors can make new objects that are instances of a prototype function, without two lines in the prototype function: 
 
-    var object = {}
-    ...
-    return object;
+    
+ 
 
 Also you change _object.name = name_ to this.name = name_.
 
