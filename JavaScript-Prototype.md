@@ -1,6 +1,8 @@
 #_this_
 
-##Determine the rules that define _this_.
+##Determine the rules that define _this_. 
+
+Functions and objects are the yin and yang of JavaScript, or the masculine and feminine. Nesting objects on objects is easy. 
 
 _this_ is an object that can access properties of an object within a prototype function. The context rules are that if _this_ is called outside a function it goes up the prototype chain to the environment, typically the window object. You can then access or set global properties. If _this_ is called inside a function then it goes to its prototype function and accesses properties of an object in the prototype function, i.e., the local properties.
 
