@@ -1,4 +1,7 @@
-    switch (arrayOfStrings[i]) {
+JavaScript     
+
+
+switch (arrayOfStrings[i]) {
         case 'a':
           arrayOfStrings[i] = 'Alpha';
           break;
