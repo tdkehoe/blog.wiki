@@ -1,4 +1,5 @@
 First | Last | Address
+--- | --- | ---
 Annamarie | Romaguera | 9446 Schroeder Squares
 Sebastian | Hessel | 114 Frederic Centers
 Marlon | Hahn | 307 Bradtke Grove
