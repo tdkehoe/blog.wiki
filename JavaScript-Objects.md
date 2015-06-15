@@ -255,3 +255,28 @@ _this_ enables refering to the object from a method.
     console.log(dogObject(dogs));
 
     // Object {German Shepherd: "90 lbs.", Pointer: "40 lbs.", Corgi: "30 lbs."}
+
+##Convert Arrays in Arrays to Objects in Objects
+
+    var dogs = [
+      ["German Shepherd", "90 lbs.", "Work"],
+      ["Pointer", "40 lbs.", "Hunting"],
+      ["Corgi", "30 lbs.", "Awesomeness"]
+    ];
+
+    var myObject = {};
+
+    var InnerObject = function(size, bredFor) {
+        this.size = size;
+        this.bredFor = bredFor;
+    };
+
+    var dogObject = function(outerArray) {
+      outerArray.forEach(function(innerArray) {
+        myObject[innerArray[0]] = new InnerObject(innerArray[1], innerArray[2]);
+      });
+      return myObject;
+    };
+
+    console.log(dogObject(dogs));
+
