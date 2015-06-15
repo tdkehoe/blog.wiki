@@ -253,3 +253,5 @@ _this_ enables refering to the object from a method.
     };
 
     console.log(dogObject(dogs));
+
+    // Object {German Shepherd: "90 lbs.", Pointer: "40 lbs.", Corgi: "30 lbs."}
