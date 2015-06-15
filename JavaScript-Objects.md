@@ -169,7 +169,7 @@ _Square bracket notation_ is more reliable, for example, you can use a name with
 
 ##Accessing Objects Within Objects
 
-JavaScript Object Notation (JSON) enables accessing properties of ab object that is a property of another object.
+JavaScript Object Notation (JSON) enables accessing properties of an object that is a property of another object.
 
     var pause_menu = {
       pause_button : { someProperty : "prop1", someOther : "prop2" },
