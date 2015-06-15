@@ -236,8 +236,8 @@ _this_ enables refering to the object from a method.
 #Convert an Array of Arrays Into an Object
 
 forEach traverses outerArray.
-myObject = {}
-outerArray.forEach(function() {
 
-}
-innerArray[0], innerArray[1]
+    myObject = {}
+    outerArray.forEach(function(innerArray) {
+      myObject[innerArray[0]] = innerArray[1]
+    }
