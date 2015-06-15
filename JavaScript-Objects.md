@@ -235,9 +235,21 @@ _this_ enables refering to the object from a method.
 
 #Convert an Array of Arrays Into an Object
 
-forEach traverses outerArray.
+    var dogs = [
+      ["German Shepherd", "90 lbs.", "Work"],
+      ["Pointer", "40 lbs.", "Hunting"],
+      ["Corgi", "30 lbs.", "Awesomeness"]
+    ];
 
-    myObject = {}
-    outerArray.forEach(function(innerArray) {
-      myObject[innerArray[0]] = innerArray[1]
-    }
+    var myObject = {};
+
+    var dogObject = function(outerArray, innerArray) {
+
+      outerArray.forEach(function(innerArray) {
+        myObject[innerArray[0]] = innerArray[1]
+      });
+      return myObject;
+
+    };
+
+    console.log(dogObject(dogs));
