@@ -3,3 +3,7 @@ Callback functions are asynchronous. Asynchronous code is executed after synchro
 Highlight synchronous and asynchronous commands.
 
 Unpack abstractions; abstract repetitive code.
+
+Cannot read property 'fn' of undefined.
+No route found.
+Object on left of dot notation.
