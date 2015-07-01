@@ -65,6 +65,24 @@ Make a mustache section for bands:
 ##New and Edit Pages##
 The _new.html_ and _edit.html_ pages are similar. Each has a single form with a single input. The forms go to respectively _'/bands/new'_ and _'/bands/{{_id}}'_. The inputs are the same except for the labels, respectively, _Submit_ and _Update_. Both use POST.
 
+#Router#
+Make the router in _router.js_. Routes include:
+
+```
+'/songs'
+'/songs/new'
+'/songs/edit'
+'/public/*'
+```
+
+
+
+Make each route using _routes.addRoute('route', callback function)_.
+
+Each route should include _res.setHeader('Content-Type', content-type);_ Content type is usually _'text.html'_ but can also be a mime dynamic setting.
+
+
+
 #Notes#
 
 _index.html_ connects to the router because the router runs _fs.readFile('/path/name.html').
