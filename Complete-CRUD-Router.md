@@ -5,7 +5,7 @@ app.js (server)
 router.js
 templates/directory/index.html
 templates/directory/new.html
-templates/directory/edit.html
+templates/directory/edit.html (or show.html)
 public/style.css
 ```
 
@@ -66,7 +66,7 @@ Make a mustache section for bands:
 {{/bands}}
 ```
 
-The _new.html_ and _edit.html_ pages are similar. Each has a form
+The _new.html_ and _edit.html_ pages are similar. Each has a single form with a single input. The forms go to respectively _'/bands/new'_ and _'/bands/{{_id}}'_. The inputs are the same except for the labels, respectively, _Submit_ and _Update_.
 
 _index.html_ connects to the router because the router runs _fs.readFile('/path/name.html').
 _view_ could also be _mustache_. _render()_ is a method of mustache.
@@ -76,7 +76,7 @@ Mustache merges a template and an object from the database.
 To run the app, from the home directory, in different tabs: 
 
 ```
-npm start
+npm start (or npm run start?)
 mongod
 ```
 
