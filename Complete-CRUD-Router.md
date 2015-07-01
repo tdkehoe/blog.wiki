@@ -30,6 +30,7 @@ var mustache = require('mustache'),
 var mime = require('mime');
 ```
 
+#HTML Pages#
 The _index.html_ page has no links except to routes. The router has a route to _/public/*_ to anything in the _/public/_ directory can be linked, including _/public/style.css_. Remember to include the leading _/_. Without the leading _/_ it'll look in the current directory (_index.html_ is not in the home directory).
 
 To use *mustache*:
@@ -38,6 +39,7 @@ _Tags_ are enclosed in double curly-braces (mustaches). Tags are executed once, 
 
 A _section_ or _block_ starts with a _#_ and ends with a _/_. Sections are executed for every object in the array (many items from the database).
 
+##Index page##
 On the _index.html_ page make with two forms, each with one input. Both inputs are _type=submit_. 
 
 One input has a value of _Update_, with its _form action=_ going to _'/bands/{{_id}/edit'_ and _method="GET"_. (Value can mean something written in HTML.) All form actions must be routes.
@@ -60,14 +62,17 @@ Make a mustache section for bands:
 ...
 {{/bands}}
 ```
+##New and Edit Pages##
+The _new.html_ and _edit.html_ pages are similar. Each has a single form with a single input. The forms go to respectively _'/bands/new'_ and _'/bands/{{_id}}'_. The inputs are the same except for the labels, respectively, _Submit_ and _Update_. Both use POST.
 
-The _new.html_ and _edit.html_ pages are similar. Each has a single form with a single input. The forms go to respectively _'/bands/new'_ and _'/bands/{{_id}}'_. The inputs are the same except for the labels, respectively, _Submit_ and _Update_.
+#Notes#
 
 _index.html_ connects to the router because the router runs _fs.readFile('/path/name.html').
 _view_ could also be _mustache_. _render()_ is a method of mustache.
 
 Mustache merges a template and an object from the database.
 
+#Run Your App#
 To run the app, from the home directory, in different tabs: 
 
 ```
