@@ -30,21 +30,19 @@ var mustache = require('mustache'),
 var mime = require('mime');
 ```
 
-The _index.html_ page has no links except to routes. The router has a route to _/public/*_ to anything in the _/public/_ directory can be linked, including _/public/style.css_. Remember to include the leading _/_. Why?
+The _index.html_ page has no links except to routes. The router has a route to _/public/*_ to anything in the _/public/_ directory can be linked, including _/public/style.css_. Remember to include the leading _/_. Without the leading _/_ it'll look in the current directory (_index.html_ is not in the home directory).
 
 To use *mustache*:
 
-_Tags_ are enclosed in double curly-braces (mustaches).
+_Tags_ are enclosed in double curly-braces (mustaches). Tags are executed once, on one object from the database.
 
-A _section_ or _block_ starts with a _#_ and ends with a _/_.
-
-What's the difference between a tag and a section?
+A _section_ or _block_ starts with a _#_ and ends with a _/_. Sections are executed for every object in the array (many items from the database).
 
 On the _index.html_ page make with two forms, each with one input. Both inputs are _type=submit_. 
 
 One input has a value of _Update_, with its _form action=_ going to _'/bands/{{_id}/delete'_ and _method="POST"_
 
-Is there a convention that get and post are lower case on HTML pages and upper case in routers?
+_GET_ and _POST_ can be upper or lower case but the convention is always upper case.
 
 The other input has a value of _Destroy_, with its _form action=_ going to _'/bands/{{_id}}/edit'_ and _method="GET"_.
 
@@ -70,7 +68,10 @@ Make a mustache section for bands:
 
 The _new.html_ and _edit.html_ pages are similar. Each has a form
 
+_index.html_ connects to the router because the router runs _fs.readFile('/path/name.html').
+_view_ could also be _mustache_. _render()_ is a method of mustache.
 
+Mustache merges a template and an object from the database.
 
 To run the app, from the home directory, in different tabs: 
 
