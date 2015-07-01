@@ -28,5 +28,58 @@ var monk = require('monk'),
 var qs = require('qs'),
 var mustache = require('mustache'),
 var mime = require('mime');
-var routes = require('routes'),
+```
+
+The _index.html_ page has no links except to routes. The router has a route to _/public/*_ to anything in the _/public/_ directory can be linked, including _/public/style.css_. Remember to include the leading _/_. Why?
+
+To use *mustache*:
+
+_Tags_ are enclosed in double curly-braces (mustaches).
+
+A _section_ or _block_ starts with a _#_ and ends with a _/_.
+
+What's the difference between a tag and a section?
+
+On the _index.html_ page make with two forms, each with one input. Both inputs are _type=submit_. 
+
+One input has a value of _Update_, with its _form action=_ going to _'/bands/{{_id}/delete'_ and _method="POST"_
+
+Is there a convention that get and post are lower case on HTML pages and upper case in routers?
+
+The other input has a value of _Destroy_, with its _form action=_ going to _'/bands/{{_id}}/edit'_ and _method="GET"_.
+
+
+
+
+the other _Destroy_.
+
+On the _index.html_ page use these mustache tags to symbolize database fields:
+
+```
+{{_id}}
+{{name}}
+```
+
+Make a mustache section for bands:
+
+```
+{{#bands}
+...
+{{/bands}}
+```
+
+The _new.html_ and _edit.html_ pages are similar. Each has a form
+
+
+
+To run the app, from the home directory, in different tabs: 
+
+```
+npm start
+mongod
+```
+
+Open browser to specified port.
+
+
 
