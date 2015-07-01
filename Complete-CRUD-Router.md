@@ -23,11 +23,17 @@ The same files plus ```fs``` must be required in ```router.js```. (```fs``` does
 
 ```
 var fs = require('fs'),
-var routes = require('routes'),
-var monk = require('monk'),
+var routes = require('routes')(), (note second set of parentheses)
+var db = require('monk')('localhost/music'), (note second argument, and that it's not monk = require('monk') )
 var qs = require('qs'),
-var mustache = require('mustache'),
+var mustache = require('mustache'), (or view = require('mustache'),)
 var mime = require('mime');
+```
+
+Set two more variables:
+
+```
+var bands = db.get('bands'), (get is a method of monk)
 ```
 
 #HTML Pages#
@@ -72,16 +78,33 @@ Make the router in _router.js_. Routes include:
 '/songs'
 '/songs/new'
 '/songs/edit'
+'/songs/destroy'
 '/public/*'
 ```
-
-
 
 Make each route using _routes.addRoute('route', callback function)_.
 
 Each route should include _res.setHeader('Content-Type', content-type);_ Content type is usually _'text.html'_ but can also be a mime dynamic setting.
 
+Each route should specify if it uses GET or POST or both.
 
+```'/songs'``` uses GET and ```'/songs/new'``` uses POST.
+
+```'/songs/edit``` should use UPDATE and ```'/songs/destroy``` should use DELETE but these aren't HTML request methods. Instead we have to make work-arounds.
+
+##/songs##
+
+
+#Set up database#
+
+In the terminal in a new tab, ```mongo``` to start the database CLI.
+
+```
+show dbs
+use music
+```
+
+Add a collection. Are collections added implicitly?
 
 #Notes#
 
