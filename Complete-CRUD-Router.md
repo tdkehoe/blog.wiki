@@ -40,16 +40,11 @@ A _section_ or _block_ starts with a _#_ and ends with a _/_. Sections are execu
 
 On the _index.html_ page make with two forms, each with one input. Both inputs are _type=submit_. 
 
-One input has a value of _Update_, with its _form action=_ going to _'/bands/{{_id}/delete'_ and _method="POST"_. (Value can mean something written in HTML.) All form actions must be routes.
+One input has a value of _Update_, with its _form action=_ going to _'/bands/{{_id}/edit'_ and _method="GET"_. (Value can mean something written in HTML.) All form actions must be routes.
 
 _GET_ and _POST_ can be upper or lower case but the convention is always upper case.
 
-The other input has a value of _Destroy_, with its _form action=_ going to _'/bands/{{_id}}/edit'_ and _method="GET"_.
-
-
-
-
-the other _Destroy_.
+The other input has a value of _Destroy_, with its _form action=_ going to _'/bands/{{_id}}/delete'_ and _method="POST"_.
 
 On the _index.html_ page use these mustache tags to symbolize database fields:
 
