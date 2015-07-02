@@ -135,17 +135,7 @@ Content type is usually ```'text.html'``` but the _/public/*_ route has dynamic 
 
 Each route should specify if it uses GET or POST or both.
 
-```
-'/bands'
-``` 
-
-uses GET and 
-
-```
-'/bands/new'
-``` 
-
-uses GET and POST.
+```'/bands'``` uses GET and ```'/bands/new'``` uses GET and POST.
 
 ```
 if (req.method === 'GET') {
@@ -157,7 +147,7 @@ or
 if (req.method === 'POST') {
 ```
 
-```'/bands/:id/edit'``` should use UPDATE and ```'/bands/:id/delete'``` should use DELETE but these aren't HTML request methods. Instead we have to make work-arounds. ```'/bands/:id/edit`` uses GET and ```'/bands/:id/delete'``` uses POST.
+```'/bands/:id/edit'``` should use UPDATE and ```'/bands/:id/delete'``` should use DELETE but these aren't HTML request methods. Instead we have to make work-arounds. ```'/bands/:id/edit'``` uses GET and ```'/bands/:id/delete'``` uses POST.
 
 
 
