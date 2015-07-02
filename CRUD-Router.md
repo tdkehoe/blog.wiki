@@ -68,7 +68,7 @@ module.exports = view;
 ```
 
 #HTML Pages
-The _index.html_ page has no links except to routes. The router has a route to _/public/*_ to anything in the _/public/_ directory can be linked, including _/public/style.css_. Remember to include the leading _/_. Without the leading _/_ it'll look in the current directory (_index.html_ is not in the home directory).
+The _index.html_ page has no links except to routes. The router has the route _/public/*_ to anything in the _/public/_ directory can be linked, including _/public/style.css_. Remember to include the leading _/_. Without the leading _/_ it'll look in the current directory (_index.html_ is not in the home directory).
 
 To use *mustache*:
 
