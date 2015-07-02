@@ -5,7 +5,8 @@ app.js (server)
 router.js
 templates/directory/index.html
 templates/directory/new.html
-templates/directory/edit.html (or show.html)
+templates/directory/edit.html
+templates/directory/show.html
 public/style.css
 ```
 
@@ -122,6 +123,5 @@ mongod
 ```
 
 Open browser to specified port.
-
 
 
