@@ -68,9 +68,9 @@ module.exports = view;
 ```
 
 #HTML Pages
-The _index.html_ page has no links except to routes. The router has the route _/public/*_ to anything in the _/public/_ directory can be linked, including _/public/style.css_. Remember to include the leading _/_. Without the leading _/_ it'll look in the current directory (_index.html_ is not in the home directory).
+The _index.html_ page has no links except to routes. The router has the route _/public/*_ so anything in the _/public/_ directory can be linked, including _/public/style.css_. Remember to include the leading _/_. Without the leading _/_ it'll try to find files like _templates/bands/templates/bands/index.html_.
 
-To use *mustache*:
+##Mustache
 
 _Tags_ are enclosed in double curly-braces (mustaches). Tags are executed once, on one object from the database.
 
