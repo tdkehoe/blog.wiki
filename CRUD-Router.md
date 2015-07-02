@@ -77,19 +77,20 @@ _Tags_ are enclosed in double curly-braces (mustaches). Tags are executed once, 
 A _section_ or _block_ starts with a _#_ and ends with a _/_. Sections are executed for every object in the array (many items from the database).
 
 ##Index page##
-On the _index.html_ page make with two forms, each with one input. Both inputs are _type=submit_. 
+On the _index.html_ page make two forms, each with one input. Both inputs are _type=submit_. 
 
-One input has a value of _Update_, with its _form action=_ going to _'/bands/{{_id}/edit'_ and _method="GET"_. (Value can mean something written in HTML.) All form actions must be routes.
+One input has the value _Update_, with its _form action=_ going to _'/bands/{{_id}/edit'_ and _method="GET"_. (Instead of setting the value you can write something between the HTML tags.) All form actions must be routes.
 
 _GET_ and _POST_ can be upper or lower case but the convention is always upper case.
 
-The other input has a value of _Destroy_, with its _form action=_ going to _'/bands/{{_id}}/delete'_ and _method="POST"_.
+The other input has a value of _Delete_, with its _form action=_ going to _'/bands/{{_id}}/delete'_ and _method="POST"_.
 
 On the _index.html_ page use these mustache tags to symbolize database fields:
 
 ```
 {{_id}}
 {{name}}
+{{length}}
 ```
 
 Make a mustache section for bands:
@@ -99,29 +100,57 @@ Make a mustache section for bands:
 ...
 {{/bands}}
 ```
-##New and Edit Pages##
+
+##New and Edit Pages
 The _new.html_ and _edit.html_ pages are similar. Each has a single form with a single input. The forms go to respectively _'/bands/new'_ and _'/bands/{{_id}}'_. The inputs are the same except for the labels, respectively, _Submit_ and _Update_. Both use POST.
 
-#Router#
+#Router
 Make the router in _router.js_. Routes include:
 
 ```
-'/songs'
-'/songs/new'
-'/songs/edit'
-'/songs/destroy'
+'/bands'
+'/bands/new'
+'/bands/:id/show'
+'/bands/:id/edit'
+'/bands/:id/delete'
 '/public/*'
 ```
 
-Make each route using _routes.addRoute('route', callback function)_.
+Make each route using 
 
-Each route should include _res.setHeader('Content-Type', content-type);_ Content type is usually _'text.html'_ but can also be a mime dynamic setting.
+```routes.addRoute('route', function (req, res, url {
+...
+})
+```
+
+##Content Type
+Each route should include
+
+```
+res.setHeader('Content-Type', _content-type_);
+``` 
+
+Content type is usually ```'text.html'``` but the _/public/*_ route has dynamic content type: ```mime.lookup(req.url)```.
+
+##Request Method
 
 Each route should specify if it uses GET or POST or both.
 
-```'/songs'``` uses GET and ```'/songs/new'``` uses POST.
+```'/bands'``` uses GET and ```'/bands/new'``` uses GET and POST.
 
-```'/songs/edit``` should use UPDATE and ```'/songs/destroy``` should use DELETE but these aren't HTML request methods. Instead we have to make work-arounds.
+```
+if (req.method === 'GET') {
+```
+
+or
+
+```
+if (req.method === 'POST') {
+```
+
+```'/bands/:id/edit'``` should use UPDATE and ```'/bands/:id/delete'``` should use DELETE but these aren't HTML request methods. Instead we have to make work-arounds. ```'/bands/:id/edit`` uses GET and ```'/bands/:id/delete'``` uses POST.
+
+
 
 ##/songs##
 
@@ -153,4 +182,3 @@ mongod
 ```
 
 Open browser to specified port.
-
