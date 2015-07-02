@@ -13,7 +13,7 @@ public/style.css
 The following Node modules must be installed. The ```--save``` flag adds the modules to the package.json, enabling you to give your app to someone else.
 
 ```
-npm install routes --save
+npm install i40 --save
 npm install monk --save
 npm install qs --save
 npm install mustache --save
@@ -24,7 +24,7 @@ The same files plus ```fs``` must be required in ```router.js```. (```fs``` does
 
 ```
 var fs = require('fs'),
-var routes = require('routes')(), (note second set of parentheses)
+var routes = require('i40')(), (note second set of parentheses)
 var db = require('monk')('localhost/music'), (note second argument, and that it's not monk = require('monk') )
 var qs = require('qs'),
 var mustache = require('mustache'), (or view = require('mustache'),)
@@ -36,6 +36,37 @@ Set two more variables:
 ```
 var bands = db.get('bands'), (get is a method of monk)
 ```
+
+##View Refactor
+
+The view refactor refactors two lines to one line, and simplifies some typing. Use these modules:
+
+var routes = require('routes')(),
+        fs = require('fs'),
+        db = require('monk')('localhost/music'),
+     songs = db.get('songs'),
+        qs = require('qs'),
+      view = require('./view.js'); // Changed
+      mime = require('mime');
+
+Install the same modules, including mustache.
+
+Add a new file _view.js_:
+
+```
+var   fs = require('fs'),
+mustache = require('mustache');
+
+var view = {
+  render: function (path, data) {
+    var file = fs.readFileSync('templates/' + path + '.html');
+    return mustache.render(file.toString(), data);
+  }
+};
+
+module.exports = view;
+```
+
 
 #HTML Pages#
 The _index.html_ page has no links except to routes. The router has a route to _/public/*_ to anything in the _/public/_ directory can be linked, including _/public/style.css_. Remember to include the leading _/_. Without the leading _/_ it'll look in the current directory (_index.html_ is not in the home directory).
@@ -123,5 +154,4 @@ mongod
 ```
 
 Open browser to specified port.
-
 
