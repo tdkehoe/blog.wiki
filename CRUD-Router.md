@@ -149,9 +149,23 @@ if (req.method === 'POST') {
 
 ```'/bands/:id/edit'``` should use UPDATE and ```'/bands/:id/delete'``` should use DELETE but these aren't HTML request methods. Instead we have to make work-arounds. ```'/bands/:id/edit'``` uses GET and ```'/bands/:id/delete'``` uses POST.
 
+##/bands
 
+Using the unabstracted code:
 
-##/songs##
+```
+  bands.find({}, function(err, docs) {
+      if (err) {throw err; }
+      else {
+        var file = fs.readFileSync('templates/songs/index.html');
+        var template = view.render(file.toString(), {bands: docs});
+        res.end(template);
+```
+
+The first line accesses the database and finds all record. The callback function reads the HTML file. The HTML file is converted to a string, then the object from the database is appended, and the two are rendered to produce a template or webpage. Finally the rendered template is the end of the response.
+
+##/bands/new
+
 
 
 #Set up database#
