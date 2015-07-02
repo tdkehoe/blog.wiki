@@ -135,7 +135,17 @@ Content type is usually ```'text.html'``` but the _/public/*_ route has dynamic 
 
 Each route should specify if it uses GET or POST or both.
 
-```'/bands'``` uses GET and ```'/bands/new'``` uses GET and POST.
+```
+'/bands'
+``` 
+
+uses GET and 
+
+```
+'/bands/new'
+``` 
+
+uses GET and POST.
 
 ```
 if (req.method === 'GET') {
