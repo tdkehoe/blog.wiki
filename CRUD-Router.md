@@ -118,8 +118,8 @@ Make the router in _router.js_. Routes include:
 
 Make each route using 
 
-```routes.addRoute('route', function (req, res, url {
-})
+```
+routes.addRoute('route', function (req, res, url {...})
 ```
 
 ##Content Type
