@@ -49,6 +49,7 @@ That can go at the top or the bottom of the file.
 
 The view refactor refactors two lines to one line, and simplifies some typing. Use these modules:
 
+```
 var routes = require('routes')(),
         fs = require('fs'),
         db = require('monk')('localhost/music'),
@@ -56,6 +57,7 @@ var routes = require('routes')(),
         qs = require('qs'),
       view = require('./view.js'); // Changed
       mime = require('mime');
+```
 
 Install the same modules, including mustache.
 
