@@ -37,6 +37,14 @@ Set two more variables:
 var bands = db.get('bands'), (get is a method of monk)
 ```
 
+The router must also have 
+
+```
+module.exports = routes;
+```
+
+That can go at the top or the bottom of the file.
+
 ##View Refactor
 
 The view refactor refactors two lines to one line, and simplifies some typing. Use these modules:
@@ -149,7 +157,9 @@ if (req.method === 'POST') {
 
 ```'/bands/:id/edit'``` should use UPDATE and ```'/bands/:id/delete'``` should use DELETE but these aren't HTML request methods. Instead we have to make work-arounds. ```'/bands/:id/edit'``` uses GET and ```'/bands/:id/delete'``` uses POST.
 
-##/bands
+##Index route
+
+The index route goes to the index.html page, which displays all the records in the database collection.
 
 Using the unabstracted code:
 
@@ -162,9 +172,147 @@ Using the unabstracted code:
         res.end(template);
 ```
 
-The first line accesses the database and finds all record. The callback function reads the HTML file. The HTML file is converted to a string, then the object from the database is appended, and the two are rendered to produce a template or webpage. Finally the rendered template is the end of the response.
+The first line accesses the database and finds all records. The callback function reads the HTML file. The HTML file is converted to a string, then appends the object from the database, and the two are combined and rendered to produce a template or webpage. Finally the rendered template is the end of the response.
 
-##/bands/new
+Using the abstracted code:
+
+```
+  songs.find({}, function(err, docs) {
+      if (err) {throw err; }
+      else {
+        var template = view.render('songs/index', {songs: docs});
+        res.end(template);
+```
+
+A single line of code reads in the webpage, collects the database object, and renders the template.
+
+##New route
+
+The new route goes to the new page, which enables users to add a new item to the database has a GET request (to display the form page) and a POST request (to send the new data to the database).
+
+Using the unabstracted code:
+
+```
+  if (req.method === 'GET') {
+    var file = fs.readFileSync('templates/bands/new.html');
+    var template = view.render(file.toString(), {});
+    res.end(template);
+```
+
+Using the abstracted code:
+
+```
+  if (req.method === 'GET') {
+    var template = view.render('bands/new', {});
+    res.end(template);
+```
+
+The POST request begins with creating an empty string, then runs an asynchronous accumulator to build the data string.
+
+```
+  if (req.method === 'POST') {
+    var data = '';
+    req.on('data', function(chunk){
+      data += chunk;
+    });
+    req.on('end', function(){
+      var band = qs.parse(data);
+      bands.insert(band, function(err, doc) { // doc is never used
+        if (err) {res.end('error'); }
+        else {
+          res.writeHead(302, {'Location': '/bands'});
+          res.end();
+        }
+      });
+    });
+  }
+```
+
+When the data string is finished the data is parsed and then inserted into the database. Multiple fields can be inserted without specifying the fields (e.g., song name and song length).
+
+##Delete route
+
+The delete route deletes items from the database collection. It redirects to the index page (not to a delete.html page).
+
+```
+routes.addRoute('/bands/:id/delete', function (req, res, url) {
+  if (req.method === 'POST') {
+    bands.remove({_id: url.params.id}, function(err, doc) {
+      if (err) {throw err; }
+      else {
+        res.writeHead(302, {'Location': '/bands'});
+        res.end();
+      }
+    });
+  }
+});
+```
+
+Note that the delete route has a dynamic segment: _:id_.
+
+The delete route makes a POST request.
+
+It accesses the database with the _remove_ method. 
+
+The delete route ends with a redirect to the index page.
+
+##Show route
+
+The show route goes to the show page, which displays everything about a single record in the database collection. It uses a dynamic segment and _findOne_ to access the database collection.
+
+Using the unabstracted code:
+
+```
+routes.addRoute('/songs/:id/show', function (req, res, url) {
+  res.setHeader('Content-Type', 'text/html');
+  if (req.method === 'GET') {
+    songs.findOne({_id: url.params.id}, function(err, doc) {
+      if (err) {throw err; }
+      else {
+        var file = fs.readFileSync('templates/songs/show.html');
+        var template = view.render(file.toString(), {songs: doc}); // doc (singular)
+        res.end(template);
+      }
+    });
+  }
+});
+```
+
+Using the abstracted code:
+
+```
+routes.addRoute('/songs/:id/show', function (req, res, url) {
+  res.setHeader('Content-Type', 'text/html');
+  if (req.method === 'GET') {
+    songs.findOne({_id: url.params.id}, function(err, doc) {
+      if (err) {throw err; }
+      else {
+        var template = view.render('songs/show', {songs: doc});
+        res.end(template);
+      }
+    });
+  }
+});
+```
+
+##Public (splat) route
+
+This route hooks up _style.css_, etc. No GET or POST request is needed.
+
+```
+routes.addRoute('/public/*', function (req, res, url) {
+  res.setHeader('Content-Type', mime.lookup(req.url));
+  fs.readFile('./' + req.url, function (err, file) {
+    if (err) {
+      res.setHeader('Content-Type', 'text/html');
+      res.end('404');
+    }
+    else {
+      res.end(file);
+    }
+  });
+});
+```
 
 
 
