@@ -82,6 +82,8 @@ The _index.html_ page has no links except to routes. The router has the route _/
 
 ##Mustache
 
+Mustache merges a template and an object from the database and then renders a webpage. This is the _model-view-controller_ system. The router is the controller, the data is the model, and template is the view.
+
 _Tags_ are enclosed in double curly-braces (mustaches). Tags are executed once, on one object from the database.
 
 A _section_ or _block_ starts with a _#_ and ends with a _/_. Sections are executed for every object in the array (many items from the database).
@@ -316,26 +318,6 @@ routes.addRoute('/public/*', function (req, res, url) {
 });
 ```
 
-
-
-#Set up database#
-
-In the terminal in a new tab, ```mongo``` to start the database CLI.
-
-```
-show dbs
-use music
-```
-
-Add a collection. Are collections added implicitly?
-
-#Notes#
-
-_index.html_ connects to the router because the router runs _fs.readFile('/path/name.html').
-_view_ could also be _mustache_. _render()_ is a method of mustache.
-
-Mustache merges a template and an object from the database.
-
 #Run Your App#
 To run the app, from the home directory, in different tabs: 
 
@@ -345,3 +327,11 @@ mongod
 ```
 
 Open browser to specified port.
+
+There's no need to do anything else with the database. If you want to look at database, open another tab in the terminal and enter ```mongo```. You can then run commands such as
+
+```
+show dbs
+use music
+db.bands.find()
+```
