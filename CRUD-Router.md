@@ -102,7 +102,7 @@ The other input has a value of _Delete_, with its _form action=_ going to _'/ban
 On the _index.html_ page use these mustache tags to symbolize database fields:
 
 ```
-{{_id}}
+{{_id}} // not :id
 {{name}}
 {{length}}
 ```
