@@ -12,6 +12,8 @@ public/style.css
 
 The following Node modules must be installed. The ```--save``` flag adds the modules to the package.json, enabling you to give your app to someone else.
 
+How do you install package.json?
+
 ```
 npm install i40 --save
 npm install monk --save
