@@ -3,7 +3,14 @@ Callback functions are asynchronous. Asynchronous code is executed after synchro
 Highlight synchronous and asynchronous commands.
 
 #Unpack Abstractions
+
+See wiki page "JavaScript Arrays to Objects".
+
 Unpack abstractions; abstract repetitive code.
+
+Chrome Dev Tools unpacks abstractions. If you open your website in Chrome, then open Dev Tools, then look at the code in _Sources_, you'll see your unabstracted code. E.g., a Mustache command {{#movies}}...{{/movies} to iterate through a MongoDB collection of objects is replaced by the iterated results.
+
+#JavaScript Error Messages
 
 Cannot read property 'fn' of undefined.
 No route found.
