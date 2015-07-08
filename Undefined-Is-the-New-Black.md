@@ -24,3 +24,7 @@ The lesson is that if you get stuck on a bug, look if there are any other bugs.
 
 #Is It Plugged In?
 If your app requires a server and MongoDB running, keep terminal windows open for both server and MongoDB to see if one stops running.
+
+#ENOENT
+
+No route found.
