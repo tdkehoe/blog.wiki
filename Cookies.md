@@ -1,3 +1,5 @@
+This code will set two headers:
+
 ```
 var http = require('http'),
 fs = require('fs');
@@ -16,6 +18,8 @@ server.listen(2001, function() {
 
 Don't send multiple _res.setHeader_, the last response will override something.
 
+The following code encrypts a cookie, using NodeSession. It then reads (```get```) a cookie, sets (```put```) a cookie, then deletes (```forget```) the cookie.
+
 ```
 var    http = require('http'),
          fs = require('fs'),
@@ -33,8 +37,6 @@ var server = http.createServer(function(req, res) {
     var template = fs.readFileSync('./index.html');  // a simple router
     res.end(template);
   })
-  // res.setHeader('Set-Cookie', ['bestDog=Sarge', 'dogsBestFriend=Turbo']);
-
 })
 
 server.listen(2001, function() {
