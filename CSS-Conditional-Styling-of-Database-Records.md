@@ -1,0 +1,1 @@
+In the mustache template include a conditional to add an HTML class if a record includes a target property, then style the CSS on that class (or lack of that class).
