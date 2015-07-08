@@ -15,3 +15,31 @@ server.listen(2001, function() {
 ```
 
 Don't send multiple _res.setHeader_, the last response will override something.
+
+```
+var    http = require('http'),
+         fs = require('fs'),
+NodeSession = require('node-session');
+
+var session = new NodeSession({secret: 'Q3UBzdH9GEfiRCTKbi5MTPyChpzXLsTD'});
+
+var server = http.createServer(function(req, res) {
+  session.startSession(req, res, function() {
+    console.log("Before: " + req.session.get('bestDog')); // read cookie
+    req.session.put('bestDog', 'Sarge'); // add cookie
+    console.log("Cookie added: " + req.session.get('bestDog')); // read cookie
+
+    req.session.forget('bestDog')
+    console.log("What cookie?: " + req.session.get('bestDog')); // read cookie
+
+    var template = fs.readFileSync('./index.html');
+    res.end(template);
+  })
+  // res.setHeader('Set-Cookie', ['bestDog=Sarge', 'dogsBestFriend=Turbo']);
+
+})
+
+server.listen(2001, function() {
+  console.log("Server running on 2001.");
+});
+```
