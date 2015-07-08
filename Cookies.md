@@ -5,7 +5,7 @@ fs = require('fs');
 var server = http.createServer(function(req, res) {
   console.log(req.headers['cookie']);
   var template = fs.readFileSync('./index.html');
-  res.setHeader('Set-Cookie', ['bestDog=Sarge', 'dogsBestFriend=Turbo');
+  res.setHeader('Set-Cookie', ['bestDog=Sarge', 'dogsBestFriend=Turbo']);
   res.end(template);
 })
 
