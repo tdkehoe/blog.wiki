@@ -14,18 +14,20 @@ _.env_ is secure if it only exists on your computer, i.e., you don't upload it t
 
 Set these environmental variable in Heroku.
 
-
+```
 process.env.PORT
 install dotenv
 process.env.MONGOLAB_URI
+```
 
 ##Configure package.json (switch nodemon for node in the "start" property)
 add .env and node_modules to .gitignore
 
 ##Heroku Setup
 
-run heroku create from inside the root of your app
-run heroku addons:create mongolab from inside the root of your app
+run ```heroku create``` from inside the root of your app
+
+run ```heroku addons:create mongolab``` from inside the root of your app
 
 ##Deploy
 
