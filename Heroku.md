@@ -1,1 +1,34 @@
-Heroku
+Heroku Deployment Steps
+
+Set up a file _.env_. Put environmental variables here, such as:
+
+```
+MONGOLAB_URI=localhost/blog
+SECRET='Q3UBzdH9GEfiRCTKbi5MTPyChpzXLsTD'
+PORT=8800;
+```
+
+_.env_ is secure if it only exists on your computer, i.e., you don't upload it to Heroku.
+
+##Configure env variables
+
+Set these environmental variable in Heroku.
+
+
+process.env.PORT
+install dotenv
+process.env.MONGOLAB_URI
+
+##Configure package.json (switch nodemon for node in the "start" property)
+add .env and node_modules to .gitignore
+
+##Heroku Setup
+
+run heroku create from inside the root of your app
+run heroku addons:create mongolab from inside the root of your app
+
+##Deploy
+
+Commit all changes to git
+Run git push heroku master
+run heroku open when complete
