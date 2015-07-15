@@ -47,3 +47,7 @@ Process ID is the first number in the response.
 ```ps -ax | grep node```
 
 ```killall -9 node```
+
+#Not 12 0r 24 Hex 
+
+MongoDB is sending this error message. You're sending something to MongoDB other than database object, possibly a route instead of having the route action send the database object.
