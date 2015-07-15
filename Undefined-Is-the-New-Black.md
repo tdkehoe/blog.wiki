@@ -28,3 +28,7 @@ If your app requires a server and MongoDB running, keep terminal windows open fo
 #ENOENT
 
 No route found.
+
+#Error: listen EADDRINUSE
+
+Server process already running.
