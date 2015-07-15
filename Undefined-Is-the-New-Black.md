@@ -32,3 +32,5 @@ No route found.
 #Error: listen EADDRINUSE
 
 Server process already running.
+
+```killall -9 node```
