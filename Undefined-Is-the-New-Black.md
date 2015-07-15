@@ -33,4 +33,17 @@ No route found.
 
 Server process already running.
 
+```
+"start": "node --harmony app.js",
+"dev": "nodemon --harmony app.js"
+```
+
+```ps | grep node```
+
+Process ID is the first number in the response.
+
+```kill <processId>```
+
+```ps -ax | grep node```
+
 ```killall -9 node```
