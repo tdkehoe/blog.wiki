@@ -43,9 +43,9 @@ The third line does a _find_ operation on the collection we specified in the sec
 
 The callback function in the third line has two parameters. The _err_ error parameter is unused. The _docs_ parameter is what the database returns. In MongoDB, _records_ are called _documents_ so an array of records can be called _docs_. The database returns an array of objects, with the data we requested.
 
-The fourth line creates an object that we will call our _data object_. The data object contains the values we want Handlebars to insert the variables on our _.hbs_ page. The first property is the _docs_ that came from the database. Here the key is called _fromDB_ to indicate that these are the _docs_ that came from the database.
+The fourth line creates an object that we will call our _data object_. The data object contains the values we want Handlebars to insert the variables on our _.hbs_ page. On the fifth line, the first property is the _docs_ that came from the database. Here the key is called _fromDB_ to indicate that these are the _docs_ that came from the database.
 
-You can put other things in the data object. Here we put a value to fill the Handlebars variable _{{title}}_ on the _.hbs_ page.
+You can put other things in the data object. On the sixth line we put a value to fill the Handlebars variable _{{title}}_ on the _.hbs_ page.
 
 The last line of this route sends an HTTP _response_ that _renders_ an HTML page. ```res.render``` takes two arguments because it combines two items to create an HTML page. The first argument here is _'userlist'_, which is the file _userlist.hbs_ (How does Express know this?) The second argument here is the data object. 
 
