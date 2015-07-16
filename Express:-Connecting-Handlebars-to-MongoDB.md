@@ -23,9 +23,9 @@ The Handlebars variables are ```{{quote}}``` and ```{{_id}}```.
 The Handlebars commands link to the database, via Express middleware. _index.js_ includes the route _/userlist_:
 
 ```
-router.get('/userlist', function(req, res) {
+router.get('/userlist', function (req, res) {
     var collection = req.db.get('quotes');
-    collection.find({}, {}, function(err, docs) {
+    collection.find({}, {}, function (err, docs) {
         var obj = {
           fromDB: docs,
           title: "This is a title of the page"
