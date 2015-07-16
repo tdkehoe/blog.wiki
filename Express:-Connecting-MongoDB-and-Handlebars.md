@@ -14,35 +14,33 @@ Handlebars uses _templates_ that look like HTML files but end in _.hbs_. For exa
 </div>
 ```
 
-The items in double curly braces are handlebars statements. They are _commands_ and _variables_. This page has four handlebars statements:
+The items in double curly braces are handlebars statements. They are _commands_ and _variables_. This page has two Handlebars commands and two handlebars variables:
 
-```{{#fromDB}}``` and it's closing statement ```{{/fromDB}}```.
+The Handlebars commands are ```{{#fromDB}}``` and its closing statement ```{{/fromDB}}```.
 
-```{{quote}}```
+The Handlebars variables are ```{{quote}}``` and ```{{_id}}```.
 
-```{{_id}}```
-
-The first Handlebars statement is a command. It links to the database, via Express middleware:
-
-```{{#fromDB}}``` connects to _index.js_. _index.js_ includes the route _/userlist_:
-
-The other two Handlebars statements are variables.
+The Handlebars commands link to the database, via Express middleware. _index.js_ includes the route _/userlist_:
 
 ```
-/* INDEX route. GET Userlist page. */
 router.get('/userlist', function(req, res) {
-    var db = req.db;
-    var collection = db.get('quotes');
+    var collection = req.db.get('quotes');
     collection.find({},{},function(e,docs){
-        // render userlist.hbs
         var obj = {
           fromDB: docs,
-          title: "This is a list of something"
+          title: "This is a title of the page"
         }
         res.render('userlist', obj);
     });
 });
 ```
+
+The first line specifies that this is a router for GET requests from the browser when it tries to load _/userlist_.
+
+The second line points _collection_ to a request to the database to get the collection _quotes_.
+
+The third line does a _find_ operation on the collection we specified in the second line. 
+
 
 ```res.render``` takes two arguments because it combines two items to create an HTML page. The first argument here is _'userlist'_, which is the file _userlist.hbs_ (How does Express know this?) The second argument here a data object. The data object provides values to 
 
