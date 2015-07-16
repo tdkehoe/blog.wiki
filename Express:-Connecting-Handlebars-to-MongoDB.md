@@ -1,3 +1,5 @@
+#Reading From the Database To a .HBS Template
+
 Handlebars uses _templates_ that look like HTML files but end in _.hbs_. For example:
 
 ```
@@ -52,3 +54,5 @@ You can put other things into the data object. On the sixth line we add a kadiga
 The last line of this route sends an HTTP _response_ that _renders_ an HTML page. ```res.render``` takes two arguments because it combines two items to create an HTML page. The first argument here is _'userlist'_, which is the file _userlist.hbs_ (How does Express know this?) The second argument is the data object. Handlebars is now able to fill its variables on _userlist.hbs_ with values from the database.
 
 (Are Handlebars and npm hbs the same thing?)
+
+#Insert a New Document Into the Database From a .hbs Page
