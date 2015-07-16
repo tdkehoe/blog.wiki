@@ -25,7 +25,7 @@ The Handlebars commands link to the database, via Express middleware. _index.js_
 ```
 router.get('/userlist', function(req, res) {
     var collection = req.db.get('quotes');
-    collection.find({},{},function(e,docs){
+    collection.find({},{},function(err,docs){
         var obj = {
           fromDB: docs,
           title: "This is a title of the page"
@@ -41,9 +41,12 @@ The second line points _collection_ to a request to the database to get the coll
 
 The third line does a _find_ operation on the collection we specified in the second line. The first argument is an empty object, which tells the database to return all documents (records) in the collection. The second argument is also an empty object, which tells the database to return all fields (instead of doing a _projection_ that limits the fields returned). These two empty objects could be left out, e.g., ```collection.find()```, except that we want to run a callback function so we need the two empty objects as placeholders before the callback function.
 
+The callback function in the third line has two parameters. The _err_ error parameter is unused. The _docs_ parameter is what the database returns. In MongoDB, _records_ are called _documents_ so an array of records can be called _docs_. The database returns an array of objects, with the data we requested.
 
+The fourth line creates an object that we will call our _data object_. The data object contains the values we want Handlebars to insert the variables on our _.hbs_ page. The first property is the _docs_ that came from the database. Here the key is called _fromDB_ to indicate that these are the _docs_ that came from the database.
 
+You can put other things in the data object. Here we put a value to fill the Handlebars variable _{{title}}_ on the _.hbs_ page.
 
-```res.render``` takes two arguments because it combines two items to create an HTML page. The first argument here is _'userlist'_, which is the file _userlist.hbs_ (How does Express know this?) The second argument here a data object. The data object provides values to 
+The last line of this route sends an HTTP _response_ that _renders_ an HTML page. ```res.render``` takes two arguments because it combines two items to create an HTML page. The first argument here is _'userlist'_, which is the file _userlist.hbs_ (How does Express know this?) The second argument here is the data object. 
 
-Are Handlebars and npm hbs the same thing?
+(Are Handlebars and npm hbs the same thing?)
