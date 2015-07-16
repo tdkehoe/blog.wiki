@@ -56,3 +56,24 @@ The last line of this route sends an HTTP _response_ that _renders_ an HTML page
 (Are Handlebars and npm hbs the same thing?)
 
 #Insert a New Document Into the Database From a .hbs Page
+
+```
+router.post('/addquote', function(req, res) {
+    var quote = req.body.quote;
+    var collection = req.db.get('quotes');
+
+    // Submit to the DB
+    collection.insert({
+        "quote" : quote
+    }, function (err, doc) {
+        if (err) {
+            // If it failed, return error
+            res.send("There was a problem adding the information to the database.");
+        }
+        else {
+            // And forward to success page
+            res.redirect("/userlist"); // works with or without preceding slash
+        }
+    });
+});
+```
