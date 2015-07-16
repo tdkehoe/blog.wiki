@@ -55,6 +55,8 @@ The last line of this route sends an HTTP _response_ that _renders_ an HTML page
 
 (Are Handlebars and npm hbs the same thing?)
 
+Handlebars takes all variables and converts them to strings.
+
 #Insert a New Document Into the Database From a .hbs Page
 
 ```
