@@ -37,7 +37,7 @@ router.get('/userlist', function(req, res) {
 
 The first line specifies that this is a router for GET requests from the browser when loads _/userlist_.
 
-The second line points _collection_ to a request to the database to get the collection _quotes_.
+The second line points the variable _collection_ to a request to the database to get the collection _quotes_.
 
 The third line does a _find_ operation on the collection we specified in the second line. The first argument is an empty object, which tells the database to return all documents (records) in the collection. The second argument is also an empty object, which tells the database to return all fields (instead of doing a _projection_ that limits the fields returned). These two empty objects could be left out, e.g., ```collection.find()```, except that we want to run a callback function so we need the two empty objects as placeholders before the callback function.
 
