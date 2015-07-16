@@ -35,7 +35,7 @@ router.get('/userlist', function(req, res) {
 });
 ```
 
-The first line specifies that this is a router for GET requests from the browser when it tries to load _/userlist_.
+The first line specifies that this is a router for GET requests from the browser when loads _/userlist_.
 
 The second line points _collection_ to a request to the database to get the collection _quotes_.
 
