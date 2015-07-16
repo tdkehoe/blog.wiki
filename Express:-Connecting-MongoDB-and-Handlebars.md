@@ -45,3 +45,5 @@ router.get('/userlist', function(req, res) {
 ```
 
 ```res.render``` takes two arguments because it combines two items to create an HTML page. The first argument here is _'userlist'_, which is the file _userlist.hbs_ (How does Express know this?) The second argument here a data object. The data object provides values to 
+
+Are Handlebars and npm hbs the same thing?
