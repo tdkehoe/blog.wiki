@@ -222,9 +222,9 @@ To unstage a file that hasn't been committed:
 
 <strong>git reset HEAD file.name</strong>
 
-To trash a committed file:
+To revert to the last saved version of your file:
 
-<strong>git checkout -- file.name</strong>
+```git checkout -- file.name```
 
 Be careful with <strong>checkout</strong>, it can't be undone.
 
