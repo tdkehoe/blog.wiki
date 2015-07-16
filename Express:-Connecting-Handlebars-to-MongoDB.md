@@ -49,6 +49,6 @@ On the fifth line, the first property is the _docs_ that came from the database.
 
 You can put other things into the data object. On the sixth line we add a kadigan value to fill the Handlebars variable _{{title}}_ on the _.hbs_ page.
 
-The last line of this route sends an HTTP _response_ that _renders_ an HTML page. ```res.render``` takes two arguments because it combines two items to create an HTML page. The first argument here is _'userlist'_, which is the file _userlist.hbs_ (How does Express know this?) The second argument here is the data object. 
+The last line of this route sends an HTTP _response_ that _renders_ an HTML page. ```res.render``` takes two arguments because it combines two items to create an HTML page. The first argument here is _'userlist'_, which is the file _userlist.hbs_ (How does Express know this?) The second argument is the data object. Handlebars is now able to fill its variables on _userlist.hbs_ with values from the database.
 
 (Are Handlebars and npm hbs the same thing?)
