@@ -63,19 +63,23 @@ Handlebars takes all variables and converts them to strings.
 router.post('/addquote', function(req, res) {
     var quote = req.body.quote;
     var collection = req.db.get('quotes');
-
-    // Submit to the DB
-    collection.insert({
-        "quote" : quote
-    }, function (err, doc) {
+    collection.insert({"quote": quote}, function (err, doc) {
         if (err) {
-            // If it failed, return error
             res.send("There was a problem adding the information to the database.");
         }
         else {
-            // And forward to success page
             res.redirect("/userlist"); // works with or without preceding slash
         }
     });
 });
 ```
+
+The first line specifies that this is a route with a POST request on the '/addquote' route, with a callback function taking HTML request and response as parameters.
+
+The second line sets _quote_ as the _quote_ section of the HTTP request body.
+
+The third line sets _collection_ as a HTTP request to the database collection 'quotes'.
+
+The fourth line inserts data into our database collection. _quote_ is inserted into the field "quote". The callback function has two parameters. The first is the error, which we handle on the next few lines. The second parameter is the document we're inserting into, which we don't use.
+
+The last line is a redirect. POST methods always end in redirects, not rendered pages, so that the user doesn't click the _Submit_ button twice and insert a second record. The redirect works with or without the slash ('userlist' and '/userlist' are the same).
