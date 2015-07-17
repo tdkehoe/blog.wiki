@@ -11,3 +11,7 @@ Ecmascript cream.
 When we don't know the answer we respond "Undefined."
 
 We count everything in zero-base.
+
+User authentication joke: catholicism.org's register page starts with an authentication error.
+
+100% solid gold
