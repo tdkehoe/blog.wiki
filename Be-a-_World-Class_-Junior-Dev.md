@@ -1,6 +1,6 @@
 Other junior devs use three equals signs. _World-class_ junior devs use four equals signs.
 
-Other junior devs use six data types. _World-class_ junior devs also have the !Awesome! data type. This is just like a string, except it's awesome.
+Other junior devs use six data types. _World-class_ junior devs also have the ¡Awesome! data type. This is just like a string, except it's awesome.
 
 Other junior devs listen to podcasts on 2x speed, twice. _World-class_ junior devs listen to podcasts backwards, to catch hidden messages. For example, the phrase "the prototype chain" backwards is "Smoking marijuana is fun!"
 
@@ -15,3 +15,5 @@ We count everything in zero-base.
 User authentication joke: catholicism.org's register page starts with an authentication error.
 
 100% solid gold
+
+Mr. and Mrs. Git
