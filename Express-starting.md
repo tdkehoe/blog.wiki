@@ -18,4 +18,20 @@ cd into the directory with the last word typed.
 
 ```npm install```
 
+#Hiding Keys in .env 
 
+Make .env directory.
+
+```
+KEY_NAME=rgwegthth
+```
+
+```
+process.env.KEY_NAME
+```
+
+At the top of _app.js_ ```require('dotenv').load();```
+
+```
+npm install dotenv --save
+```
