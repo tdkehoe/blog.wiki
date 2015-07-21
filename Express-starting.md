@@ -18,6 +18,7 @@ cd into the directory with the last word typed.
 
 ```npm install```
 
+
 #Hiding Keys in .env 
 
 Make .env directory.
@@ -35,3 +36,5 @@ At the top of _app.js_ ```require('dotenv').load();```
 ```
 npm install dotenv --save
 ```
+
+heroku config
