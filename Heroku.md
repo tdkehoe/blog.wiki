@@ -29,6 +29,26 @@ run ```heroku create``` from inside the root of your app
 
 run ```heroku addons:create mongolab``` from inside the root of your app
 
+
+#Config Environmental Variables
+
+```
+$ heroku config:set GITHUB_USERNAME=joesmith
+Adding config vars and restarting myapp... done, v12
+GITHUB_USERNAME: joesmith
+
+$ heroku config
+GITHUB_USERNAME: joesmith
+OTHER_VAR:    production
+
+$ heroku config:get GITHUB_USERNAME
+joesmith
+
+$ heroku config:unset GITHUB_USERNAME
+Unsetting GITHUB_USERNAME and restarting myapp... done, v13
+```
+
+
 ##Deploy
 
 Commit all changes to git
