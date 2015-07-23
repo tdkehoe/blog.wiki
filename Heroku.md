@@ -27,6 +27,8 @@ add .env and node_modules to .gitignore
 
 run ```heroku create``` from inside the root of your app
 
+```heroku open```
+
 run ```heroku addons:create mongolab``` from inside the root of your app
 
 
