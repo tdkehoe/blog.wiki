@@ -67,6 +67,12 @@ Then configure the environmental variable:
 
 ???include the index route???
 
+???How to access Mongo in Heroku???
+
+#Heroku Logs
+
+```heroku logs```
+
 ##Deploy
 
 Commit all changes to git
