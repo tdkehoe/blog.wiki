@@ -32,7 +32,7 @@ process.env.MONGOLAB_URI
 #.gitignore
 add .env and node_modules to .gitignore
 
-???or node_modules/???
+not node_modules/
 
 ##Heroku Setup
 
