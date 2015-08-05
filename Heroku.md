@@ -1,3 +1,13 @@
+#Push To Heroku
+
+Whenever you save changes to your files locally you must push to Heroku:
+
+```
+git add file.name
+git commit -m "Changes"
+git push origin master
+```
+
 #Heroku Deployment Steps
 
 Set up a file _.env_. Put environmental variables here, such as:
