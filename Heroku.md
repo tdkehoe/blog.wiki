@@ -50,6 +50,22 @@ $ heroku config:unset GITHUB_USERNAME
 Unsetting GITHUB_USERNAME and restarting myapp... done, v13
 ```
 
+#Set Up MongoDB
+run ```heroku addons:create mongolab``` from inside the root of your app
+
+In _apps.js_ include this line 
+
+```var db = require('monk')(process.env.MONGOLAB_URI);```
+
+above this line
+
+```var app = express();```
+
+Then configure the environmental variable:
+
+```heroku config:set MONGOLAB_URI=https://mighty-shelf-5535.herokuapp.com/```
+
+???include the index route???
 
 ##Deploy
 
