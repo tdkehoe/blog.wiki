@@ -1,4 +1,4 @@
-Heroku Deployment Steps
+#Heroku Deployment Steps
 
 Set up a file _.env_. Put environmental variables here, such as:
 
@@ -21,6 +21,15 @@ process.env.MONGOLAB_URI
 ```
 
 ##Configure package.json (switch nodemon for node in the "start" property)
+
+```
+"scripts": {
+    "start": "node --harmony app.js",
+    "dev": "nodemon --harmony app.js"
+  },
+```
+
+#.gitignore
 add .env and node_modules to .gitignore
 
 ##Heroku Setup
