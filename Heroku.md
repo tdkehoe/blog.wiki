@@ -72,11 +72,7 @@ above this line
 
 ```var app = express();```
 
-Then configure the environmental variable:
-
-```heroku config:set MONGOLAB_URI=https://mighty-shelf-5535.herokuapp.com/```
-
-???include the index route???
+Don't configure the environmental variable MONGOLAB_URI. This is set when you run ``heroku addons:create mongolab```. You can see this environmental variable  with this command: ```heroku config | grep MONGOLAB_URI```. There's no reason to change this or see it.
 
 ???How to access Mongo in Heroku???
 
