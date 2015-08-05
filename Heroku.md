@@ -8,7 +8,7 @@ SECRET='Q3UBzdH9GEfiRCTKbi5MTPyChpzXLsTD'
 PORT=8800;
 ```
 
-_.env_ is secure if it only exists on your computer, i.e., you don't upload it to Heroku.
+_.env_ is secure if it only exists on your computer, i.e., you don't upload it to Heroku. Put it in your .gitignore.
 
 ##Configure env variables
 
