@@ -20,13 +20,13 @@ PORT=8800;
 
 _.env_ is secure if it only exists on your computer, i.e., you don't upload it to Heroku. Put it in your .gitignore.
 
-#Set connecttion URI
+#Set Connection URI
 
 ```
 var db = require('monk')(process.env.MONGOLAB_URI);
 ```
 
-goes into _app.js_ or the routes file, but not both.
+goes into _app.js_ or the routes file, but not both. It goes into the file where the database is accessed.
 
 ##Configure package.json (switch nodemon for node in the "start" property)
 
