@@ -25,7 +25,7 @@ git commit -m "Initial commit"
 # Check If Express Is Running
 
 ```
-node app.js
+npm run start
 ```
 
 Open your browser to ```localhost:3000```
