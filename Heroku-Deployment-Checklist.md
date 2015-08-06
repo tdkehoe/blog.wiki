@@ -84,6 +84,8 @@ heroku config:get process.env.MONGOLAB_URI
 ```
 
 To remove an environmental variable:
+
+```
 heroku config:unset process.env.MONGOLAB_URI
 ```
 
