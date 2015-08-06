@@ -19,7 +19,16 @@ git add -A
 git commit -m "Initial commit"
 ```
 
+# Check If Express Is Running
 
+
+Open your browser to ```localhost:3000```
+
+This is set in _app.js_:
+
+```
+var port = normalizePort(process.env.PORT || '3000');
+```
 
 #Hiding Keys in .env 
 
