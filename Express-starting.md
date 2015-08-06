@@ -2,39 +2,50 @@
 
 Creates a new Express directory with Handlebars and _.gitignore_ (doesn't initialize Git).
 
-```cd !$```
 
-cd into the directory with the last word typed.
+cd into the directory with the last word typed: ```cd !$```
 
-```npm install```
+Install Express and initialize git:
 
-```git init```
+```
+npm install
 
-```gst```
+git init
 
-```git add -A```
+gst
 
-```git commit -m "Initial commit"```
+git add -A
 
-```npm install```
+git commit -m "Initial commit"
+```
+
 
 
 #Hiding Keys in .env 
 
 Make .env directory.
 
-```
-KEY_NAME=rgwegthth
-```
 
 ```
+KEY_NAME=rgwegthth
+
 process.env.KEY_NAME
 ```
 
-At the top of _app.js_ ```require('dotenv').load();```
+At the top of _app.js_:
+
+```
+require('dotenv').load();
+```
+
+then in the CLI:
 
 ```
 npm install dotenv --save
 ```
 
+Then set up Heroku:
+
+```
 heroku config
+```
