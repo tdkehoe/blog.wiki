@@ -25,7 +25,7 @@ Now run
 Heroku will tell the URL of your app. Open it and check it your app deployed.
 
 
-#Push To Heroku
+###Push Changes To Heroku
 
 Whenever you save changes to your files locally you must push to Heroku:
 
