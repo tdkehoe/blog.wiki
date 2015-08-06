@@ -95,26 +95,6 @@ heroku config:unset process.env.PORT
 Even though you set _MONGOLAB_URI_ in your local _.env_ file, don't configure _MONGOLAB_URI_ on Heroku. This URI is set when you ran ```heroku addons:create mongolab```.
 
 #Set Up MongoDB
-If you haven't already, run 
-
-```heroku addons:create mongolab``` 
-
-from inside the root directory of your app.
-
-In _apps.js_ or your route include this line 
-
-```var db = require('monk')(process.env.MONGOLAB_URI);```
-
-above this line
-
-```var app = express();```
-
-Don't change the environmental variable _MONGOLAB_URI_. This is set when you run ``heroku addons:create mongolab```. You can see this environmental variable  with this command: ```heroku config | grep MONGOLAB_URI```. There's no reason to change this.
-
-#Access MongoLab
-You can access your a database at MongoLab.com.
-
-###Set Connection URI
 
 These lines 
 
@@ -125,6 +105,8 @@ var db = require('monk')(process.env.MONGOLAB_URI);
 
 go into the files from which the database is accessed, typically _app.js_ or the routes file. Don't put these lines into files that don't access the database. Set your access URI in _.env_.
 
+If you put these lines in _app.js_ they go above ```var app = express();```.
+
 If you use ```var db = require('monk')('localhost/users');``` you don't need ```require('dotenv').load();```. That's OK if all your routes are in one file but if you have more than one routes page you should use _process.env.MONGOLAB_URI_ and _.env_ so you can change the access URI on all pages at once.
 
 #Heroku Logs
@@ -134,6 +116,10 @@ Read your logs at
 ```heroku logs```
 
 MongoLab logs aren't in the heroku logs.
+
+###Access MongoLab
+You can access your a database at MongoLab.com.
+
 
 #Heroku's Documentation
 ```
