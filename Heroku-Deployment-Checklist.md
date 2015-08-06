@@ -68,25 +68,6 @@ PORT=8800;
 _.env_ is secure if it only exists on your computer, i.e., you don't upload it to Heroku. Put it in your .gitignore.
 
 
-
-
-#Set Connection URI
-
-```
-require('dotenv').load();
-var db = require('monk')(process.env.MONGOLAB_URI);
-```
-
-goes into _app.js_ or the routes file, but not both. It goes into the file where the database is accessed.
-If you use ```var db = require('monk')('localhost/users');``` you don't need ```require('dotenv').load();```.
-
-
-
-
-
-
-
-
 ##Configure env variables
 
 Set these environmental variables in Heroku.
@@ -112,6 +93,26 @@ joesmith
 $ heroku config:unset GITHUB_USERNAME
 Unsetting GITHUB_USERNAME and restarting myapp... done, v13
 ```
+
+
+#Set Connection URI
+
+```
+require('dotenv').load();
+var db = require('monk')(process.env.MONGOLAB_URI);
+```
+
+goes into _app.js_ or the routes file, but not both. It goes into the file where the database is accessed.
+If you use ```var db = require('monk')('localhost/users');``` you don't need ```require('dotenv').load();```.
+
+
+
+
+
+
+
+
+
 
 #Set Up MongoDB
 run ```heroku addons:create mongolab``` from inside the root of your app
