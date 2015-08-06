@@ -70,7 +70,7 @@ _.env_ is secure if it only exists on your computer, i.e., you don't upload it t
 
 ##Configure env variables
 
-Set these environmental variables in Heroku.
+Set your environmental variables in Heroku.
 
 ```
 heroku config:set process.env.PORT
