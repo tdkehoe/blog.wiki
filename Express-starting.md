@@ -1,3 +1,6 @@
+Documentation at: http://expressjs.com/starter/installing.html
+
+
 ```express --hbs --git```
 
 Creates a new Express directory with Handlebars and _.gitignore_ (doesn't initialize Git).
@@ -21,6 +24,9 @@ git commit -m "Initial commit"
 
 # Check If Express Is Running
 
+```
+node app.js
+```
 
 Open your browser to ```localhost:3000```
 
