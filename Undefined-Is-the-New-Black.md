@@ -55,3 +55,7 @@ MongoDB is sending this error message. You're sending something to MongoDB other
 #Can't set headers after they are sent
 
 Trying to render a page after it was rendered?
+
+#Undefined Is Not a Function
+
+Figure out what variable the undefined method is attached to, and look if the variable is defined twice. If the bug is intermittent, working sometimes and sometimes not working, the definition is changing as different code blocks are executed. 
