@@ -3,6 +3,16 @@
 Make a _.gitignore_ file.
 Add _.env_ and _node_modules_ to _.gitignore_. (Don't put a / after _node_modules/_.)
 
+###Procfile
+
+Make a file named _Profile_ in the project root directory, with one line:
+
+```
+web: node app.js
+```
+
+
+###heroku create
 Run ```heroku create``` from inside the root directory of your app.
 
 If you want MongoDB run ```heroku addons:create mongolab``` from inside the root directory of your app.
@@ -47,13 +57,7 @@ PORT=8800;
 
 _.env_ is secure if it only exists on your computer, i.e., you don't upload it to Heroku. Put it in your .gitignore.
 
-#Procfile
 
-Make a file named _Profile_ in the project root directory, with one line:
-
-```
-web: node app.js
-```
 #Set Connection URI
 
 ```
