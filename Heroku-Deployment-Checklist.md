@@ -73,25 +73,18 @@ _.env_ is secure if it only exists on your computer, i.e., you don't upload it t
 Set these environmental variables in Heroku.
 
 ```
-process.env.PORT
-install dotenv
-process.env.MONGOLAB_URI
+heroku config:set process.env.PORT
+heroku config:set process.env.MONGOLAB_URI
 ```
 
+To check an environmental variable:
+
 ```
-$ heroku config:set GITHUB_USERNAME=joesmith
-Adding config vars and restarting myapp... done, v12
-GITHUB_USERNAME: joesmith
+heroku config:get process.env.MONGOLAB_URI
+```
 
-$ heroku config
-GITHUB_USERNAME: joesmith
-OTHER_VAR:    production
-
-$ heroku config:get GITHUB_USERNAME
-joesmith
-
-$ heroku config:unset GITHUB_USERNAME
-Unsetting GITHUB_USERNAME and restarting myapp... done, v13
+To remove an environmental variable:
+heroku config:unset process.env.MONGOLAB_URI
 ```
 
 
