@@ -92,6 +92,8 @@ To remove an environmental variable:
 heroku config:unset process.env.PORT
 ```
 
+Even though you set _MONGOLAB_URI_ in your local _.env_ file, don't configure _MONGOLAB_URI_ on Heroku. This URI is set when you ran ```heroku addons:create mongolab```.
+
 #Set Up MongoDB
 If you haven't already, run 
 
