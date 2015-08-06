@@ -74,10 +74,10 @@ _.env_ is secure if it only exists on your computer, i.e., you don't upload it t
 
 ##Configure env variables
 
-Set your environmental variables in Heroku.
+If necessary set your environmental variables in Heroku.
 
 ```
-heroku config:set process.env.PORT
+heroku config:set process.env.PORT 8080
 ```
 
 To check an environmental variable:
@@ -107,31 +107,31 @@ above this line
 
 ```var app = express();```
 
-Don't change the environmental variable MONGOLAB_URI. This is set when you run ``heroku addons:create mongolab```. You can see this environmental variable  with this command: ```heroku config | grep MONGOLAB_URI```. There's no reason to change this or see it.
+Don't change the environmental variable _MONGOLAB_URI_. This is set when you run ``heroku addons:create mongolab```. You can see this environmental variable  with this command: ```heroku config | grep MONGOLAB_URI```. There's no reason to change this.
 
-???How to access Mongo in Heroku???
+#Access MongoLab
+You can access your a database at MongoLab.com.
 
-#Set Connection URI
+###Set Connection URI
+
+These lines 
 
 ```
 require('dotenv').load();
 var db = require('monk')(process.env.MONGOLAB_URI);
 ```
 
-goes into _app.js_ or the routes file, but not both. It goes into the file where the database is accessed.
-If you use ```var db = require('monk')('localhost/users');``` you don't need ```require('dotenv').load();```.
+go into the files from which the database is accessed, typically _app.js_ or the routes file. Don't put these lines into files that don't access the database. Set your access URI in _.env_.
 
-
+If you use ```var db = require('monk')('localhost/users');``` you don't need ```require('dotenv').load();```. That's OK if all your routes are in one file but if you have more than one routes page you should use _process.env.MONGOLAB_URI_ and _.env_ so you can change the access URI on all pages at once.
 
 #Heroku Logs
 
+Read your logs at
+
 ```heroku logs```
 
-##Deploy
-
-Commit all changes to git
-Run git push heroku master
-run heroku open when complete
+MongoLab logs aren't in the heroku logs.
 
 #Heroku's Documentation
 ```
