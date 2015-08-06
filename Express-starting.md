@@ -5,7 +5,7 @@ Creates a new Express directory with Handlebars and _.gitignore_ (doesn't initia
 
 cd into the directory with the last word typed: ```cd !$```
 
-Install Express and initialize git:
+Install Node modules and initialize git:
 
 ```
 npm install
