@@ -25,7 +25,11 @@ This step may crash your Express server and may not be necessary.
 ###heroku create
 Run ```heroku create``` from inside the root directory of your app.
 
-If you want MongoDB run ```heroku addons:create mongolab``` from inside the root directory of your app.
+If you want MongoDB run 
+
+```heroku addons:create mongolab``` 
+
+from inside the root directory of your app.
 
 Push to heroku master:
 
@@ -74,26 +78,26 @@ Set your environmental variables in Heroku.
 
 ```
 heroku config:set process.env.PORT
-heroku config:set process.env.MONGOLAB_URI
 ```
 
 To check an environmental variable:
 
 ```
-heroku config:get process.env.MONGOLAB_URI
+heroku config:get process.env.PORT
 ```
 
 To remove an environmental variable:
 
 ```
-heroku config:unset process.env.MONGOLAB_URI
+heroku config:unset process.env.PORT
 ```
 
-
-
-
 #Set Up MongoDB
-run ```heroku addons:create mongolab``` from inside the root of your app
+If you haven't already, run 
+
+```heroku addons:create mongolab``` 
+
+from inside the root directory of your app.
 
 In _apps.js_ or your route include this line 
 
@@ -103,7 +107,7 @@ above this line
 
 ```var app = express();```
 
-Don't configure the environmental variable MONGOLAB_URI. This is set when you run ``heroku addons:create mongolab```. You can see this environmental variable  with this command: ```heroku config | grep MONGOLAB_URI```. There's no reason to change this or see it.
+Don't change the environmental variable MONGOLAB_URI. This is set when you run ``heroku addons:create mongolab```. You can see this environmental variable  with this command: ```heroku config | grep MONGOLAB_URI```. There's no reason to change this or see it.
 
 ???How to access Mongo in Heroku???
 
@@ -128,3 +132,8 @@ If you use ```var db = require('monk')('localhost/users');``` you don't need ```
 Commit all changes to git
 Run git push heroku master
 run heroku open when complete
+
+#Heroku's Documentation
+```
+https://devcenter.heroku.com/articles/getting-started-with-nodejs#introduction
+```
