@@ -8,7 +8,10 @@ Run ```heroku create``` from inside the root directory of your app.
 If you want MongoDB run ```heroku addons:create mongolab``` from inside the root directory of your app.
 
 ```
+git init // if you didn't clone from GitHub
 git add -A
+git commit -m "Initial commit"
+git push heroku master
 ```
 
 Push to heroku master
