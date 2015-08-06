@@ -90,23 +90,6 @@ heroku config:unset process.env.MONGOLAB_URI
 ```
 
 
-#Set Connection URI
-
-```
-require('dotenv').load();
-var db = require('monk')(process.env.MONGOLAB_URI);
-```
-
-goes into _app.js_ or the routes file, but not both. It goes into the file where the database is accessed.
-If you use ```var db = require('monk')('localhost/users');``` you don't need ```require('dotenv').load();```.
-
-
-
-
-
-
-
-
 
 
 #Set Up MongoDB
@@ -123,6 +106,18 @@ above this line
 Don't configure the environmental variable MONGOLAB_URI. This is set when you run ``heroku addons:create mongolab```. You can see this environmental variable  with this command: ```heroku config | grep MONGOLAB_URI```. There's no reason to change this or see it.
 
 ???How to access Mongo in Heroku???
+
+#Set Connection URI
+
+```
+require('dotenv').load();
+var db = require('monk')(process.env.MONGOLAB_URI);
+```
+
+goes into _app.js_ or the routes file, but not both. It goes into the file where the database is accessed.
+If you use ```var db = require('monk')('localhost/users');``` you don't need ```require('dotenv').load();```.
+
+
 
 #Heroku Logs
 
