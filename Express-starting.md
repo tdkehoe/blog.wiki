@@ -36,6 +36,10 @@ This is set in _app.js_:
 var port = normalizePort(process.env.PORT || '3000');
 ```
 
+#Restart Server After Saving Changes
+
+This isn't nodemon.
+
 #Hiding Keys in .env 
 
 Make .env directory.
