@@ -48,6 +48,9 @@ not node_modules/
 
 run ```heroku create``` from inside the root of your app
 
+git add
+Push to heroku master
+
 ```heroku open```
 
 run ```heroku addons:create mongolab``` from inside the root of your app
