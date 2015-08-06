@@ -20,15 +20,7 @@ PORT=8800;
 
 _.env_ is secure if it only exists on your computer, i.e., you don't upload it to Heroku. Put it in your .gitignore.
 
-##Configure env variables
 
-Set these environmental variables in Heroku.
-
-```
-process.env.PORT
-install dotenv
-process.env.MONGOLAB_URI
-```
 
 ##Configure package.json (switch nodemon for node in the "start" property)
 
@@ -56,9 +48,15 @@ run ```heroku addons:create mongolab``` from inside the root of your app
 ```heroku open```
 
 
+##Configure env variables
 
+Set these environmental variables in Heroku.
 
-#Config Environmental Variables
+```
+process.env.PORT
+install dotenv
+process.env.MONGOLAB_URI
+```
 
 ```
 $ heroku config:set GITHUB_USERNAME=joesmith
