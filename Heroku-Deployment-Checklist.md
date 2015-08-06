@@ -45,7 +45,7 @@ git commit -m "Changes"
 git push origin master
 ```
 
-#Heroku Deployment Steps
+#Environmental Variables
 
 Set up a file _.env_. Put environmental variables here, such as:
 
@@ -56,6 +56,8 @@ PORT=8800;
 ```
 
 _.env_ is secure if it only exists on your computer, i.e., you don't upload it to Heroku. Put it in your .gitignore.
+
+
 
 
 #Set Connection URI
