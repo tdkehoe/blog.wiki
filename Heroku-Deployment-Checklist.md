@@ -11,6 +11,16 @@ Make a file named _Profile_ in the project root directory, with one line:
 web: node app.js
 ```
 
+###Configure package.json
+
+This step may crash your Express server and may not be necessary.
+
+```
+"scripts": {
+    "start": "node --harmony app.js",
+    "dev": "nodemon --harmony app.js"
+  },
+```
 
 ###heroku create
 Run ```heroku create``` from inside the root directory of your app.
@@ -70,14 +80,7 @@ var db = require('monk')(process.env.MONGOLAB_URI);
 goes into _app.js_ or the routes file, but not both. It goes into the file where the database is accessed.
 If you use ```var db = require('monk')('localhost/users');``` you don't need ```require('dotenv').load();```.
 
-##Configure package.json (switch nodemon for node in the "start" property)
 
-```
-"scripts": {
-    "start": "node --harmony app.js",
-    "dev": "nodemon --harmony app.js"
-  },
-```
 
 
 
