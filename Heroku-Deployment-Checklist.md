@@ -5,7 +5,7 @@ Add _.env_ and _node_modules_ to _.gitignore_. (Don't put a / after _node_module
 
 ###Procfile
 
-Make a file named _Profile_ in the project root directory, with one line:
+Make a file named _Procfile_ in the project root directory, with one line:
 
 ```
 web: node app.js
