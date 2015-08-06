@@ -1,3 +1,26 @@
+#Heroku Setup
+
+Make a _.gitignore_ file.
+Add _.env_ and _node_modules_ to _.gitignore_. (Don't put a / after 
+
+not node_modules/
+
+
+Run ```heroku create``` from inside the root of your app.
+
+If you want MongoDB run ```heroku addons:create mongolab``` from inside the root of your app.
+
+```
+git add -A
+```
+
+Push to heroku master
+
+
+
+```heroku open```
+
+
 #Push To Heroku
 
 Whenever you save changes to your files locally you must push to Heroku:
@@ -46,21 +69,9 @@ If you use ```var db = require('monk')('localhost/users');``` you don't need ```
   },
 ```
 
-#.gitignore
-add .env and node_modules to .gitignore
 
-not node_modules/
 
-##Heroku Setup
 
-run ```heroku create``` from inside the root of your app
-
-git add
-Push to heroku master
-
-run ```heroku addons:create mongolab``` from inside the root of your app
-
-```heroku open```
 
 
 ##Configure env variables
