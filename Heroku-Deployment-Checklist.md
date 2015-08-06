@@ -1,4 +1,4 @@
-#Heroku Setup
+###.gitignore
 
 Make a _.gitignore_ file.
 Add _.env_ and _node_modules_ to _.gitignore_. (Don't put a / after _node_modules/_.)
