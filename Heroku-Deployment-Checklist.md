@@ -3,9 +3,9 @@
 Make a _.gitignore_ file.
 Add _.env_ and _node_modules_ to _.gitignore_. (Don't put a / after _node_modules/_.)
 
-Run ```heroku create``` from inside the root of your app.
+Run ```heroku create``` from inside the root directory of your app.
 
-If you want MongoDB run ```heroku addons:create mongolab``` from inside the root of your app.
+If you want MongoDB run ```heroku addons:create mongolab``` from inside the root directory of your app.
 
 ```
 git add -A
