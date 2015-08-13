@@ -17,3 +17,7 @@ User authentication joke: catholicism.org's register page starts with an authent
 100% solid gold
 
 Mr. and Mrs. Git
+
+git vommit -m "This code makes me sick!"
+
+In Angular, what do get when you combine a directive with an expression? An expletive.
