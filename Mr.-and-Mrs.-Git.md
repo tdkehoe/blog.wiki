@@ -218,7 +218,7 @@ I googled a while and learned that I had an "unreachable submodule," whatever th
 
 <h2>Undoing Stuff</h2>
 
-To unstage a file that hasn't been committed:
+To unstage a file that has not been committed, or has been committed but not uploaded:
 
 <strong>git reset HEAD file.name</strong>
 
