@@ -1,3 +1,5 @@
+How much abstraction is the right amount? Should you use nested for loops, single for loops, or not use for loops? 
+
 The following Jasmine _spec.js_ tests if an array of arrays with an index has been converted to an object of objects with the index as the keys. (The _spec.js_ files goes into a directory _spec_. The directory _spec_ goes into the same folder as _houses.js_. Run _jasmine init_ and then _jasmine_ to test the code.)
 
 ```
