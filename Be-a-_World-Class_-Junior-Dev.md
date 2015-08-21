@@ -21,3 +21,5 @@ Mr. and Mrs. Git
 git vommit -m "This code makes me sick!"
 
 In Angular, what do get when you combine a directive with an expression? An expletive.
+
+My Angular app has co-dependencies.
