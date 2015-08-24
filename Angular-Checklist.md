@@ -55,4 +55,28 @@ app.controller('myController', function($scope){
 });
 ```
 
+_routes.js_ has:
 
+app.config(function($routeProvider) {
+    $routeProvider
+      .when('/', {   // INDEX (GET), CREATE (POST)
+        templateUrl: 'partials/home.html',
+        controller: 'HomeController'
+      })
+      .when('/show/:id', { // SHOW (GET), UPDATE (PUT), and DESTROY (DELETE)
+        templateUrl: 'partials/show.html',
+        controller: 'ShowController'
+      })
+      .when('/new', { // NEW (GET)
+        templateUrl: 'partials/new.html',
+        controller: 'NewController'
+      })
+      .when('/show/:id/edit', { // EDIT (GET)
+        templateUrl: 'partials/edit.html',
+        controller: 'EditController'
+      })
+      .otherwise({
+        templateUrl: 'partials/home.html',
+        controller: 'HomeController'
+      })
+});
