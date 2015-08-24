@@ -44,6 +44,15 @@ _module.js_ has
 var app = angular.module("myApp", ['ngRoute', 'ngCoDependency']);
 ```
 
+_controllers.js_ has:
 
+```
+app.controller('myController', function($scope){
+    $scope.message = "Connected!";
+  }, function(response) {
+    $scope.message = "Invalid URL."
+  });
+});
+```
 
 
