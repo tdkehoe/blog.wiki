@@ -64,9 +64,12 @@ app.config(function($routeProvider) {
 
 _home.html_ can have:
 
+
+```
 <p>Home page</p>
 
 {{message}}
+```
 
 
 ```
