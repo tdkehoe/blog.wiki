@@ -74,3 +74,9 @@ To start the server:
 ```
 http-server -c-1 -o  
 ```
+
+Open a browser window to 
+
+```
+localhost:8080
+```
