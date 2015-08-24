@@ -45,6 +45,12 @@ npm install each of the following dependencies, starting with Express:
 },
 ```
 
+Then run
+
+```
+npm install
+```
+
 For Heroku, add a start script to package.json:
 
 ```
