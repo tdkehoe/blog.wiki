@@ -22,4 +22,7 @@ git vommit -m "This code makes me sick!"
 
 In Angular, what do get when you combine a directive with an expression? An expletive.
 
-My Angular app has co-dependencies.
+I'm going to make an Angular dependency called ng-coDependent. It only works if it’s the second dependency in the array, and then all it does is if the first dependency throws an error then ng-coDependent adds an error message saying "It's my fault.”
+
+The next three months will be exciting. Angular 2, and finishing the second floor bathroom.
+
