@@ -24,12 +24,16 @@ git commit -m "Initial commit"
 
 # Express With Angular
 
-Make directory.
+Make a directory for your app. Change into the new directory.
 
+```
 npm init --yes
+```
 
 npm install each of the following dependencies, starting with Express:
 
+```
+  "dependencies": {
   "body-parser": "^1.13.3",
     "cookie-parser": "^1.3.5",
     "cors": "^2.7.1",
@@ -38,24 +42,27 @@ npm install each of the following dependencies, starting with Express:
     "morgan": "^1.6.1",
     "path": "^0.11.14",
     "serve-favicon": "^2.3.0"
-
+}
+```
 
 For Heroku, add a start script to package.json:
 
+```
 "scripts": {
    "start": "node app.js",
    "test": "echo \"Error: no test specified\" && exit 1"
  },
+```
 
+This block is necessary in _app.js_:
 
-This block is necessary in app.js:
-
+```
 app.use(function(req, res) {
   res.sendFile(__dirname + '/index.html');
 });
+```
 
 This block makes a single page app to send up a static file instead of refreshing the page when routes change.
-
 
 Touch in the app root _app.js_ and _index.html_.
 
@@ -65,9 +72,11 @@ In _public_ make directory _partials_, _stylesheets_, _sass_, _js_. Make Angular
 
 On the command like run in separate tabs
 
+```
 node-sass --watch public/sass/ -o public/stylesheets/ 
 
 nodemon app.js
+```
 
 To use SASS: write SASS in sass/style.scss and have an empty file stylesheets/style.css. SASS writes to the regular CSS file (which you don't touch). In index.html link to the regular CSS stylesheet, not to the SASS stylesheet.
 
@@ -75,17 +84,25 @@ To use CSS: write CSS in stylesheets/style.css.
 
 In _index.html_, script links to public start with a slash, not with public/.
 
+```
 <script src="/module.js"></script>
+```
+
 this equals
+
+```
 <script src="public/module.js"></script>
+```
 
-If you use a js directory inside public, then the script links for index.html have to start with /js/filename.js.
+If you use a js directory inside public, then the script links for index.html have to start with _/js/filename.js_.
 
-The order of script lines in index.html must be modules.js, controllers.js, routes.js.
+The order of script lines in index.html must be _modules.js_, _controllers.js_, _routes.js_.
 
+```
 <script src="/js/module.js"></script>
   <script src="/js/controllers.js"></script>
   <script src="/js/routes.js"></script>
+```
 
 This should deploy to heroku and doesn't require SuperStatic.
 
