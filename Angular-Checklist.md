@@ -57,6 +57,7 @@ app.controller('myController', function($scope){
 
 _routes.js_ has:
 
+```
 app.config(function($routeProvider) {
     $routeProvider
       .when('/', {   // INDEX (GET), CREATE (POST)
@@ -80,3 +81,4 @@ app.config(function($routeProvider) {
         controller: 'HomeController'
       })
 });
+```
