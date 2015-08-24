@@ -43,9 +43,6 @@ _controllers.js_ has:
 ```
 app.controller('HomeController', function($scope){
     $scope.message = "Connected!";
-  }, function(response) {
-    $scope.message = "Invalid URL."
-  });
 });
 ```
 
