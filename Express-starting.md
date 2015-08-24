@@ -62,6 +62,7 @@ Then run
 npm install
 ```
 
+Touch in the app root _app.js_ and _index.html_.
 
 This block is necessary in _app.js_:
 
@@ -73,7 +74,7 @@ app.use(function(req, res) {
 
 This block makes a single page app to send up a static file instead of refreshing the page when routes change.
 
-Touch in the app root _app.js_ and _index.html_.
+
 
 Make directory _public_. (Critical.) 
 
