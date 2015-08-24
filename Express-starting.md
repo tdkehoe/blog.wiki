@@ -80,7 +80,7 @@ Make directory _public_. (Critical.)
 
 In _public_ make directory _partials_, _stylesheets_, _sass_, _js_. Make Angular files _controllers.js_, _module.js_, _routes.js_.
 
-On the command like run in separate tabs
+On the command line run in separate tabs
 
 ```
 node-sass --watch public/sass/ -o public/stylesheets/ 
