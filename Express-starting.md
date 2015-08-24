@@ -42,7 +42,7 @@ npm install each of the following dependencies, starting with Express:
     "morgan": "^1.6.1",
     "path": "^0.11.14",
     "serve-favicon": "^2.3.0"
-}
+},
 ```
 
 For Heroku, add a start script to package.json:
