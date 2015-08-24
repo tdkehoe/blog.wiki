@@ -45,11 +45,7 @@ npm install each of the following dependencies, starting with Express:
 },
 ```
 
-Then run
 
-```
-npm install
-```
 
 For Heroku, add a start script to package.json:
 
@@ -59,6 +55,13 @@ For Heroku, add a start script to package.json:
    "test": "echo \"Error: no test specified\" && exit 1"
  },
 ```
+
+Then run
+
+```
+npm install
+```
+
 
 This block is necessary in _app.js_:
 
