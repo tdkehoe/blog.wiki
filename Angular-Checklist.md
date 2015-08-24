@@ -65,4 +65,12 @@ app.config(function($routeProvider) {
 });
 ```
 
+```
 git init
+```
+
+To start the server:
+
+```
+http-server -c-1 -o  
+```
