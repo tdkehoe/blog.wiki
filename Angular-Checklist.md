@@ -20,16 +20,30 @@ In _index.html_:
 
 ```
 <html lang="en" ng-app="myApp">
-<head>
-</head>
-<body>
-<div ng-view></div>
-<script type="text/javascript" src="app.js"></script>
-<script type="text/javascript" src="/js/controllers.js"></script>
-<script type="text/javascript" src="/js/routes.js"></script>
-</body>
+  <head>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.4.3/angular.js"> </script> 
+    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/angularjs/1.4.3/angular-route.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div ng-view></div>
+    <script type="text/javascript" src="app.js"></script>
+    <script type="text/javascript" src="/js/controllers.js"></script>
+    <script type="text/javascript" src="/js/routes.js"></script>
+  </body>
 </html>
 ```
 
 The order of scripts is important. _app.js_ first, then _controllers.js_, then the rest.
+
+_app.js_ is the Express file.
+
+_module.js_ has
+
+```
+var app = angular.module("myApp", ['ngRoute', 'ngCoDependency']);
+```
+
+
+
 
