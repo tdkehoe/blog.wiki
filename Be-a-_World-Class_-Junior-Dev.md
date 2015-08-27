@@ -26,3 +26,11 @@ I'm going to make an Angular dependency called ng-coDependent. It only works if 
 
 The next three months will be exciting. Angular 2, and finishing the second floor bathroom.
 
+
+Factories and services in Angular
+Service service is like a parent naming a child boy.
+A service is new'd behind the scenes, not by the user
+A factory is new'd explicitly by the user.
+Both are singleton, not simpletons.
+Service is a singleton, it's always the same object, like $rootScope
+Factory is a singleton but doesn't look like a singleton. It creates different objects, like $scope.
