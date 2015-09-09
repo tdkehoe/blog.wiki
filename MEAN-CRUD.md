@@ -294,9 +294,7 @@ app.config(function($routeProvider){
 ##Controllers
 
 ```
-app.controller('HomeController', ["$scope", '$http', '$location', '$routeParams', function($scope, $http, $location, $routeParams){
-
-  $scope.message = "Connected";
+app.controller('SwordsController', ["$scope", '$firebaseArray', '$http', '$location', '$route', '$routeParams', function($scope, $firebaseArray, $http, $location, $route, $routeParams){
 
   $http.get('http://localhost:8080/api/swords/').then(function(response) { // INDEX
     $scope.swords = response.data;
@@ -311,6 +309,7 @@ app.controller('HomeController', ["$scope", '$http', '$location', '$routeParams'
     }
     $http.post('http://localhost:8080/api/swords/', sword).then(function(response) {
       console.log("Sword added.");
+      $route.reload();
     }, function(response) {
       console.log("Invalid URL");
     });
@@ -319,7 +318,11 @@ app.controller('HomeController', ["$scope", '$http', '$location', '$routeParams'
   $scope.deleteSword = function(sword) { // DESTROY
     console.log("Deleting Sword!");
     console.log(sword._id);
-    $http.delete('http://localhost:8080/api/swords/' + sword._id)
+    $http.delete('http://localhost:8080/api/swords/' + sword._id).then(function(response){
+      $route.reload();
+    }, function(response) {
+      console.log("Failed to reload page.");
+    });
   }
 
 }]);
@@ -334,7 +337,7 @@ app.controller('ShowSwordController', ["$scope", '$http', "$routeParams", functi
   });
 }]);
 
-app.controller('EditSwordController', ["$scope", '$http', "$routeParams", function($scope, $http, $routeParams){
+app.controller('EditSwordController', ["$scope", '$http', '$route', '$routeParams', function($scope, $http, $route, $routeParams){
   console.log("Edit controller");
   $http.get('http://localhost:8080/api/swords/' + $routeParams.id + '/edit/').then(function(response) { // EDIT
     $scope.editSword = response.data;
@@ -350,6 +353,7 @@ app.controller('EditSwordController', ["$scope", '$http', "$routeParams", functi
       swordOwner: $scope.sword.swordOwner
     }
     $http.put('http://localhost:8080/api/swords/' + $routeParams.id, sword).then(function(response) { // UPDATE
+      $route.reload();
       console.log("Sword updated.");
     }, function(response) {
       console.log("Invalid URL");
@@ -357,4 +361,5 @@ app.controller('EditSwordController', ["$scope", '$http', "$routeParams", functi
   }
 
 }]);
+
 ```
