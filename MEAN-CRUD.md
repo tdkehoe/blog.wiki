@@ -239,3 +239,26 @@ http-server -c-1 -o
 test with Postman
 GET http://localhost:8080/api/swords/
 ```
+
+##index.html
+
+```
+<!DOCTYPE html>
+<html lang="en" ng-app="QuotesApp">
+  <head>
+    <meta charset="UTF-8">
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.4.5/angular.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.5/angular-route.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <title>Swords App</title>
+  </head>
+  <body>
+
+    <div ng-view></div>
+
+    <script type="text/javascript" src="app.js"></script>
+    <script type="text/javascript" src="javascript/controllers/SwordsController.js"></script>
+    <script type="text/javascript" src="javascript/routes/routes.js"></script>
+  </body>
+</html>
+```
