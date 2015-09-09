@@ -215,7 +215,7 @@ cd ..
 
 mkdir templates
 cd templates
-touch index.html
+touch home.html
 touch show.html
 touch edit.html
 cd ..
@@ -261,4 +261,32 @@ GET http://localhost:8080/api/swords/
     <script type="text/javascript" src="javascript/routes/routes.js"></script>
   </body>
 </html>
+```
+
+##app.js
+
+```
+var app = angular.module("SwordsApp", ['ngRoute']);
+```
+
+##Controllers
+
+```
+app.config(function($routeProvider){
+
+  $routeProvider
+  .when('/:id/edit', {
+    templateUrl: 'templates/edit.html',
+    controller: 'EditController'
+  })
+  .when('/:id', {
+    templateUrl: 'templates/show.html',
+    controller: 'ShowController'
+  })
+  .when('/', {
+    templateUrl: 'templates/home.html',
+    controller: 'HomeController'
+  })
+  .otherwise({ redirectTo: '/' });
+});
 ```
