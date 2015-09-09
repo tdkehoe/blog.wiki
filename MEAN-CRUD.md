@@ -365,3 +365,37 @@ app.controller('EditSwordController', ["$scope", '$http', '$route', '$routeParam
 }]);
 
 ```
+
+##show.html
+
+```
+<a ng-href="/#/"><p style="font-style: italic">Return to index route</p></a>
+
+<h1>Show Sword</h1>
+
+<table>
+<tr><td style="font-style: italic">Sword Name:</td><td>{{oneSword.swordName}}</td></tr>
+<tr><td style="font-style: italic">Sword Owner:</td><td>{{oneSword.swordOwner}}</td></tr>
+</table>
+
+<a ng-href="/#/{{oneSword._id}}/edit"><h3><i>Edit Sword</i></h3></a>
+```
+
+##edit.html
+
+```
+<a ng-href="/#/"><p style="font-style: italic">Return to index route</p></a>
+
+<h1>Edit Sword</h1>
+
+<div>Sword Name: {{editSword.swordName}}</div>
+<div>Sword Owner: {{editSword.swordOwner}}</div>
+
+<form ng-submit="updateSword()" class='upDateSword'>
+  <label for="swordName">Sword Name: </label>
+    <input type="text" name="swordName" ng-model="sword.swordName" required></label><br>
+  <label for="swordOwner">Sword Owner: </label>
+    <input type="text" name="swordOwner" ng-model="sword.swordOwner" required></label><br>
+  <input type="submit" value="Update Sword"></input>
+</form>
+```
