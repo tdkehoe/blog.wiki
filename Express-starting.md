@@ -4,7 +4,7 @@ Documentation at: http://expressjs.com/starter/installing.html
 mkdir learn_express
 cd learn_express
 touch app.js
-npm init
+npm init --yes
 git init
 echo "node_modules" > .gitignore
 git add -A
@@ -19,13 +19,6 @@ npm install express --save
 
 
 # Express With Angular
-
-Make a directory for your app. Change into the new directory.
-
-```
-npm init --yes
-```
-
 npm install each of the following dependencies, starting with Express:
 
 ```
