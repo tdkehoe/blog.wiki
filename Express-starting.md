@@ -1,12 +1,21 @@
 Documentation at: http://expressjs.com/starter/installing.html
 
+```
+mkdir learn_express
+cd learn_express
+touch app.js
+npm init
+git init
+echo "node_modules" > .gitignore
+git add -A
+git commit -m "initial commit"
+```
 
-```express --hbs --git```
+Install Express:
 
-Creates a new Express directory with Handlebars and _.gitignore_ (doesn't initialize Git).
-
-
-cd into the directory with the last word typed: ```cd !$```
+```
+npm install express --save
+```
 
 Install Node modules and initialize git:
 
