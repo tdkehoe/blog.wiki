@@ -296,6 +296,8 @@ app.config(function($routeProvider){
 ```
 app.controller('SwordsController', ["$scope", '$firebaseArray', '$http', '$location', '$route', '$routeParams', function($scope, $firebaseArray, $http, $location, $route, $routeParams){
 
+$scope.message = "Connected";
+
   $http.get('http://localhost:8080/api/swords/').then(function(response) { // INDEX
     $scope.swords = response.data;
   }, function(response) {
