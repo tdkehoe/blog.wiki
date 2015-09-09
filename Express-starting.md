@@ -22,19 +22,36 @@ npm install express --save
 #Set Up app.js
 
 ```
-var express = require('express'),
-  app = express();
+var express = require('express');
+var app = express();
 
-// WHEN a user visits the homepage (like http://localhost:3000)
+// Homepage route, when the browser sends a GET request to the server
 app.get("/", function (req, res) {
-  // THEN send back the response: 'Hello World'
-  res.send("Hello World");
-});
+  // Send response to the browser: "Hello world"
+  res.send("Hello world");
+})
 
-// Start the server and make our web app available on http://localhost:3000
-app.listen(3000, function () {
-  console.log("Starting a server on localhost:3000");
-});
+// Another route
+app.get("/meaning-of-life", function (req, res){
+  res.send("42");
+})
+
+// Start server
+app.listen(3000, function() {
+  console.log("Serving on http://localhost:3000")
+})
+```
+
+#Start Server
+
+```
+node app.js
+```
+
+or
+
+```
+nodemon
 ```
 
 #Express With Angular
