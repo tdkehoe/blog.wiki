@@ -17,19 +17,6 @@ Install Express:
 npm install express --save
 ```
 
-Install Node modules and initialize git:
-
-```
-npm install
-
-git init
-
-gst
-
-git add -A
-
-git commit -m "Initial commit"
-```
 
 # Express With Angular
 
