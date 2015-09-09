@@ -15,7 +15,7 @@ echo "node_modules" > .gitignore
 grv
 ```
 
-#Install Express
+#Express App
 
 ```
 npm install express --save
@@ -37,7 +37,7 @@ package.json
 /routes/routes.js
 ```
 
-#Express Dependencies
+##Express Dependencies
 
 ```
 npm install --save body-parser cors express monk
@@ -83,7 +83,7 @@ Check that the _package.json_ looks like this:
 ```
 
 
-#Express App.js
+##Express App.js
 
 Put this into _app.js_:
 
@@ -106,7 +106,7 @@ app.listen(process.env.PORT || 8080);
 console.log('Server started on localhost://8080');
 ```
 
-#Express routes
+##Express routes
 In the routes file add:
 
 ```
@@ -191,3 +191,51 @@ router.delete('/:id', function(req, res) { //DESTROY
 
 
 #Angular App
+
+In the _angular_app_ directory, make these folders and files:
+
+```
+mkdir css
+cd css
+touch style.css
+cd ..
+
+mkdir javascript
+cd javascript
+mkdir controllers
+cd controllers
+touch HomeController.js
+cd ..
+mkdir routes
+cd routes
+touch routes.js
+cd ..
+mkdir services
+cd ..
+
+mkdir templates
+cd templates
+touch index.html
+touch show.html
+touch edit.html
+cd ..
+
+touch app.js
+touch index.html
+touch README.md
+```
+
+##README.md
+
+```
+express-app
+nodemon
+mongod
+
+angular-app
+http-server -c-1 -o  
+
+
+test with Postman
+GET http://localhost:8080/api/swords/
+```
