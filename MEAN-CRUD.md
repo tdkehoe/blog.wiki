@@ -127,7 +127,7 @@ nodemon
 
 You should get a console message and see "Cannot GET /" in the browser.
 
-Add a homepage route (change _swords_ to your app):
+Add the seven CRUD routes (change _swords_ to your app):
 
 ```
 router.get('/', function(req, res) {  // INDEX
@@ -137,7 +137,56 @@ router.get('/', function(req, res) {  // INDEX
     }
     res.status(200).json(swords);
   })
-}); // tested
+});
+
+router.post('/', function(req, res) { // CREATE
+  Swords.insert(req.body, function(err, sword) {
+    if (err) {
+      res.send(err);
+    }
+    res.status(201).json(sword);
+  });
+})
+
+router.get('/new', function(req, res){ // NEW
+  // goes to forms page for user to enter a new sword
+});
+
+router.get('/:id', function(req, res) { //SHOW
+  Swords.findOne({_id: req.params.id}, function(err, sword) {
+    if (err) {
+      res.send(err)
+    }
+    res.status(200).json(sword)
+  })
+})
+
+router.get('/:id/edit', function(req, res){ // EDIT (identical to SHOW route)
+  Swords.findOne({_id: req.params.id}, function(err, sword) {
+    if (err) {
+      res.send(err)
+    }
+    res.status(200).json(sword)
+  })
+});
+
+router.put('/:id', function(req, res) { // UPDATE
+  Swords.findAndModify({_id: req.params.id}, req.body, function(err, sword) {
+    if (err) {
+      throw err
+    }
+    res.json(req.body)
+  })
+})
+
+router.delete('/:id', function(req, res) { //DESTROY
+  Swords.remove({_id: req.params.id}, function(err, sword){
+    if (err) {
+      throw err;
+    }
+    res.status(204).json(sword);
+  });
+});
 ```
 
 
