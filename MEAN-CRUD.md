@@ -399,40 +399,124 @@ app.controller('EditController', ["$scope", '$http', '$route', '$routeParams', '
 }]);
 ```
 
+##Views
+
+###home.html
+
+```
+<p>A MEAN stack CRUD database, using MongoDB, Express, Angular, and Node. Routes: INDEX, NEW, SHOW, EDIT, UPDATE, DESTROY. The Angular routes go to corresponding Express routes.</p>
+
+<h2>INDEX, DESTROY</h2>
+
+<a href="/#/new"><button>Add a new quote</button></a>
+
+<hr>
+
+  <div ng-repeat="quote in quotes">
+    <div class="quoteText">
+      <!-- <a ng-href="{{'api/swords/' + sword._id}}">{{sword.swordName}}</a></span> -->
+      <a ng-href="/#/{{quote._id}}">{{quote.quoteText}}</a></div> <!--SHOW-->
+    <div class="quoteAuthor">-- {{quote.quoteAuthor}}</div>
+    <div>
+      <a ng-href="/#/{{quote._id}}/edit"><button>Edit Quote</button></a>
+      <button ng-click="deleteQuote(quote)">Delete Quote</button>
+    </div>
+
+    <span ng-click="showComments = !showComments">
+      <ng-pluralize count="post.comments.length"
+      when="{'0': '',
+             'one': '1 comment',
+             'other': '{} comments',
+             'NaN': ''}">
+      </ng-pluralize><br>
+    </span>
+
+    <!-- <td>at {{post.timestamp | date: 'h:mm a'}}</td> -->
+    <!-- <td><button ng-click="upVote()" ng-init="$storage.posts.count = 0">Up</button><button ng-click="downVote()">Down</button><span>count: {{post.count}}</span></td> -->
+    <span>Likes: {{quote.count}}</span></span>
+    <span><button ng-click="quote.count = quote.count + 1" ng-init="quote.count = 0">Up</button>
+    <button ng-click="quote.count = quote.count - 1">Down</button>
+
+    <span>
+      <form ng-submit="newComment(quote)">
+        <input type="text" name="commentText" ng-model="quote.newComment.commentText">
+        <input type="text" name="commentAuthor" ng-model="quote.newComment.commentAuthor">
+        <input type="submit" value="Submit Comment"></input>
+      </form>
+    </span>
+
+    <span ng-repeat="comment in quote.comments" ng-show="true">
+      <span>{{comment.commentText}}</span> <span class='commentAuthor'>--{{comment.commentAuthor}}</span>
+      <br>
+    </span>
+
+  <hr>
+</div>
+```
 
 
 
-
-##show.html
+###show.html
 
 ```
 <a ng-href="/#/"><p style="font-style: italic">Return to index route</p></a>
 
-<h1>Show Sword</h1>
+<h2>SHOW</h2>
 
 <table>
-<tr><td style="font-style: italic">Sword Name:</td><td>{{oneSword.swordName}}</td></tr>
-<tr><td style="font-style: italic">Sword Owner:</td><td>{{oneSword.swordOwner}}</td></tr>
+<tr><td style="font-style: italic">Quote:</td><td>{{oneQuote.quoteText}}</td></tr>
+<tr><td style="font-style: italic">Author:</td><td>{{oneQuote.quoteAuthor}}</td></tr>
 </table>
 
-<a ng-href="/#/{{oneSword._id}}/edit"><h3><i>Edit Sword</i></h3></a>
+<a ng-href="/#/{{oneQuote._id}}/edit"><h3><i>Edit Quote</i></h3></a>
+
 ```
 
-##edit.html
+###new.html
 
 ```
 <a ng-href="/#/"><p style="font-style: italic">Return to index route</p></a>
 
-<h1>Edit Sword</h1>
+<h2>NEW, CREATE</h2>
+<p>Add a new quotation</p>
 
-<div>Sword Name: {{editSword.swordName}}</div>
-<div>Sword Owner: {{editSword.swordOwner}}</div>
+<p><a ng-href="https://walkingthefenceline.wordpress.com/2012/03/31/some-exceptional-quotes-from-russian-literature/">Russian literature quotes</a></p>
+<p><a ng-href="http://www.goodreads.com/quotes/tag/russian-literature">More Russian literature quotes</a></p>
+<p><a ng-href="http://thinkexist.com/quotes/top/nationality/russian/occupation/author/">More Russian literature quotes</a></p>
 
-<form ng-submit="updateSword()" class='upDateSword'>
-  <label for="swordName">Sword Name: </label>
-    <input type="text" name="swordName" ng-model="sword.swordName" required></label><br>
-  <label for="swordOwner">Sword Owner: </label>
-    <input type="text" name="swordOwner" ng-model="sword.swordOwner" required></label><br>
-  <input type="submit" value="Update Sword"></input>
+<form ng-submit="addQuote()" class='addQuote' name="newQuote">
+  <label for="quoteText">Quote: </label>
+    <input type="text" name="quoteText" ng-model="quote.quoteText" ng-minlength=25 ng-minlength=1000 required></label><br>
+    <label for="quoteAuthor">Author: </label>
+    <input type="text" name="quoteAuthor" ng-model="quote.quoteAuthor" required></label><br>
+  <input type="submit" value="Add Quote"></input>
 </form>
+
+<div role="alert">
+  <span class="error" ng-show="newQuote.quoteText.$error.minlength">
+    Too short! This is Russian literature, not Raymond Carver!</span>
+  <span class="error" ng-show="newQuote.quoteText.$error.maxlength">
+    Too long!</span>
+</div>
+
+```
+
+###edit.html
+
+```
+<a ng-href="/#/"><p style="font-style: italic">Return to index route</p></a>
+
+<h2>EDIT, UPDATE</h2>
+
+<div>Quote: {{editQuote.quoteText}}</div>
+<div>Author: {{editQuote.quoteAuthor}}</div>
+
+<form ng-submit="updateQuote()" class='updateQuote'>
+  <label for="quoteText">Quote: </label>
+    <input type="text" name="quoteText" ng-model="quote.quoteText" required></label><br>
+  <label for="quoteAuthor">Author: </label>
+    <input type="text" name="quoteAuthor" ng-model="quote.quoteAuthor" required></label><br>
+  <input type="submit" value="Update Quote"></input>
+</form>
+
 ```
