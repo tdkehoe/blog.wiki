@@ -293,78 +293,115 @@ app.config(function($routeProvider){
 
 ##Controllers
 
+###HomeController
+
 ```
-app.controller('SwordsController', ["$scope", '$firebaseArray', '$http', '$location', '$route', '$routeParams', function($scope, $firebaseArray, $http, $location, $route, $routeParams){
-
-$scope.message = "Connected";
-
-  $http.get('http://localhost:8080/api/swords/').then(function(response) { // INDEX
-    $scope.swords = response.data;
+app.controller('HomeController', ["$scope", '$http', '$location', '$route', '$routeParams', function($scope, $http, $location, $route, $routeParams){
+  $scope.message = "Connected";
+  $http.get('http://localhost:8080/api/quotes/').then(function(response) { // INDEX
+    $scope.quotes = response.data;
   }, function(response) {
     console.log("Invalid URL");
   });
 
-  $scope.addSword = function(sword){ // NEW
-    var sword = {
-      swordName:  $scope.sword.swordName,
-      swordOwner: $scope.sword.swordOwner
-    }
-    $http.post('http://localhost:8080/api/swords/', sword).then(function(response) {
-      console.log("Sword added.");
-      $route.reload();
-    }, function(response) {
-      console.log("Invalid URL");
-    });
-  }
-
-  $scope.deleteSword = function(sword) { // DESTROY
-    console.log("Deleting Sword!");
-    console.log(sword._id);
-    $http.delete('http://localhost:8080/api/swords/' + sword._id).then(function(response){
+  $scope.deleteQuote = function(quote) { // DESTROY
+    console.log("Deleting quote!");
+    console.log(quote._id);
+    $http.delete('http://localhost:8080/api/quotes/' + quote._id).then(function(response){
       $route.reload();
     }, function(response) {
       console.log("Failed to reload page.");
     });
   }
 
+  // Comments function
+  $scope.newComment = function(quote) {
+    var comment = {
+      commentAuthor: quote.newComment.commentAuthor,
+      commentText: quote.newComment.commentText,
+      commentTimestamp: Date.now(),
+    };
+    var comments = quote.comments || [];
+    comments.push(comment); // push comment to local $scope
+    quote.newComment.commentAuthor = null; // needed to prevent autofilling fields
+    quote.newComment.commentText = null; // needed to prevent autofilling fields
+    quote.comments = comments; // saves new comment locally
+    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
+      $location.path( "/" );
+      console.log("Comment added.");
+    }, function(response) {
+      console.log("Invalid URL");
+    });
+  }; // closes newComment
 }]);
+```
 
-app.controller('ShowSwordController', ["$scope", '$http', "$routeParams", function($scope, $http, $routeParams){
-  console.log("Show controller");
-  $http.get('http://localhost:8080/api/swords/' + $routeParams.id).then(function(response) { // SHOW
-    $scope.oneSword = response.data;
-    console.log(response.data);
-  }, function(response) {
-    console.log("Invalid URL");
-  });
-}]);
+###NewController
 
-app.controller('EditSwordController', ["$scope", '$http', '$route', '$routeParams', function($scope, $http, $route, $routeParams){
-  console.log("Edit controller");
-  $http.get('http://localhost:8080/api/swords/' + $routeParams.id + '/edit/').then(function(response) { // EDIT
-    $scope.editSword = response.data;
-    console.log(response.data);
-  }, function(response) {
-    console.log("Invalid URL");
-  });
-
-  $scope.updateSword = function(sword) {
-    console.log("Updating sword.");
-    var sword = {
-      swordName:  $scope.sword.swordName,
-      swordOwner: $scope.sword.swordOwner
+```
+app.controller('NewController', ["$scope", '$http', '$location', '$route', function($scope, $http, $location, $route){
+  console.log("New controller");
+  $scope.addQuote = function(quote){ // NEW
+    var quote = {
+      quoteText:  $scope.quote.quoteText,
+      quoteAuthor: $scope.quote.quoteAuthor
     }
-    $http.put('http://localhost:8080/api/swords/' + $routeParams.id, sword).then(function(response) { // UPDATE
-      $route.reload();
-      console.log("Sword updated.");
+    $http.post('http://localhost:8080/api/quotes/', quote).then(function(response) {
+      console.log("Quote added.");
+      $location.path( "/" );
     }, function(response) {
       console.log("Invalid URL");
     });
   }
-
 }]);
+```
+
+###ShowController
 
 ```
+app.controller('ShowController', ["$scope", '$http', "$routeParams", function($scope, $http, $routeParams){
+  console.log("Show controller");
+  $http.get('http://localhost:8080/api/quotes/' + $routeParams.id).then(function(response) { // SHOW
+    $scope.oneQuote = response.data;
+    console.log(response.data);
+  }, function(response) {
+    console.log("Invalid URL");
+  });
+}]);
+```
+
+###EditController
+
+```
+app.controller('EditController', ["$scope", '$http', '$route', '$routeParams', '$location', function($scope, $http, $route, $routeParams, $location){
+  console.log("Edit controller");
+  $http.get('http://localhost:8080/api/quotes/' + $routeParams.id + '/edit/').then(function(response) { // EDIT
+    $scope.editQuote = response.data;
+    console.log(response.data);
+  }, function(response) {
+    console.log("Invalid URL");
+  });
+
+  $scope.updateQuote = function(quote) {
+    console.log("Updating quote.");
+    var quote = {
+      quoteText:  $scope.quote.quoteText,
+      quoteAuthor: $scope.quote.quoteAuthor
+    };
+    console.log($routeParams.id);
+    $http.put('http://localhost:8080/api/quotes/' + $routeParams.id, quote).then(function(response) { // UPDATE
+      $location.path( "/" );
+      console.log("Quote updated.");
+    }, function(response) {
+      console.log("Invalid URL");
+    });
+  }
+}]);
+```
+
+
+
+
 
 ##show.html
 
