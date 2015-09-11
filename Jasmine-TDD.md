@@ -77,7 +77,7 @@ describe('Test addOne', function() {
 var colors = ['red', 'green', 'blue'];
 
 describe('Test upperCASE', function() {
-  it('Make uppercase', function() {
+  xit('Make uppercase', function() {
     expect(app.upperCASE(colors))
     .toEqual(['RED', 'GREEN', 'BLUE']);
   });
@@ -90,9 +90,9 @@ You can write the test on one line:
     expect(app.nameOfTest(inputData)).toEqual(outputData);
 ```
 
-However, the nested parentheses can be confusing! Breaking this into two lines makes the parentheses more clear. If you get the error message "undefined is not a function" on this line, then you may have a parentheses nesting problem.
+However, the nested parentheses can be confusing. Breaking this into two lines makes the parentheses more clear. If you get the error message "undefined is not a function" on this line, then you may have a parentheses nesting problem.
 
-_xit_ comments out the test. Remove the x to run the test.
+_xit_ comments out a test. Remove the x to run the test.
 
 #Run jasmine
 Run the tests from the root directory with the command
