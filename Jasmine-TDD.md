@@ -1,4 +1,4 @@
-#Directory structure and initialization
+#Initialization and directory structure
 
 In the project root directory, run
 
