@@ -1,8 +1,28 @@
-#Directory structure
+#Directory structure and initialization
 
-Set the directory:
+In the project root directory, run
 
 ```
+jasmine init
+```
+
+This creates two directories and a file:
+
+```
+spec/support/jasmine.json
+```
+
+Next, create two files:
+
+```
+touch spec/spec.js
+touch app.js
+```
+
+The directory should now look like:
+
+```
+spec/support/jasmine.json
 spec/spec.js
 app.js
 ```
