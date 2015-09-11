@@ -1,0 +1,43 @@
+Set the directory:
+
+```
+spec/spec.js
+app.js
+```
+
+_app.js_ is an object of keys and methods. The name of the object is _module.exports_.
+
+```
+module.exports = {
+  nameOfTest: function() {
+    // code goes here;
+    return anyName;
+  },
+  anotherTest: function() {
+    // more code;
+    // return somethingElse;
+  }
+};
+```
+
+In _spec.js_:
+
+```
+var app = require('./../app.js');
+
+var inputData = ['red', 'green', 'blue'];
+
+describe('Test nameOfTest', function() {
+  it('Description of code', function() {
+    expect(app.nameOfTest(inputData)).toEqual(outputData);
+  });
+});
+
+var moreInputData = [...]
+
+describe('Test anotherTest', function() {
+  it('Description of code', function() {
+    expect(app.nameOfOtherTest(moreInputData)).toEqual(outputData);
+  });
+});
+
