@@ -76,6 +76,8 @@ You can write the test on one line:
 
 However, the nested parentheses can be confusing! Breaking this into two lines makes the parentheses more clear.
 
+_xit_ comments out the test. Remove the x to run the test.
+
 #Run jasmine
 Run the tests from the root directory with the command
 
