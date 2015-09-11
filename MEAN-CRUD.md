@@ -205,6 +205,9 @@ cd javascript
 mkdir controllers
 cd controllers
 touch HomeController.js
+touch NewController.js
+touch ShowController.js
+touch EditController.js
 cd ..
 mkdir routes
 cd routes
