@@ -44,6 +44,7 @@ describe('Test anotherTest', function() {
     expect(app.nameOfOtherTest(moreInputData)).toEqual(outputData);
   });
 });
+```
 
 #Run jasmine
 Run the tests from the root directory with the command
