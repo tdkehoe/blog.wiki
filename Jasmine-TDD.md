@@ -33,6 +33,7 @@ _app.js_ is an object of keys and methods. The name of the object is _module.exp
 ```
 module.exports = {
   nameOfTest: function() {
+    console.log("Connected!");
     // code goes here;
     return anyName;
   },
@@ -42,6 +43,8 @@ module.exports = {
   }
 };
 ```
+
+The line _console.log("Connected!");_ will indicate whether _spec.js_ and _app.js_ are hooked up.
 
 #spec.js
 In _spec.js_:
@@ -74,7 +77,7 @@ You can write the test on one line:
     expect(app.nameOfTest(inputData)).toEqual(outputData);
 ```
 
-However, the nested parentheses can be confusing! Breaking this into two lines makes the parentheses more clear.
+However, the nested parentheses can be confusing! Breaking this into two lines makes the parentheses more clear. If you get the error message "undefined is not a function" on this line, then you may have a parentheses nesting problem.
 
 _xit_ comments out the test. Remove the x to run the test.
 
