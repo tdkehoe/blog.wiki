@@ -53,18 +53,28 @@ var inputData = ['red', 'green', 'blue'];
 
 describe('Test nameOfTest', function() {
   it('Description of code', function() {
-    expect(app.nameOfTest(inputData)).toEqual(outputData);
+    expect(app.nameOfTest(inputData))
+    .toEqual(outputData);
   });
 });
 
 var moreInputData = [...]
 
 describe('Test anotherTest', function() {
-  it('Description of code', function() {
-    expect(app.nameOfOtherTest(moreInputData)).toEqual(outputData);
+  xit('Description of code', function() {
+    expect(app.nameOfOtherTest(moreInputData))
+    .toEqual(outputData);
   });
 });
 ```
+
+You can write the test on one line:
+
+```
+    expect(app.nameOfTest(inputData)).toEqual(outputData);
+```
+
+However, the nested parentheses can be confusing! Breaking this into two lines makes the parentheses more clear.
 
 #Run jasmine
 Run the tests from the root directory with the command
