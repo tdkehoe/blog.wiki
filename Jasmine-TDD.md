@@ -5,6 +5,7 @@ spec/spec.js
 app.js
 ```
 
+#spec.js
 _app.js_ is an object of keys and methods. The name of the object is _module.exports_.
 
 ```
@@ -20,6 +21,7 @@ module.exports = {
 };
 ```
 
+#spec.js
 In _spec.js_:
 
 ```
@@ -41,3 +43,9 @@ describe('Test anotherTest', function() {
   });
 });
 
+#Run jasmine
+Run the tests from the root directory with the command
+
+```
+jasmine
+```
