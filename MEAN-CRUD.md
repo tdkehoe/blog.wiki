@@ -278,6 +278,10 @@ var app = angular.module("SwordsApp", ['ngRoute']);
 app.config(function($routeProvider){
 
   $routeProvider
+  .when('/new', { // must be above '/:id' otherwise it'll think that the ID is 'new'
+    templateUrl: 'templates/new.html',
+    controller: 'NewController'
+  })
   .when('/:id/edit', {
     templateUrl: 'templates/edit.html',
     controller: 'EditController'
@@ -292,6 +296,7 @@ app.config(function($routeProvider){
   })
   .otherwise({ redirectTo: '/' });
 });
+
 ```
 
 ##Controllers
