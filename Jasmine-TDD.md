@@ -52,7 +52,7 @@ module.exports = {
 
 The line _console.log("Connected!");_ will indicate whether _spec.js_ and _app.js_ are hooked up.
 
-Each method must return something. What the name of the returned variable is doesn't matter.
+Each method must return something. The name of the returned variable doesn't matter.
 
 #spec.js
 In _spec.js_:
