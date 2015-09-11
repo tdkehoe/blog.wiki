@@ -32,16 +32,22 @@ _app.js_ is an object of keys and methods. The name of the object is _module.exp
 
 ```
 module.exports = {
-  nameOfTest: function() {
+  helloWorld: function() {
     console.log("Connected!");
-    // code goes here;
-    return anyName;
+    return "Hello world.";
   },
-  anotherTest: function() {
-    // more code;
-    // return somethingElse;
+  addOne: function(num) {
+    return num + 1;
+  },
+  upperCASE: function(arr) {
+    var hold = [];
+    for (var i = 0; i < arr.length; i++) {
+        hold.push(arr[i].toUpperCase());
+    }
+    return hold;
   }
 };
+
 ```
 
 The line _console.log("Connected!");_ will indicate whether _spec.js_ and _app.js_ are hooked up.
@@ -52,21 +58,26 @@ In _spec.js_:
 ```
 var app = require('./../app.js');
 
-var inputData = ['red', 'green', 'blue'];
-
-describe('Test nameOfTest', function() {
-  it('Description of code', function() {
-    expect(app.nameOfTest(inputData))
-    .toEqual(outputData);
+describe('Test helloWorld', function() {
+  it('Hello world test', function() {
+    expect(app.helloWorld())
+    .toEqual("Hello world.");
   });
 });
 
-var moreInputData = [...]
+describe('Test addOne', function() {
+  it('Adds one to a number', function() {
+    expect(app.addOne(1))
+    .toEqual(2);
+  });
+});
 
-describe('Test anotherTest', function() {
-  xit('Description of code', function() {
-    expect(app.nameOfOtherTest(moreInputData))
-    .toEqual(outputData);
+var colors = ['red', 'green', 'blue'];
+
+describe('Test upperCASE', function() {
+  it('Make uppercase', function() {
+    expect(app.upperCASE(colors))
+    .toEqual(['RED', 'GREEN', 'BLUE']);
   });
 });
 ```
