@@ -1,5 +1,5 @@
 #Two Directories
-You need two directories, one for Express and one for Angular. The two apps are separate and communicate via an API.
+Set up two directories, one for Express and one for Angular. The two apps are separate and communicate via an API.
 
 ```
 mkdir angular-app
@@ -7,7 +7,7 @@ mkdir express-app
 ```
 
 #GitHub, readme.md, npm init
-Setup a GitHub repository and get the URL. Follow the GitHub commands and make a readme.md file. Test with
+Set up a GitHub repository and get the URL. Follow the GitHub commands and make a readme.md file. Test with
 
 ```
 npm init -- yes
