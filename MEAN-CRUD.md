@@ -296,7 +296,7 @@ app.config(function($routeProvider){
 ###HomeController
 
 ```
-app.controller('HomeController', ["$scope", '$http', '$location', '$route', '$routeParams', function($scope, $http, $location, $route, $routeParams){
+app.controller('HomeController', ['$scope', '$http', '$location', '$route', '$routeParams', function($scope, $http, $location, $route, $routeParams){
   $scope.message = "Connected";
   $http.get('http://localhost:8080/api/quotes/').then(function(response) { // INDEX
     $scope.quotes = response.data;
@@ -314,7 +314,32 @@ app.controller('HomeController', ["$scope", '$http', '$location', '$route', '$ro
     });
   }
 
-  // Comments function
+  $scope.upLike = function(quote) {
+    console.log("Liked!");
+    console.log(quote);
+    var likes = quote.likes || 0;
+    quote.likes += 1;
+    console.log(likes);
+    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
+      console.log("Upliked.");
+    }, function(response) {
+      console.log("Invalid URL");
+    });
+  }
+
+  $scope.downLike = function(quote) {
+    console.log("Not liked!");
+    console.log(quote);
+    var likes = quote.likes || 0;
+    quote.likes -= 1;
+    console.log(likes);
+    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
+      console.log("Downliked.");
+    }, function(response) {
+      console.log("Invalid URL");
+    });
+  }
+
   $scope.newComment = function(quote) {
     var comment = {
       commentAuthor: quote.newComment.commentAuthor,
@@ -333,6 +358,18 @@ app.controller('HomeController', ["$scope", '$http', '$location', '$route', '$ro
       console.log("Invalid URL");
     });
   }; // closes newComment
+
+  $scope.deleteComment = function(quote, comment) {
+    var index = quote.comments.indexOf(comment);
+    quote.comments.splice(index, 1);
+    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
+      $location.path( "/" );
+      console.log("Comment deleted.");
+    }, function(response) {
+      console.log("Invalid URL");
+    });
+  } // closes deleteComment
+
 }]);
 ```
 
@@ -344,7 +381,8 @@ app.controller('NewController', ["$scope", '$http', '$location', '$route', funct
   $scope.addQuote = function(quote){ // NEW
     var quote = {
       quoteText:  $scope.quote.quoteText,
-      quoteAuthor: $scope.quote.quoteAuthor
+      quoteAuthor: $scope.quote.quoteAuthor,
+      likes: 0
     }
     $http.post('http://localhost:8080/api/quotes/', quote).then(function(response) {
       console.log("Quote added.");
@@ -359,7 +397,7 @@ app.controller('NewController', ["$scope", '$http', '$location', '$route', funct
 ###ShowController
 
 ```
-app.controller('ShowController', ["$scope", '$http', "$routeParams", function($scope, $http, $routeParams){
+app.controller('ShowController', ['$scope', '$http', '$location', '$route', '$routeParams', function($scope, $http, $location, $route, $routeParams){
   console.log("Show controller");
   $http.get('http://localhost:8080/api/quotes/' + $routeParams.id).then(function(response) { // SHOW
     $scope.oneQuote = response.data;
@@ -367,6 +405,63 @@ app.controller('ShowController', ["$scope", '$http', "$routeParams", function($s
   }, function(response) {
     console.log("Invalid URL");
   });
+
+  $scope.upLike = function(quote) {
+    console.log("Liked!");
+    console.log(quote);
+    var likes = quote.likes || 0;
+    quote.likes += 1;
+    console.log(likes);
+    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
+      console.log("Upliked.");
+    }, function(response) {
+      console.log("Invalid URL");
+    });
+  }
+
+  $scope.downLike = function(quote) {
+    console.log("Not liked!");
+    console.log(quote);
+    var likes = quote.likes || 0;
+    quote.likes -= 1;
+    console.log(likes);
+    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
+      console.log("Downliked.");
+    }, function(response) {
+      console.log("Invalid URL");
+    });
+  }
+
+  $scope.newComment = function(quote) {
+    var comment = {
+      commentAuthor: quote.newComment.commentAuthor,
+      commentText: quote.newComment.commentText,
+      commentTimestamp: Date.now(),
+    };
+    var comments = quote.comments || [];
+    comments.push(comment); // push comment to local $scope
+    quote.newComment.commentAuthor = null; // needed to prevent autofilling fields
+    quote.newComment.commentText = null; // needed to prevent autofilling fields
+    quote.comments = comments; // saves new comment locally
+    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
+      console.log("Comment added.");
+    }, function(response) {
+      console.log("Invalid URL");
+    });
+  }; // closes newComment
+
+  $scope.deleteComment = function(quote, comment) {
+    console.log("Deleting comment.")
+    console.log(comment);
+    console.log(quote);
+    var index = quote.comments.indexOf(comment);
+    quote.comments.splice(index, 1);
+    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
+      console.log("Comment deleted.");
+    }, function(response) {
+      console.log("Invalid URL");
+    });
+  } // closes deleteComment
 }]);
 ```
 
@@ -404,21 +499,25 @@ app.controller('EditController', ["$scope", '$http', '$route', '$routeParams', '
 ###home.html
 
 ```
-<p>A MEAN stack CRUD database, using MongoDB, Express, Angular, and Node. Routes: INDEX, NEW, SHOW, EDIT, UPDATE, DESTROY. The Angular routes go to corresponding Express routes.</p>
+<p class="mean">A MEAN stack CRUD database, using MongoDB, Express, Angular, and Node. <br> Routes: INDEX, NEW, SHOW, EDIT, UPDATE, DESTROY. The Angular routes go to corresponding Express routes.</p>
+
+<img class="audrey" ng-src="http://blog.syracuse.com/shelflife/2008/09/anna.jpg" alt="Audrey Hepburn in 'War and Peace' (1955)" />
 
 <h2>INDEX, DESTROY</h2>
 
-<a href="/#/new"><button>Add a new quote</button></a>
+<a href="/#/new"><button class="addQuoteButton">Add a new quote</button></a>
 
-<hr>
+<p></p>
 
-  <div ng-repeat="quote in quotes">
+<div ng-repeat="quote in quotes">
+  <div class="quoteBox">
     <div class="quoteText">
       <!-- <a ng-href="{{'api/swords/' + sword._id}}">{{sword.swordName}}</a></span> -->
       <a ng-href="/#/{{quote._id}}">{{quote.quoteText}}</a></div> <!--SHOW-->
-    <div class="quoteAuthor">-- {{quote.quoteAuthor}}</div>
-    <div>
+    <div class="quoteAuthor">-- {{quote.quoteAuthor}}<br>
+
       <a ng-href="/#/{{quote._id}}/edit"><button>Edit Quote</button></a>
+
       <button ng-click="deleteQuote(quote)">Delete Quote</button>
     </div>
 
@@ -431,26 +530,44 @@ app.controller('EditController', ["$scope", '$http', '$route', '$routeParams', '
       </ng-pluralize><br>
     </span>
 
-    <!-- <td>at {{post.timestamp | date: 'h:mm a'}}</td> -->
-    <!-- <td><button ng-click="upVote()" ng-init="$storage.posts.count = 0">Up</button><button ng-click="downVote()">Down</button><span>count: {{post.count}}</span></td> -->
-    <span>Likes: {{quote.count}}</span></span>
-    <span><button ng-click="quote.count = quote.count + 1" ng-init="quote.count = 0">Up</button>
-    <button ng-click="quote.count = quote.count - 1">Down</button>
+    <span>Likes: {{quote.likes}}</span></span>
+    <form ng-submit="upLike(quote)">
+      <input type="submit" value="Up"<</input>
+    </form>
+    <form ng-submit="downLike(quote)">
+      <input type="submit" value="Down"<</input>
+    </form>
 
-    <span>
-      <form ng-submit="newComment(quote)">
-        <input type="text" name="commentText" ng-model="quote.newComment.commentText">
-        <input type="text" name="commentAuthor" ng-model="quote.newComment.commentAuthor">
-        <input type="submit" value="Submit Comment"></input>
-      </form>
-    </span>
+    <form ng-submit="newComment(quote)">
+      <input type="text" name="commentText" ng-model="quote.newComment.commentText">
+      <input type="text" name="commentAuthor" ng-model="quote.newComment.commentAuthor">
+      <input type="submit" value="Submit Comment"></input>
+    </form>
 
-    <span ng-repeat="comment in quote.comments" ng-show="true">
-      <span>{{comment.commentText}}</span> <span class='commentAuthor'>--{{comment.commentAuthor}}</span>
-      <br>
-    </span>
+    <div ng-repeat="comment in quote.comments" class=comment>
+      <table>
+        <tr>
+          <td width=50>
+            &nbsp;
+          </td>
+          <td width=400 class=commentBox>
+            <span class='commentText'>{{comment.commentText}}</span> <span class='commentAuthor'>--{{comment.commentAuthor}}</span>
+          </td>
+          <td width=10>
+            &nbsp;
+          </td>
+          <td>
+            <form ng-submit="deleteComment(quote, comment)">
+              <input type="submit" value="Delete Comment"></input>
+            </form>
+          </td>
 
-  <hr>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  <p>
 </div>
 ```
 
@@ -464,9 +581,44 @@ app.controller('EditController', ["$scope", '$http', '$route', '$routeParams', '
 <h2>SHOW</h2>
 
 <table>
-<tr><td style="font-style: italic">Quote:</td><td>{{oneQuote.quoteText}}</td></tr>
-<tr><td style="font-style: italic">Author:</td><td>{{oneQuote.quoteAuthor}}</td></tr>
+  <tr><td style="font-style: italic">Quote:</td><td>{{oneQuote.quoteText}}</td></tr>
+  <tr><td style="font-style: italic">Author:</td><td>{{oneQuote.quoteAuthor}}</td></tr>
+
+  <tr ng-show="oneQuote.comments">
+    <td style="font-style: italic">Comments:</td>
+    <td>
+      <table ng-repeat="comment in oneQuote.comments" class=comment>
+        <tr>
+          <td width=400 class=commentBox>
+            <span class='commentText'>{{comment.commentText}}</span> <span class='commentAuthor'>--{{comment.commentAuthor}}</span>
+          </td>
+          <td width=10>
+            &nbsp;
+          </td>
+          <td>
+            <form ng-submit="deleteComment(oneQuote, comment)">
+              <input type="submit" value="Delete Comment"></input>
+            </form>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
 </table>
+
+<span>Likes: {{oneQuote.likes}}</span></span>
+<form ng-submit="upLike(oneQuote)">
+  <input type="submit" value="Up"<</input>
+</form>
+<form ng-submit="downLike(oneQuote)">
+  <input type="submit" value="Down"<</input>
+</form>
+
+<form ng-submit="newComment(oneQuote)">
+  <input type="text" name="commentText" ng-model="oneQuote.newComment.commentText">
+  <input type="text" name="commentAuthor" ng-model="oneQuote.newComment.commentAuthor">
+  <input type="submit" value="Submit Comment"></input>
+</form>
 
 <a ng-href="/#/{{oneQuote._id}}/edit"><h3><i>Edit Quote</i></h3></a>
 
@@ -480,19 +632,19 @@ app.controller('EditController', ["$scope", '$http', '$route', '$routeParams', '
 <h2>NEW, CREATE</h2>
 <p>Add a new quotation</p>
 
-<p><a ng-href="https://walkingthefenceline.wordpress.com/2012/03/31/some-exceptional-quotes-from-russian-literature/">Russian literature quotes</a></p>
-<p><a ng-href="http://www.goodreads.com/quotes/tag/russian-literature">More Russian literature quotes</a></p>
-<p><a ng-href="http://thinkexist.com/quotes/top/nationality/russian/occupation/author/">More Russian literature quotes</a></p>
+<p><a target="_blank" ng-href="https://walkingthefenceline.wordpress.com/2012/03/31/some-exceptional-quotes-from-russian-literature/">Russian literature quotes</a></p>
+<p><a target="_blank" ng-href="http://www.goodreads.com/quotes/tag/russian-literature">More Russian literature quotes</a></p>
+<p><a target="_blank" ng-href="http://thinkexist.com/quotes/top/nationality/russian/occupation/author/">More Russian literature quotes</a></p>
 
-<form ng-submit="addQuote()" class='addQuote' name="newQuote">
+<form ng-submit="addQuote()" name="newQuote">
   <label for="quoteText">Quote: </label>
-    <input type="text" name="quoteText" ng-model="quote.quoteText" ng-minlength=25 ng-minlength=1000 required></label><br>
+    <input type="text" name="quoteText" ng-model="quote.quoteText" ng-minlength=25 ng-minlength=1000 class="editField" required></label><br>
     <label for="quoteAuthor">Author: </label>
-    <input type="text" name="quoteAuthor" ng-model="quote.quoteAuthor" required></label><br>
+    <input type="text" name="quoteAuthor" ng-model="quote.quoteAuthor" class="editField" required></label><br>
   <input type="submit" value="Add Quote"></input>
 </form>
 
-<div role="alert">
+<div role="alert" class="tooShort">
   <span class="error" ng-show="newQuote.quoteText.$error.minlength">
     Too short! This is Russian literature, not Raymond Carver!</span>
   <span class="error" ng-show="newQuote.quoteText.$error.maxlength">
@@ -508,14 +660,13 @@ app.controller('EditController', ["$scope", '$http', '$route', '$routeParams', '
 
 <h2>EDIT, UPDATE</h2>
 
-<div>Quote: {{editQuote.quoteText}}</div>
-<div>Author: {{editQuote.quoteAuthor}}</div>
-
 <form ng-submit="updateQuote()" class='updateQuote'>
-  <label for="quoteText">Quote: </label>
-    <input type="text" name="quoteText" ng-model="quote.quoteText" required></label><br>
-  <label for="quoteAuthor">Author: </label>
-    <input type="text" name="quoteAuthor" ng-model="quote.quoteAuthor" required></label><br>
+  <div><span class="edit">Quote:</span> {{editQuote.quoteText}}</div>
+  <label for="quoteText" class="edit">Updated Quote: </label>
+    <input type="text" name="quoteText" ng-model="quote.quoteText" class="editField" required></label><br>
+  <div><span class="edit">Author:</span> {{editQuote.quoteAuthor}}</div>
+  <label for="quoteAuthor" class="edit">Updated Author: </label>
+    <input type="text" name="quoteAuthor" ng-model="quote.quoteAuthor" class="editField" required></label><br>
   <input type="submit" value="Update Quote"></input>
 </form>
 
