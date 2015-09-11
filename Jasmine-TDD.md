@@ -7,7 +7,7 @@ spec/spec.js
 app.js
 ```
 
-#spec.js
+#app.js
 _app.js_ is an object of keys and methods. The name of the object is _module.exports_.
 
 ```
