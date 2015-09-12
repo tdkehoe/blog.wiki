@@ -113,6 +113,9 @@ app.listen(process.env.PORT || 8080);
 console.log('Server started on localhost://8080');
 ```
 
+Line 3 can be tricky. './routes/routes' works but './routes/gOverflow' doesn't work.
+
+
 ##Express routes
 In the routes file add:
 
