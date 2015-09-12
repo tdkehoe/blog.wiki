@@ -201,6 +201,14 @@ router.delete('/:id', function(req, res) { //DESTROY
 
 ###Test Routes with Postman
 
+Start mongod. Check that the server is up.
+
+From the Chrome browser open Postman. Test each route:
+
+```
+GET http://localhost:8080/api/swords
+```
+
 
 #Angular App
 
