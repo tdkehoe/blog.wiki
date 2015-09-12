@@ -315,6 +315,7 @@ cd ..
 
 mkdir javascript
 cd javascript
+
 mkdir controllers
 cd controllers
 touch HomeController.js
@@ -322,23 +323,24 @@ touch NewController.js
 touch ShowController.js
 touch EditController.js
 cd ..
+
 mkdir routes
 cd routes
 touch routes.js
 cd ..
+
 mkdir services
-cd ..
 
 mkdir templates
 cd templates
 touch home.html
+touch new.html
 touch show.html
 touch edit.html
 cd ..
 
 touch app.js
 touch index.html
-touch README.md
 ```
 
 ##README.md
