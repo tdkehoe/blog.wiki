@@ -21,6 +21,11 @@ In the Express directory:
 
 ```
 npm init
+```
+
+Change "entry point" to _app.js_.
+
+```
 echo "node_modules" > .gitignore
 npm install express --save
 touch app.js
