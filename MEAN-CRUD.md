@@ -119,8 +119,8 @@ In the routes file add:
 ```
 var express = require('express');
 var router = express.Router();
-var db = require('monk')('localhost/quotes');
-var Quotes = db.get('quotes');
+var db = require('monk')('localhost/quotes'); // make semantic
+var Quotes = db.get('quotes'); // make semantic
 
 module.exports = router
 ```
