@@ -469,6 +469,8 @@ and in each view set up:
 
 Test each route and you should see the header and "Connected!", except the EDIT route should show the SHOW page.
 
+Now start building the _home.html_ and other views, and add controller functions as needed.
+
 
 ###HomeController
 
