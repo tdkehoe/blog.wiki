@@ -122,7 +122,7 @@ var router = express.Router();
 var db = require('monk')('localhost/quotes'); // make semantic
 var Quotes = db.get('quotes'); // make semantic
 
-module.exports = router
+module.exports = router;
 ```
 
 
