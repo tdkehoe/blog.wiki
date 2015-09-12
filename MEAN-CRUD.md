@@ -126,7 +126,7 @@ module.exports = router;
 ```
 
 
-Test the server:
+Start the Express server:
 
 ```
 nodemon
@@ -410,6 +410,14 @@ Check the latest Angular version at https://angular.org in the blue _Download_ b
 
 ```
 var app = angular.module("SwordsApp", ['ngRoute']);
+```
+
+###Test index.html
+
+From _angular-app_ start the Angular server:
+
+```
+http-server -c-1 -o
 ```
 
 ##Angular Routes
