@@ -134,6 +134,8 @@ nodemon
 
 You should get a console message and see "Cannot GET /" in the browser.
 
+###Seven CRUD routes
+
 Add the seven CRUD routes to _routes.js_ (change _swords_ to your app) above _module.exports = router;_:
 
 ```
@@ -196,6 +198,8 @@ router.delete('/:id', function(req, res) { //DESTROY
   });
 });
 ```
+
+###Test Routes with Postman
 
 
 #Angular App
