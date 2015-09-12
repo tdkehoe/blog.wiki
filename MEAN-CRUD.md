@@ -101,8 +101,8 @@ var routes = require('./routes/routes') // make semantic, e.g., var swords = req
 
 var app = express();
 
-var cors = require('cors')
-app.use(cors())
+var cors = require('cors');
+app.use(cors());
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
