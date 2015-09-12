@@ -832,6 +832,10 @@ app.controller('EditController', ["$scope", '$http', '$route', '$routeParams', '
 
 ```
 
+The input forms must have labels (except the submit input).
+
+In the form, the ng-submit= and name= must be different.
+
 ###edit.html
 
 ```
