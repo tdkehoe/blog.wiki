@@ -1,5 +1,5 @@
 #Two Directories
-Set up two directories, one for Express and one for Angular. The two apps are separate and communicate via an API.
+Make a root directory for the project. Then set up two directories, one for Express and one for Angular. The two apps are separate and communicate via an API.
 
 ```
 mkdir angular-app
