@@ -415,9 +415,13 @@ var app = angular.module("SwordsApp", ['ngRoute']);
 ##Angular Routes
 
 ```
-app.config(function($routeProvider){
+app.config(function($routeProvider) {
 
   $routeProvider
+  .when('/', {
+    templateUrl: 'templates/home.html',
+    controller: 'HomeController'
+  })
   .when('/new', { // must be above '/:id' otherwise it'll think that the ID is 'new'
     templateUrl: 'templates/new.html',
     controller: 'NewController'
@@ -429,10 +433,6 @@ app.config(function($routeProvider){
   .when('/:id', {
     templateUrl: 'templates/show.html',
     controller: 'ShowController'
-  })
-  .when('/', {
-    templateUrl: 'templates/home.html',
-    controller: 'HomeController'
   })
   .otherwise({ redirectTo: '/' });
 });
