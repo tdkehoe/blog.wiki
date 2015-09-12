@@ -318,17 +318,71 @@ Expected response:
 []
 ```
 
-
+When Express is working with Postman, commit to GitHib. Now you can set up Angular.
 
 #Angular App
 
-In the _angular_app_ directory, make these folders and files:
+In the _angular_app_ directory, make two files:
+
+```
+touch app.js
+touch index.html
+```
+
+##index.html
+
+Check the latest Angular version at https://angular.org in the blue _Download_ button.
+
+```
+<!DOCTYPE html>
+<html lang="en" ng-app="SwordsApp">
+  <head>
+    <meta charset="UTF-8">
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.4.5/angular.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.4.5/angular-route.js"></script>
+    <title>Swords App</title>
+  </head>
+  <body>
+
+    <h1>Historical Swords</h1>
+
+    <script type="text/javascript" src="app.js"></script>
+  </body>
+</html>
+```
+
+##app.js
+
+```
+var app = angular.module("SwordsApp", ['ngRoute']);
+```
+
+###Test Angular
+
+From _angular-app_ start the Angular server:
+
+```
+http-server -c-1 -o
+```
+
+In the browser you should see your _index.html_ page.
+
+Now you can add the rest of Angular.
+
+##More Angular Files
+
+Make these folders and files:
 
 ```
 mkdir css
 cd css
 touch style.css
 cd ..
+```
+
+Add the link to the stylesheet to _index.html_.
+
+
 
 mkdir javascript
 cd javascript
@@ -355,9 +409,6 @@ touch new.html
 touch show.html
 touch edit.html
 cd ..
-
-touch app.js
-touch index.html
 ```
 
 You should see these folders and files in _angular-app_:
@@ -395,51 +446,7 @@ GET http://localhost:8080/api/swords/
 
 Commit to GitHub.
 
-##index.html
 
-Check the latest Angular version at https://angular.org in the blue _Download_ button.
-
-```
-<!DOCTYPE html>
-<html lang="en" ng-app="QuotesApp">
-  <head>
-    <meta charset="UTF-8">
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.4.5/angular.js"></script>
-    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.5/angular-route.min.js"></script>
-    <link rel="stylesheet" href="css/style.css">
-    <title>Swords App</title>
-  </head>
-  <body>
-
-    <h1>Historical Swords</h1>
-
-    <div ng-view></div>
-
-    <script type="text/javascript" src="app.js"></script>
-    <script type="text/javascript" src="javascript/controllers/HomeController.js"></script>
-    <script type="text/javascript" src="javascript/controllers/NewController.js"></script>
-    <script type="text/javascript" src="javascript/controllers/ShowController.js"></script>
-    <script type="text/javascript" src="javascript/controllers/EditController.js"></script>
-    <script type="text/javascript" src="javascript/routes/routes.js"></script>
-  </body>
-</html>
-```
-
-##app.js
-
-```
-var app = angular.module("SwordsApp", ['ngRoute']);
-```
-
-###Test index.html
-
-From _angular-app_ start the Angular server:
-
-```
-http-server -c-1 -o
-```
-
-In the browser you should see your _index.html_ page.
 
 ##Angular Routes
 
