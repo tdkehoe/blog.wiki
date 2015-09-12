@@ -52,9 +52,7 @@ package.json
 npm install --save body-parser cors monk
 ```
 
-If you didn't set this when installing express, in _package.json_ change _"main"_ from _"index.js"_ to _"app.js"_.
-
-Add the GitHub repository to the _package.json_:
+If you didn't set this when installing express, in _package.json_ change _"main"_ from _"index.js"_ to _"app.js"_, and add the GitHub repository to the _package.json_:
 
 ```
 ,
