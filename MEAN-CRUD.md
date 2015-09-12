@@ -429,19 +429,19 @@ app.config(function($routeProvider) {
 
   $routeProvider
   .when('/', {
-    templateUrl: 'templates/home.html',
+    templateUrl: 'javascript/templates/home.html',
     controller: 'HomeController'
   })
   .when('/new', { // must be above '/:id' otherwise it'll think that the ID is 'new'
-    templateUrl: 'templates/new.html',
+    templateUrl: 'javascript/templates/new.html',
     controller: 'NewController'
   })
   .when('/:id/edit', {
-    templateUrl: 'templates/edit.html',
+    templateUrl: 'javascript/templates/edit.html',
     controller: 'EditController'
   })
   .when('/:id', {
-    templateUrl: 'templates/show.html',
+    templateUrl: 'javascript/templates/show.html',
     controller: 'ShowController'
   })
   .otherwise({ redirectTo: '/' });
@@ -454,7 +454,7 @@ app.config(function($routeProvider) {
 Set up each controller with just:
 
 ```
-app.controller('HomeController', ['$scope', function($scope){
+app.controller('HomeController', ['$scope', function($scope) {
   $scope.message = "Connected";
 }]);
 ```
@@ -462,10 +462,12 @@ app.controller('HomeController', ['$scope', function($scope){
 and in each view set up:
 
 ```
+<h1>Home/New/Show/Edit</h1>
+
 {{message}}
 ```
 
-Test each route and you should see "Connected!"
+Test each route and you should see the header and "Connected!", except the EDIT route should show the SHOW page.
 
 
 ###HomeController
