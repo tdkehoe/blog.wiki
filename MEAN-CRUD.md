@@ -142,7 +142,7 @@ router.get('/', function(req, res) {  // INDEX
     if (err) {
       res.send(err);
     }
-    res.status(200).json(swords);
+    res.status(200).json(swords); // OK
   })
 });
 
@@ -151,7 +151,7 @@ router.post('/', function(req, res) { // CREATE
     if (err) {
       res.send(err);
     }
-    res.status(201).json(sword);
+    res.status(201).json(sword); // Created
   });
 })
 
