@@ -157,6 +157,7 @@ router.post('/', function(req, res) { // CREATE
 
 router.get('/new', function(req, res){ // NEW
   // goes to forms page for user to enter a new sword
+  // this route isn't needed if a href anchor is used to go to the forms page
 });
 
 router.get('/:id', function(req, res) { //SHOW
