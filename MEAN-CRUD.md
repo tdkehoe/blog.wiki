@@ -20,7 +20,7 @@ grv
 In the Express directory:
 
 ```
-npm init -- yes
+npm init
 echo "node_modules" > .gitignore
 npm install express --save
 touch app.js
