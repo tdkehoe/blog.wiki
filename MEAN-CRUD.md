@@ -382,8 +382,13 @@ cd ..
 
 Add the link to the stylesheet to _index.html_.
 
+```
+<link rel="stylesheet" href="css/style.css">
+```
 
+Test and continue.
 
+```
 mkdir javascript
 cd javascript
 
@@ -400,8 +405,6 @@ cd routes
 touch routes.js
 cd ..
 
-mkdir services
-
 mkdir templates
 cd templates
 touch home.html
@@ -410,6 +413,8 @@ touch show.html
 touch edit.html
 cd ..
 ```
+
+Test and continue.
 
 You should see these folders and files in _angular-app_:
 
@@ -445,7 +450,6 @@ GET http://localhost:8080/api/swords/
 ```
 
 Commit to GitHub.
-
 
 
 ##Angular Routes
