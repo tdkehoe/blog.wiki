@@ -392,10 +392,15 @@ Check the latest Angular version at https://angular.org in the blue _Download_ b
   </head>
   <body>
 
+    <h1>Historical Swords</h1>
+
     <div ng-view></div>
 
     <script type="text/javascript" src="app.js"></script>
-    <script type="text/javascript" src="javascript/controllers/SwordsController.js"></script>
+    <script type="text/javascript" src="javascript/controllers/HomeController.js"></script>
+    <script type="text/javascript" src="javascript/controllers/NewController.js"></script>
+    <script type="text/javascript" src="javascript/controllers/ShowController.js"></script>
+    <script type="text/javascript" src="javascript/controllers/EditController.js"></script>
     <script type="text/javascript" src="javascript/routes/routes.js"></script>
   </body>
 </html>
