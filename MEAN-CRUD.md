@@ -113,7 +113,19 @@ app.listen(process.env.PORT || 8080);
 console.log('Server started on localhost://8080');
 ```
 
-Line 3 can be tricky. './routes/routes' works but './routes/gOverflow' doesn't work.
+Line 3 must match the path to the routes file. E.g., if the routes are in
+
+```
+/javascript/routes/routes.js
+```
+
+then line 3 must include
+
+```
+'./routes/routes'
+```
+
+The "javascript/" and ".js" are left off.
 
 
 ##Express routes
