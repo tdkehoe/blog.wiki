@@ -451,6 +451,23 @@ app.config(function($routeProvider) {
 
 ##Controllers
 
+Set up each controller with just:
+
+```
+app.controller('HomeController', ['$scope', function($scope){
+  $scope.message = "Connected";
+}]);
+```
+
+and in each view set up:
+
+```
+{{message}}
+```
+
+Test each route and you should see "Connected!"
+
+
 ###HomeController
 
 ```
