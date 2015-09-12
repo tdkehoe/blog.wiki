@@ -127,6 +127,8 @@ then line 3 must include
 
 The "javascript/" and ".js" are left off.
 
+_module.exports = app_ at the end seems to be optional.
+
 
 ##Express routes
 In the routes file add:
@@ -852,6 +854,8 @@ app.controller('EditController', ["$scope", '$http', '$route', '$routeParams', '
 The input forms must have labels (except the submit input).
 
 In the form, the ng-submit= and name= must be different.
+
+ng-submit must be used, not ng-click, if you're passing data to $scope.
 
 ###edit.html
 
