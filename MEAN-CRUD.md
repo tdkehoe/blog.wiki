@@ -376,6 +376,8 @@ test with Postman
 GET http://localhost:8080/api/swords/
 ```
 
+Commit to GitHub.
+
 ##index.html
 
 Check the latest Angular version at https://angular.org in the blue _Download_ button.
