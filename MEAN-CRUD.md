@@ -211,6 +211,9 @@ Check that the server is up.
 
 From the Chrome browser open Postman. Test each route. After each successful test write "// tested" at the end of the route.
 
+
+INDEX GET:
+
 ```
 GET http://localhost:8080/api/swords
 ```
@@ -221,6 +224,8 @@ Expected response:
 []
 ```
 
+INDEX POST:
+
 ```
 POST http://localhost:8080/api/swords
 ```
@@ -229,13 +234,17 @@ Click _Body_, check _x-www-form-urlencoded_, and enter a key and a value. Expect
 
 ```
 {
-  "Key": "Value",
+  "Sword Name": "Skofnung",
+  "Sword Owner": "Hrólf Kracki",
   "_id": "54875u4tytuyt0thfo"
 }
 ```
 
+SHOW GET
 
+```
 
+POST http://localhost:8080/api/swords
 
 #Angular App
 
