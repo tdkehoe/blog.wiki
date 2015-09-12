@@ -7,7 +7,10 @@ mkdir angular-app
 ```
 
 #GitHub, readme.md, npm init
-Set up a GitHub repository and get the URL. Follow the GitHub commands and make a readme.md file. Test with
+Set up a GitHub repository and get the URL. Follow the GitHub commands and make a readme.md file. 
+
+In the root directory:
+
 
 ```
 npm init -- yes
@@ -16,6 +19,8 @@ grv
 ```
 
 #Express App
+
+In the Express directory:
 
 ```
 npm install express --save
