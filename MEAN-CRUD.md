@@ -24,6 +24,7 @@ npm init
 ```
 
 Change "entry point" to _app.js_.
+Add the git repository.
 
 ```
 echo "node_modules" > .gitignore
