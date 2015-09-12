@@ -272,8 +272,6 @@ Expected response (identical to GET SHOW):
 }
 ```
 
-
-
 UPDATE PUT
 
 ```
@@ -287,6 +285,20 @@ Change to key and value. Expected response:
   "Sword Name": "Legbiter",
   "Sword Owner": "Magnus Barelegs"
 }
+```
+
+DESTROY
+
+
+```
+DELETE http://localhost:8080/api/swords/54875u4tytuyt0thfo
+GET http://localhost:8080/api/swords
+```
+
+Expected response: 
+
+```
+[]
 ```
 
 
