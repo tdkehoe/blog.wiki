@@ -697,7 +697,7 @@ app.controller('EditController', ["$scope", '$http', '$route', '$routeParams', '
 ###home.html
 
 ```
-<p class="mean">A MEAN stack CRUD database, using MongoDB, Express, Angular, and Node. <br> Routes: INDEX, NEW, SHOW, EDIT, UPDATE, DESTROY. The Angular routes go to corresponding Express routes.</p>
+<p class="mean">A MEAN stack CRUD database, using MongoDB, Express, Angular, and Node. Routes: INDEX, NEW, SHOW, EDIT, UPDATE, DESTROY. The Angular routes connect to corresponding Express routes.</p>
 
 <img class="audrey" ng-src="http://blog.syracuse.com/shelflife/2008/09/anna.jpg" alt="Audrey Hepburn in 'War and Peace' (1955)" />
 
