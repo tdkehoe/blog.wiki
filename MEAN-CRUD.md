@@ -7,14 +7,11 @@ mkdir angular-app
 ```
 
 #GitHub, readme.md, npm init
-Set up a GitHub repository and get the URL. Follow the GitHub commands and make a readme.md file. 
+In the root directory, set up a GitHub repository and get the URL. Follow the GitHub commands and make a readme.md file. 
 
-In the root directory:
-
+Test with:
 
 ```
-npm init -- yes
-echo "node_modules" > .gitignore
 grv
 ```
 
@@ -23,6 +20,8 @@ grv
 In the Express directory:
 
 ```
+npm init -- yes
+echo "node_modules" > .gitignore
 npm install express --save
 touch app.js
 mkdir routes
@@ -32,7 +31,7 @@ cd ..
 ls
 ```
 
-You should see:
+You should see in the _express_ directory:
 
 ```
 README.md
