@@ -201,13 +201,40 @@ router.delete('/:id', function(req, res) { //DESTROY
 
 ###Test Routes with Postman
 
-Start mongod. Check that the server is up.
+Start mongod. Start mongo. Create a new database by switching to it:
 
-From the Chrome browser open Postman. Test each route:
+```
+use swords
+```
+
+Check that the server is up.
+
+From the Chrome browser open Postman. Test each route. After each successful test write "// tested" at the end of the route.
 
 ```
 GET http://localhost:8080/api/swords
 ```
+
+Expected response: 
+
+```
+[]
+```
+
+```
+POST http://localhost:8080/api/swords
+```
+
+Click _Body_, check _x-www-form-urlencoded_, and enter a key and a value. Expected response:
+
+```
+{
+  "Key": "Value",
+  "_id": "54875u4tytuyt0thfo"
+}
+```
+
+
 
 
 #Angular App
