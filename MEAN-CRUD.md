@@ -163,9 +163,9 @@ router.get('/new', function(req, res){ // NEW
 router.get('/:id', function(req, res) { //SHOW
   Swords.findOne({_id: req.params.id}, function(err, sword) {
     if (err) {
-      res.send(err)
+      res.send(err);
     }
-    res.status(200).json(sword)
+    res.status(200).json(sword); // OK
   })
 })
 
@@ -174,16 +174,16 @@ router.get('/:id/edit', function(req, res){ // EDIT (identical to SHOW route)
     if (err) {
       res.send(err)
     }
-    res.status(200).json(sword)
+    res.status(200).json(sword) // OK
   })
 });
 
 router.put('/:id', function(req, res) { // UPDATE
   Swords.findAndModify({_id: req.params.id}, req.body, function(err, sword) {
     if (err) {
-      throw err
+      throw err;
     }
-    res.json(req.body)
+    res.json(req.body);
   })
 })
 
@@ -192,7 +192,7 @@ router.delete('/:id', function(req, res) { //DESTROY
     if (err) {
       throw err;
     }
-    res.status(204).json(sword);
+    res.status(204).json(sword); // No Content
   });
 });
 ```
