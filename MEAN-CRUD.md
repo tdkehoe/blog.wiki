@@ -40,7 +40,6 @@ ls
 You should see in the _express_ directory:
 
 ```
-README.md
 app.js
 /node_modules
 package.json
