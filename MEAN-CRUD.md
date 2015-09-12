@@ -243,8 +243,53 @@ Click _Body_, check _x-www-form-urlencoded_, and enter a key and a value. Expect
 SHOW GET
 
 ```
+GET http://localhost:8080/api/swords/54875u4tytuyt0thfo
+```
 
-POST http://localhost:8080/api/swords
+Expected response:
+
+```
+{
+  "_id": "54875u4tytuyt0thfo", 
+  "Sword Name": "Skofnung",
+  "Sword Owner": "Hrólf Kracki"
+}
+```
+
+EDIT GET
+
+```
+GET http://localhost:8080/api/swords/54875u4tytuyt0thfo/edit
+```
+
+Expected response (identical to GET SHOW):
+
+```
+{
+  "_id": "54875u4tytuyt0thfo", 
+  "Sword Name": "Skofnung",
+  "Sword Owner": "Hrólf Kracki"
+}
+```
+
+
+
+UPDATE PUT
+
+```
+GET http://localhost:8080/api/swords/54875u4tytuyt0thfo
+```
+
+Change to key and value. Expected response:
+
+```
+{
+  "Sword Name": "Legbiter",
+  "Sword Owner": "Magnus Barelegs"
+}
+```
+
+
 
 #Angular App
 
