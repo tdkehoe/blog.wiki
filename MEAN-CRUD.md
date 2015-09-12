@@ -207,7 +207,7 @@ Start mongod. Start mongo. Create a new database by switching to it:
 use swords
 ```
 
-Check that the server is up.
+Check that the Express server is up.
 
 From the Chrome browser open Postman. Test each route. After each successful test write "// tested" at the end of the route.
 
@@ -419,6 +419,8 @@ From _angular-app_ start the Angular server:
 ```
 http-server -c-1 -o
 ```
+
+In the browser you should see your _index.html_ page.
 
 ##Angular Routes
 
