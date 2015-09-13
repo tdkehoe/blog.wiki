@@ -461,10 +461,9 @@ touch new.html
 touch show.html
 touch edit.html
 cd ..
+cd ..
+ls
 ```
-
-
-Test and commit to GitHub.
 
 You should see these folders and files in _angular-app_:
 
@@ -501,6 +500,7 @@ test with Postman
 GET http://localhost:8080/api/swords/
 ```
 
+Commit to GitHub: "Angular directory structure finished."
 
 ##Angular Routes
 
