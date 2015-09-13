@@ -295,7 +295,7 @@ UPDATE PUT
 GET http://localhost:8080/api/swords/54875u4tytuyt0thfo
 ```
 
-Change to key and value. Expected response:
+Change the key and value. Expected response:
 
 ```
 {
