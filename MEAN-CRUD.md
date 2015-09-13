@@ -863,3 +863,7 @@ In a controller:
 Dependencies: $scope, $http
 
 Again this uses the UPDATE Express route.
+
+##Finish Views
+
+Finish the views with CSS and Angular directives.
