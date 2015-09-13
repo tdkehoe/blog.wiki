@@ -178,7 +178,7 @@ Start the Express server from the _express-app_ directory:
 nodemon
 ```
 
-You should get a console message and see "Cannot GET /" in the browser. Save to GitHub.
+You should get a console message and see "Cannot GET /" in the browser. Save to GitHub: "Express server starts."
 
 ###Seven CRUD routes
 
