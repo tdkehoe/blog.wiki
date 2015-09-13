@@ -729,8 +729,8 @@ app.controller('EditController', ["$scope", '$http', '$routeParams', '$location'
   $scope.updateSword = function(quote) {
     console.log("Updating sword.");
     var sword = {
-      swordName:  $scope.sword.swordName,
-      swordOwner: $scope.sword.swordOwner
+      swordName:  $scope.editSword.swordName,
+      swordOwner: $scope.editSword.swordOwner
     };
     console.log($routeParams.id);
     $http.put('http://localhost:8080/api/swords/' + $routeParams.id, sword).then(function(response) { // UPDATE
@@ -749,12 +749,10 @@ _edit.html_ displays the data and forms to edit the data:
 
 ```html
 <form ng-submit="updateSword()">
-  <div><span>Sword:</span> {{editSword.swordName}}</div>
   <label for="editSword">Edit Sword: </label>
-    <input type="text" name="editSword" ng-model="sword.swordName"></label><br>
-  <div><span>Owner:</span> {{editSword.swordOwner}}</div>
+    <input type="text" name="editSword" ng-model="editSword.swordName"></label><br>
   <label for="swordOwner">Edit Owner: </label>
-    <input type="text" name="swordOwner" ng-model="sword.swordOwner"></label><br>
+    <input type="text" name="editOwner" ng-model="editSword.swordOwner"></label><br>
   <input type="submit" value="Update Sword"></input>
 </form>
 ```
@@ -950,5 +948,19 @@ Dependencies: $scope, $http
 Again this uses the UPDATE Express route.
 
 ##Finish Views
+
+###Homepage Link
+
+Add a link back to _index.html_.
+
+```
+<a ng-href="/#/"><p style="font-style: italic">Return to index route</p></a>
+```
+
+###Other Links
+
+
+
+
 
 Finish the views with CSS and Angular directives.
