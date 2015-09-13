@@ -555,6 +555,8 @@ app.controller('NewController', ["$scope", '$http', '$location', function($scope
 }]);
 ```
 
+Dependencies: $scope, $http, $location
+
 Now use Postman with a GET request to see if the data made it to MongoDB. If so, commit to GitHub.
 
 ###Angular INDEX Route
@@ -574,6 +576,8 @@ app.controller('HomeController', ['$scope', '$http', function($scope, $http){
   });
 }]);
 ```
+
+Dependencies: $scope, $http
 
 Now display the data in _home.html_:
 
@@ -612,6 +616,8 @@ app.controller('ShowController', ['$scope', '$http', '$routeParams', function($s
   });
 ```
 
+Dependencies: $scope, $http, $routeParams
+
 In _show.html_:
 
 ```html
@@ -632,14 +638,14 @@ http://127.0.0.1:8081/#/55f47954dcdfb09a1c058883
 ```
 
 
-###Angular EDIT Route
+###Angular EDIT, UPDATE Routes
 
-The EDIT route takes the user to _edit.html_.
+The EDIT route takes the user to _edit.html_. The UPDATE route sends the updated data to the database.
 
 In _EditController.js_:
 
 ```javascript
-app.controller('EditController', ["$scope", '$http', '$routeParams', function($scope, $http, $routeParams){
+app.controller('EditController', ["$scope", '$http', '$routeParams', '$location', function($scope, $http, $routeParams, $location){
   console.log("Edit controller");
   $http.get('http://localhost:8080/api/swords/' + $routeParams.id + '/edit/').then(function(response) { // EDIT
     $scope.editSword = response.data;
@@ -647,8 +653,25 @@ app.controller('EditController', ["$scope", '$http', '$routeParams', function($s
   }, function(response) {
     console.log("Invalid URL");
   });
+
+  $scope.updateSword = function(quote) {
+    console.log("Updating sword.");
+    var sword = {
+      swordName:  $scope.sword.swordName,
+      swordOwner: $scope.sword.swordOwner
+    };
+    console.log($routeParams.id);
+    $http.put('http://localhost:8080/api/swords/' + $routeParams.id, sword).then(function(response) { // UPDATE
+      $location.path( "/" );
+      console.log("Sword updated.");
+    }, function(response) {
+      console.log("Invalid URL");
+    });
+  }
 }]);
 ```
+
+Dependencies: $scope, $http, $routeParams, $location
 
 _edit.html_ displays the data and forms to edit the data:
 
@@ -664,407 +687,179 @@ _edit.html_ displays the data and forms to edit the data:
 </form>
 ```
 
-
-
-###Angular UPDATE Route
-
-
 ###Angular DESTROY Route
 
+In the view this is usually a button:
 
-
-##Adding Comments
-
-
-
-
-##Build Out the Views
-
-
-Now start building the _home.html_ and other views from the wireframes. Add controller functions as needed.
-
-
-###HomeController
-
+```html
+<button ng-click="deleteSword(sword)">Delete Sword</button>
 ```
-app.controller('HomeController', ['$scope', '$http', '$location', '$route', '$routeParams', function($scope, $http, $location, $route, $routeParams){
-  $scope.message = "Connected";
-  $http.get('http://localhost:8080/api/quotes/').then(function(response) { // INDEX
-    $scope.quotes = response.data;
-  }, function(response) {
-    console.log("Invalid URL");
-  });
 
-  $scope.deleteQuote = function(quote) { // DESTROY
-    console.log("Deleting quote!");
-    console.log(quote._id);
-    $http.delete('http://localhost:8080/api/quotes/' + quote._id).then(function(response){
+
+This route goes into a controller such as _HomeController.js_:
+
+```javascript
+  $scope.deleteSword = function(sword) { // DESTROY
+    console.log("Deleting sword.");
+    $http.delete('http://localhost:8080/api/swords/' + sword._id).then(function(response){
+      console.log("Sword deleted.");
       $route.reload();
     }, function(response) {
       console.log("Failed to reload page.");
     });
   }
+```
 
-  $scope.upLike = function(quote) {
-    console.log("Liked!");
-    console.log(quote);
-    var likes = quote.likes || 0;
-    quote.likes += 1;
-    console.log(likes);
-    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
-      console.log("Upliked.");
-    }, function(response) {
-      console.log("Invalid URL");
-    });
-  }
+Dependencies: $scope, $http, $route
 
-  $scope.downLike = function(quote) {
-    console.log("Not liked!");
-    console.log(quote);
-    var likes = quote.likes || 0;
-    quote.likes -= 1;
-    console.log(likes);
-    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
-      console.log("Downliked.");
-    }, function(response) {
-      console.log("Invalid URL");
-    });
-  }
+The page must be reloaded for the updated data to appear.
 
-  $scope.newComment = function(quote) {
+
+
+##Nested Comments
+
+Comments are associated with (a part of) a record in a database. A new comment doesn't use the NEW route. It uses the UPDATE route. The full record is updated whenever a comment is added or deleted.
+
+###Adding a New Comment
+
+In a view:
+
+```html
+<form ng-submit="newComment(sword)"> // passes the full record including the comment
+  <input type="text" name="commentText" ng-model="sword.newComment.commentText">
+  <input type="text" name="commentAuthor" ng-model="sword.newComment.commentAuthor">
+  <input type="submit" value="Submit Comment"></input>
+</form>
+```
+
+In a controller:
+
+```javascript
+  $scope.newComment = function(sword) { // full record is passed from the view
     var comment = {
-      commentAuthor: quote.newComment.commentAuthor,
-      commentText: quote.newComment.commentText,
+      commentAuthor: sword.newComment.commentAuthor,
+      commentText: sword.newComment.commentText,
       commentTimestamp: Date.now(),
     };
     var comments = quote.comments || [];
     comments.push(comment); // push comment to local $scope
-    quote.newComment.commentAuthor = null; // needed to prevent autofilling fields
-    quote.newComment.commentText = null; // needed to prevent autofilling fields
-    quote.comments = comments; // saves new comment locally
-    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
-      $location.path( "/" );
+    sword.newComment.commentAuthor = null; // needed to prevent autofilling fields
+    sword.newComment.commentText = null; // needed to prevent autofilling fields
+    sword.comments = comments; // saves new comment locally
+    $http.put('http://localhost:8080/api/swords/' + sword._id, sword).then(function(response) { // UPDATE
       console.log("Comment added.");
     }, function(response) {
       console.log("Invalid URL");
     });
-  }; // closes newComment
-
-  $scope.deleteComment = function(quote, comment) {
-    var index = quote.comments.indexOf(comment);
-    quote.comments.splice(index, 1);
-    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
-      $location.path( "/" );
-      console.log("Comment deleted.");
-    }, function(response) {
-      console.log("Invalid URL");
-    });
-  } // closes deleteComment
-
-}]);
-```
-
-###NewController
+  };
 
 ```
-app.controller('NewController', ["$scope", '$http', '$location', '$route', function($scope, $http, $location, $route){
-  console.log("New controller");
-  $scope.addQuote = function(quote){ // NEW
-    var quote = {
-      quoteText:  $scope.quote.quoteText,
-      quoteAuthor: $scope.quote.quoteAuthor,
-      likes: 0
-    }
-    $http.post('http://localhost:8080/api/quotes/', quote).then(function(response) {
-      console.log("Quote added.");
-      $location.path( "/" );
-    }, function(response) {
-      console.log("Invalid URL");
-    });
-  }
-}]);
+
+Dependencies: $scope, $http
+
+###Displaying Comments
+
+
+```html
+<div ng-repeat="comment in sword.comments">
+  {{comment.commentText}}
+  {{comment.commentAuthor}}
+</div>
 ```
 
-###ShowController
+###Deleting Comments
 
+In a view:
+
+```html
+<form ng-submit="deleteComment(sword, comment)">
+  <input type="submit" value="Delete Comment" />
+</form>
 ```
-app.controller('ShowController', ['$scope', '$http', '$location', '$route', '$routeParams', function($scope, $http, $location, $route, $routeParams){
-  console.log("Show controller");
-  $http.get('http://localhost:8080/api/quotes/' + $routeParams.id).then(function(response) { // SHOW
-    $scope.oneQuote = response.data;
-    console.log(response.data);
-  }, function(response) {
-    console.log("Invalid URL");
-  });
 
-  $scope.upLike = function(quote) {
-    console.log("Liked!");
-    console.log(quote);
-    var likes = quote.likes || 0;
-    quote.likes += 1;
-    console.log(likes);
-    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
-      console.log("Upliked.");
-    }, function(response) {
-      console.log("Invalid URL");
-    });
-  }
+In a controller:
 
-  $scope.downLike = function(quote) {
-    console.log("Not liked!");
-    console.log(quote);
-    var likes = quote.likes || 0;
-    quote.likes -= 1;
-    console.log(likes);
-    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
-      console.log("Downliked.");
-    }, function(response) {
-      console.log("Invalid URL");
-    });
-  }
+```javascript
 
-  $scope.newComment = function(quote) {
-    var comment = {
-      commentAuthor: quote.newComment.commentAuthor,
-      commentText: quote.newComment.commentText,
-      commentTimestamp: Date.now(),
-    };
-    var comments = quote.comments || [];
-    comments.push(comment); // push comment to local $scope
-    quote.newComment.commentAuthor = null; // needed to prevent autofilling fields
-    quote.newComment.commentText = null; // needed to prevent autofilling fields
-    quote.comments = comments; // saves new comment locally
-    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
-      console.log("Comment added.");
-    }, function(response) {
-      console.log("Invalid URL");
-    });
-  }; // closes newComment
-
-  $scope.deleteComment = function(quote, comment) {
+  $scope.deleteComment = function(sword, comment) {
     console.log("Deleting comment.")
-    console.log(comment);
-    console.log(quote);
-    var index = quote.comments.indexOf(comment);
-    quote.comments.splice(index, 1);
-    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
+    var index = sword.comments.indexOf(comment); // find the index of the comment in the array of comments
+    sword.comments.splice(index, 1); // removes the comment from the array
+    $http.put('http://localhost:8080/api/swords/' + sword._id, sword).then(function(response) { // UPDATE
       console.log("Comment deleted.");
     }, function(response) {
       console.log("Invalid URL");
     });
   } // closes deleteComment
-}]);
 ```
 
-###EditController
+Dependencies: $scope, $http
 
-```
-app.controller('EditController', ["$scope", '$http', '$route', '$routeParams', '$location', function($scope, $http, $route, $routeParams, $location){
-  console.log("Edit controller");
-  $http.get('http://localhost:8080/api/quotes/' + $routeParams.id + '/edit/').then(function(response) { // EDIT
-    $scope.editQuote = response.data;
-    console.log(response.data);
-  }, function(response) {
-    console.log("Invalid URL");
-  });
+Again this is the UPDATE route, not the DESTROY route. The user isn't deleting a record, just updating a part of the record.
 
-  $scope.updateQuote = function(quote) {
-    console.log("Updating quote.");
-    var quote = {
-      quoteText:  $scope.quote.quoteText,
-      quoteAuthor: $scope.quote.quoteAuthor
-    };
-    console.log($routeParams.id);
-    $http.put('http://localhost:8080/api/quotes/' + $routeParams.id, quote).then(function(response) { // UPDATE
-      $location.path( "/" );
-      console.log("Quote updated.");
-    }, function(response) {
-      console.log("Invalid URL");
-    });
-  }
-}]);
+Don't do this:
+
+```javascript
+sword.comments = sword.comments.splice(index, 1);
 ```
 
-##Views
+That will return the deleted element, i.e., delete all comments except the selected comment!
 
-###home.html
+###Show or Hide Comments
 
-```
-<p class="mean">A MEAN stack CRUD database, using MongoDB, Express, Angular, and Node. Routes: INDEX, NEW, SHOW, EDIT, UPDATE, DESTROY. The Angular routes connect to corresponding Express routes.</p>
+In a view:
 
-<img class="audrey" ng-src="http://blog.syracuse.com/shelflife/2008/09/anna.jpg" alt="Audrey Hepburn in 'War and Peace' (1955)" />
-
-<h2>INDEX, DESTROY</h2>
-
-<a href="/#/new"><button class="addQuoteButton">Add a new quote</button></a>
-
-<p></p>
-
-<div ng-repeat="quote in quotes">
-  <div class="quoteBox">
-    <div class="quoteText">
-      <!-- <a ng-href="{{'api/swords/' + sword._id}}">{{sword.swordName}}</a></span> -->
-      <a ng-href="/#/{{quote._id}}">{{quote.quoteText}}</a></div> <!--SHOW-->
-    <div class="quoteAuthor">-- {{quote.quoteAuthor}}<br>
-
-      <a ng-href="/#/{{quote._id}}/edit"><button>Edit Quote</button></a>
-
-      <button ng-click="deleteQuote(quote)">Delete Quote</button>
-    </div>
-
+```html
     <span ng-click="showComments = !showComments">
-      <ng-pluralize count="post.comments.length"
+      <ng-pluralize count="sword.comments.length"
       when="{'0': '',
              'one': '1 comment',
              'other': '{} comments',
              'NaN': ''}">
       </ng-pluralize><br>
     </span>
+```
 
-    <span>Likes: {{quote.likes}}</span></span>
-    <form ng-submit="upLike(quote)">
+##Likes
+
+To display likes in a view:
+
+```html
+    <span>Likes: {{sword.likes}}</span>
+    <form ng-submit="upLike(sword)">
       <input type="submit" value="Up"<</input>
     </form>
-    <form ng-submit="downLike(quote)">
+    <form ng-submit="downLike(sword)">
       <input type="submit" value="Down"<</input>
     </form>
-
-    <form ng-submit="newComment(quote)">
-      <input type="text" name="commentText" ng-model="quote.newComment.commentText">
-      <input type="text" name="commentAuthor" ng-model="quote.newComment.commentAuthor">
-      <input type="submit" value="Submit Comment"></input>
-    </form>
-
-    <div ng-repeat="comment in quote.comments" class=comment>
-      <table>
-        <tr>
-          <td width=50>
-            &nbsp;
-          </td>
-          <td width=400 class=commentBox>
-            <span class='commentText'>{{comment.commentText}}</span> <span class='commentAuthor'>--{{comment.commentAuthor}}</span>
-          </td>
-          <td width=10>
-            &nbsp;
-          </td>
-          <td>
-            <form ng-submit="deleteComment(quote, comment)">
-              <input type="submit" value="Delete Comment"></input>
-            </form>
-          </td>
-
-        </tr>
-      </table>
-    </div>
-
-  </div>
-  <p>
-</div>
 ```
 
+In a controller:
 
+```javascript
+  $scope.upLike = function(sword) {
+    console.log("Liked!");
+    var likes = sword.likes || 0;
+    sword.likes += 1;
+    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
+      console.log("Upliked.");
+    }, function(response) {
+      console.log("Invalid URL");
+    });
+  }
 
-###show.html
-
-```
-<a ng-href="/#/"><p style="font-style: italic">Return to index route</p></a>
-
-<h2>SHOW</h2>
-
-<table>
-  <tr><td style="font-style: italic">Quote:</td><td>{{oneQuote.quoteText}}</td></tr>
-  <tr><td style="font-style: italic">Author:</td><td>{{oneQuote.quoteAuthor}}</td></tr>
-
-  <tr ng-show="oneQuote.comments">
-    <td style="font-style: italic">Comments:</td>
-    <td>
-      <table ng-repeat="comment in oneQuote.comments" class=comment>
-        <tr>
-          <td width=400 class=commentBox>
-            <span class='commentText'>{{comment.commentText}}</span> <span class='commentAuthor'>--{{comment.commentAuthor}}</span>
-          </td>
-          <td width=10>
-            &nbsp;
-          </td>
-          <td>
-            <form ng-submit="deleteComment(oneQuote, comment)">
-              <input type="submit" value="Delete Comment"></input>
-            </form>
-          </td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-</table>
-
-<span>Likes: {{oneQuote.likes}}</span></span>
-<form ng-submit="upLike(oneQuote)">
-  <input type="submit" value="Up"<</input>
-</form>
-<form ng-submit="downLike(oneQuote)">
-  <input type="submit" value="Down"<</input>
-</form>
-
-<form ng-submit="newComment(oneQuote)">
-  <input type="text" name="commentText" ng-model="oneQuote.newComment.commentText">
-  <input type="text" name="commentAuthor" ng-model="oneQuote.newComment.commentAuthor">
-  <input type="submit" value="Submit Comment"></input>
-</form>
-
-<a ng-href="/#/{{oneQuote._id}}/edit"><h3><i>Edit Quote</i></h3></a>
-
+  $scope.downLike = function(sword) {
+    console.log("Disliked!");
+    var likes = sword.likes || 0;
+    sword.likes -= 1;
+    $http.put('http://localhost:8080/api/swords/' + sword._id, sword).then(function(response) { // UPDATE
+      console.log("Downliked.");
+    }, function(response) {
+      console.log("Invalid URL");
+    });
+  }
 ```
 
-###new.html
+Dependencies: $scope, $http
 
-```
-<a ng-href="/#/"><p style="font-style: italic">Return to index route</p></a>
-
-<h2>NEW, CREATE</h2>
-<p>Add a new quotation</p>
-
-<p><a target="_blank" ng-href="https://walkingthefenceline.wordpress.com/2012/03/31/some-exceptional-quotes-from-russian-literature/">Russian literature quotes</a></p>
-<p><a target="_blank" ng-href="http://www.goodreads.com/quotes/tag/russian-literature">More Russian literature quotes</a></p>
-<p><a target="_blank" ng-href="http://thinkexist.com/quotes/top/nationality/russian/occupation/author/">More Russian literature quotes</a></p>
-
-<form ng-submit="addQuote()" name="newQuote">
-  <label for="quoteText">Quote: </label>
-    <input type="text" name="quoteText" ng-model="quote.quoteText" ng-minlength=25 ng-minlength=1000 class="editField" required></label><br>
-    <label for="quoteAuthor">Author: </label>
-    <input type="text" name="quoteAuthor" ng-model="quote.quoteAuthor" class="editField" required></label><br>
-  <input type="submit" value="Add Quote"></input>
-</form>
-
-<div role="alert" class="tooShort">
-  <span class="error" ng-show="newQuote.quoteText.$error.minlength">
-    Too short! This is Russian literature, not Raymond Carver!</span>
-  <span class="error" ng-show="newQuote.quoteText.$error.maxlength">
-    Too long!</span>
-</div>
-
-```
-
-The input forms must have labels (except the submit input).
-
-In the form, the ng-submit= and name= must be different.
-
-ng-submit must be used, not ng-click, if you're passing data to $scope.
-
-###edit.html
-
-```
-<a ng-href="/#/"><p style="font-style: italic">Return to index route</p></a>
-
-<h2>EDIT, UPDATE</h2>
-
-<form ng-submit="updateQuote()" class='updateQuote'>
-  <div><span class="edit">Quote:</span> {{editQuote.quoteText}}</div>
-  <label for="quoteText" class="edit">Updated Quote: </label>
-    <input type="text" name="quoteText" ng-model="quote.quoteText" class="editField" required></label><br>
-  <div><span class="edit">Author:</span> {{editQuote.quoteAuthor}}</div>
-  <label for="quoteAuthor" class="edit">Updated Author: </label>
-    <input type="text" name="quoteAuthor" ng-model="quote.quoteAuthor" class="editField" required></label><br>
-  <input type="submit" value="Update Quote"></input>
-</form>
-
-```
+Again this uses the UPDATE Express route.
