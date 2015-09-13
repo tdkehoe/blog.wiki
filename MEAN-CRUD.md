@@ -574,6 +574,7 @@ app.controller('HomeController', ['$scope', '$http', '$location', '$route', '$ro
 If your data displays then Angular is working with Express and MongoDB.
 
 
+##Build Out the Views
 
 
 Now start building the _home.html_ and other views from the wireframes. Add controller functions as needed.
