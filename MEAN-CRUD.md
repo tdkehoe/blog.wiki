@@ -38,15 +38,23 @@ grv
 In the Express directory:
 
 ```unix
+cd express-app
 npm init
 ```
 
 Change "entry point" to _app.js_.
 Add the git repository.
 
+Install Express. Double-check that you're in the _express-app_ directory.
+
 ```unix
 echo "node_modules" > .gitignore
 npm install express --save
+```
+
+Set up the Express directory and files.
+
+```unix
 touch app.js
 mkdir routes
 cd routes
@@ -64,7 +72,9 @@ package.json
 /routes/routes.js
 ```
 
-##Express Dependencies
+##Express Modules
+
+Install Express modules. Double-check that you're in the _express-app_ directory.
 
 ```unix
 npm install --save body-parser cors monk
@@ -76,26 +86,36 @@ If you didn't set this when installing express, in _package.json_ change _"main"
 {
   "name": "express-app",
   "version": "1.0.0",
-  "description": "",
+  "description": "Express server for swords app.",
   "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "TDK",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:tdkehoe/Swords-Assessment-Practice.git"
+  },
+  "keywords": [
+    "express",
+    "api",
+    "swords"
+  ],
+  "author": "Thomas David Kehoe",
   "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/tdkehoe/Swords-Assessment-Practice/issues"
+  },
+  "homepage": "https://github.com/tdkehoe/Swords-Assessment-Practice",
   "dependencies": {
     "body-parser": "^1.13.3",
     "cors": "^2.7.1",
     "express": "^4.13.3",
     "monk": "^1.0.1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git@github.com:tdkehoe/express-angular-swords.git"
   }
 }
 ```
+
+Double-check that the modules (dependencies) are all there.
 
 
 ##Express App.js
