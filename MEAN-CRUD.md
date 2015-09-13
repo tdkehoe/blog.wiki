@@ -632,6 +632,46 @@ http://127.0.0.1:8081/#/55f47954dcdfb09a1c058883
 ```
 
 
+###Angular EDIT Route
+
+The EDIT route takes the user to _edit.html_.
+
+In _EditController.js_:
+
+```javascript
+app.controller('EditController', ["$scope", '$http', '$routeParams', function($scope, $http, $routeParams){
+  console.log("Edit controller");
+  $http.get('http://localhost:8080/api/swords/' + $routeParams.id + '/edit/').then(function(response) { // EDIT
+    $scope.editSword = response.data;
+    console.log(response.data);
+  }, function(response) {
+    console.log("Invalid URL");
+  });
+}]);
+```
+
+_edit.html_ displays the data and forms to edit the data:
+
+```html
+<form ng-submit="updateSword()">
+  <div><span>Sword:</span> {{editSword.swordName}}</div>
+  <label for="editSword">Edit Sword: </label>
+    <input type="text" name="editSword" ng-model="sword.swordName"></label><br>
+  <div><span>Owner:</span> {{editSword.swordOwner}}</div>
+  <label for="swordOwner">Edit Owner: </label>
+    <input type="text" name="swordOwner" ng-model="sword.swordOwner"></label><br>
+  <input type="submit" value="Update Sword"></input>
+</form>
+```
+
+
+
+###Angular UPDATE Route
+
+
+###Angular DESTROY Route
+
+
 
 ##Adding Comments
 
