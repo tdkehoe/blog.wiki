@@ -218,6 +218,10 @@ router.delete('/:id', function(req, res) { //DESTROY
 });
 ```
 
+Note that the responses from the Express server are JSON objects, not webpages. I.e., these routes respond with _res.json_, not _res.render_. The Express and Angular apps are separate and communicate via an API.
+
+
+
 ###Test Routes with Postman
 
 Start mongod. Start mongo. Create a new database by switching to it:
