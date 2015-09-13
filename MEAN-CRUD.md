@@ -834,10 +834,11 @@ Add a comment and use Postman to see if it goes into the database as part of its
 
 
 ```html
-<div ng-repeat="comment in sword.comments">
-  {{comment.commentText}}
-  {{comment.commentAuthor}}
-</div>
+    <div ng-repeat="comment in sword.comments">
+      <span>{{comment.commentText}}</span>
+      <span>--{{comment.commentAuthor}}</span>
+      <br />
+    </div>
 ```
 
 ###Deleting Comments
@@ -853,7 +854,6 @@ In a view:
 In a controller:
 
 ```javascript
-
   $scope.deleteComment = function(sword, comment) {
     console.log("Deleting comment.")
     var index = sword.comments.indexOf(comment); // find the index of the comment in the array of comments
@@ -863,7 +863,7 @@ In a controller:
     }, function(response) {
       console.log("Invalid URL");
     });
-  } // closes deleteComment
+  };
 ```
 
 Dependencies: $scope, $http
