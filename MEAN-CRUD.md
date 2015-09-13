@@ -64,7 +64,7 @@ If you didn't set this when installing express, in _package.json_ change _"main"
 
 Check that the _package.json_ looks like this:
 
-```
+```javascript
 {
   "name": "express-app",
   "version": "1.0.0",
@@ -94,7 +94,7 @@ Check that the _package.json_ looks like this:
 
 Put this into _app.js_:
 
-```
+```javascript
 var express    = require('express');
 var bodyParser = require('body-parser');
 var routes = require('./routes/routes') // make semantic, e.g., var swords = require('./routes/swords')
@@ -115,13 +115,13 @@ console.log('Server started on localhost://8080');
 
 Line 3 must match the path to the routes file. E.g., if the routes are in
 
-```
+```unix
 /javascript/routes/routes.js
 ```
 
 then line 3 must include
 
-```
+```javascript
 './routes/routes'
 ```
 
@@ -133,7 +133,7 @@ _module.exports = app_ at the end seems to be optional.
 ##Express routes
 In the routes file add:
 
-```
+```javascript
 var express = require('express');
 var router = express.Router();
 var db = require('monk')('localhost/quotes'); // make semantic
@@ -145,7 +145,7 @@ module.exports = router;
 
 Start the Express server:
 
-```
+```unix
 nodemon
 ```
 
@@ -155,7 +155,7 @@ You should get a console message and see "Cannot GET /" in the browser.
 
 Add the seven CRUD routes to _routes.js_ (change _swords_ to your app) above _module.exports = router;_:
 
-```
+```javascript
 router.get('/', function(req, res) {  // INDEX
   Swords.find({}, function(err, swords) {
     if (err) {
@@ -222,7 +222,7 @@ router.delete('/:id', function(req, res) { //DESTROY
 
 Start mongod. Start mongo. Create a new database by switching to it:
 
-```
+```mongo
 use swords
 ```
 
@@ -233,25 +233,25 @@ From the Chrome browser open Postman. Test each route. After each successful tes
 
 INDEX GET:
 
-```
+```javascript
 GET http://localhost:8080/api/swords
 ```
 
 Expected response: 
 
-```
+```javascript
 []
 ```
 
 INDEX POST:
 
-```
+```javascript
 POST http://localhost:8080/api/swords
 ```
 
 Click _Body_, check _x-www-form-urlencoded_, and enter a key and a value. Expected response:
 
-```
+```javascript
 {
   "Sword Name": "Skofnung",
   "Sword Owner": "Hrólf Kracki",
@@ -261,13 +261,13 @@ Click _Body_, check _x-www-form-urlencoded_, and enter a key and a value. Expect
 
 SHOW GET
 
-```
+```javascript
 GET http://localhost:8080/api/swords/54875u4tytuyt0thfo
 ```
 
 Expected response:
 
-```
+```javascript
 {
   "_id": "54875u4tytuyt0thfo", 
   "Sword Name": "Skofnung",
@@ -277,13 +277,13 @@ Expected response:
 
 EDIT GET
 
-```
+```javascript
 GET http://localhost:8080/api/swords/54875u4tytuyt0thfo/edit
 ```
 
 Expected response (identical to GET SHOW):
 
-```
+```javascript
 {
   "_id": "54875u4tytuyt0thfo", 
   "Sword Name": "Skofnung",
@@ -293,13 +293,13 @@ Expected response (identical to GET SHOW):
 
 UPDATE PUT
 
-```
+```javascript
 GET http://localhost:8080/api/swords/54875u4tytuyt0thfo
 ```
 
 Change the key and value. Expected response:
 
-```
+```javascript
 {
   "Sword Name": "Legbiter",
   "Sword Owner": "Magnus Barelegs"
@@ -309,14 +309,14 @@ Change the key and value. Expected response:
 DESTROY
 
 
-```
+```javascript
 DELETE http://localhost:8080/api/swords/54875u4tytuyt0thfo
 GET http://localhost:8080/api/swords
 ```
 
 Expected response: 
 
-```
+```javascript
 []
 ```
 
@@ -326,7 +326,7 @@ When Express is working with Postman, commit to GitHib. Now you can set up Angul
 
 In the _angular_app_ directory, make two files:
 
-```
+```unix
 touch app.js
 touch index.html
 ```
@@ -335,7 +335,7 @@ touch index.html
 
 Check the latest Angular version at https://angular.org in the blue _Download_ button.
 
-```
+```html
 <!DOCTYPE html>
 <html lang="en" ng-app="SwordsApp">
   <head>
@@ -355,7 +355,7 @@ Check the latest Angular version at https://angular.org in the blue _Download_ b
 
 ##app.js
 
-```
+```javascript
 var app = angular.module("SwordsApp", ['ngRoute']);
 ```
 
@@ -363,7 +363,7 @@ var app = angular.module("SwordsApp", ['ngRoute']);
 
 From _angular-app_ start the Angular server:
 
-```
+```unix
 http-server -c-1 -o
 ```
 
@@ -375,7 +375,7 @@ Now you can add the rest of Angular.
 
 Make these folders and files:
 
-```
+```unix
 mkdir css
 cd css
 touch style.css
@@ -384,14 +384,14 @@ cd ..
 
 Add the link to the stylesheet to _index.html_.
 
-```
+```html
 <link rel="stylesheet" href="css/style.css">
 ```
 
 Test and continue.
 
 
-```
+```unix
 mkdir javascript
 cd javascript
 
@@ -423,7 +423,7 @@ Test and continue.
 You should see these folders and files in _angular-app_:
 
 
-```
+```unix
 app.js
 css/style.css
 index.html
@@ -441,7 +441,7 @@ javascript/templates/show.html
 
 ##README.md
 
-```
+```javascript
 express-app
 nodemon
 mongod
@@ -462,7 +462,7 @@ A CRUD app with four views needs four routes and four controllers.
 
 The order of the routes matters. The SHOW route must be at the bottom, as it catches the other routes.
 
-```
+```javascript
 app.config(function($routeProvider) {
 
   $routeProvider
@@ -494,7 +494,7 @@ Test each route and commit to GitHub.
 
 Set up each controller with just:
 
-```
+```javascript
 app.controller('HomeController', ['$scope', function($scope) {
   $scope.message = "Connected";
 }]);
@@ -502,7 +502,7 @@ app.controller('HomeController', ['$scope', function($scope) {
 
 and in each view set up:
 
-```
+```html
 <h1>Home/New/Show/Edit</h1>
 
 {{message}}
@@ -520,7 +520,7 @@ This route puts new data into the database.
 
 Set up _new.html_ with one form to send two pieces of data:
 
-```
+```html
 <form ng-submit="addQuote()" name="newQuote">
   <label for="quoteText">Quote: </label>
     <input type="text" name="quoteText" ng-model="quote.quoteText" />
@@ -536,7 +536,7 @@ To send data to the controller you must use _ng-submit_, not _ng-click_.
 Set up _NewController.html_ to send the two pieces of data to Express:
 
 
-```
+```javascript
 app.controller('NewController', ["$scope", '$http', '$location', function($scope, $http, $location){
   console.log("New controller");
   $scope.addQuote = function(quote){
@@ -564,7 +564,7 @@ This route displays the data in _home.html_.
 Set up _HomeController.js_:
 
 
-```
+```javascript
 app.controller('HomeController', ['$scope', '$http', function($scope, $http){
   console.log("Home controller.");
   $http.get('http://localhost:8080/api/quotes/').then(function(response) { // INDEX
@@ -577,7 +577,7 @@ app.controller('HomeController', ['$scope', '$http', function($scope, $http){
 
 Now display the data in _home.html_:
 
-```
+```html
 <div ng-repeat="quote in quotes">
     <div>{{quote.quoteText}}</div>
     <div>{{quote.quoteAuthor}}</div>
@@ -590,7 +590,7 @@ If your data displays then Angular is working with Express and MongoDB.
 
 The NEW route takes the user to _new.html_. No Angular controller or Express route is needed because no data is fetched from the database. All you need is an anchor link in _home.html_:
 
-```
+```html
 <a href="/#/new"><button>Add a new sword</button></a>
 ```
 
@@ -602,7 +602,7 @@ The SHOW route shows one record from the database.
 
 In _ShowController.js_:
 
-```
+```javascript
 app.controller('ShowController', ['$scope', '$http', '$routeParams', function($scope, $http, $routeParams) {
   console.log("Show controller.");
   $http.get('http://localhost:8080/api/gOverflow/' + $routeParams.id).then(function(response) { // SHOW
@@ -614,20 +614,20 @@ app.controller('ShowController', ['$scope', '$http', '$routeParams', function($s
 
 In _show.html_:
 
-```
+```html
 Sword: {{oneSword.swordName}}<br />
 Owner: {{oneSword.swordOwner}}
 ```
 
 In _home.html_ add an anchor link so that the user can click a sword and go to the show page for that sword:
 
-```
+```html
 <a ng-href="/#/{{sword._id}}">{{sword.swordName}}</a>
 ```
 
 This will put the sword ID into the URL of the SHOW page, e.g., 
 
-```
+```html
 http://127.0.0.1:8081/#/55f47954dcdfb09a1c058883
 ```
 
