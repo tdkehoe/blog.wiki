@@ -403,7 +403,7 @@ From _angular-app_ start the Angular server:
 http-server -c-1 -o
 ```
 
-In the browser you should see your _index.html_ page. Save to GitHub.
+In the browser you should see your _index.html_ page. Save to GitHub: "Angular server started".
 
 ##Angular Directory Structure
 
