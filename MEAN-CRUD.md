@@ -283,8 +283,8 @@ Click _Body_, check _x-www-form-urlencoded_, and enter a key and a value. Expect
 
 ```javascript
 {
-  "Sword Name": "Legbiter",
-  "Sword Owner": "Magnus Barelegs",
+  "swordName": "Legbiter",
+  "swordOwner": "Magnus Barelegs",
   "_id": "54875u4tytuyt0thfo"
 }
 ```
@@ -300,8 +300,8 @@ Expected response:
 ```javascript
 {
   "_id": "54875u4tytuyt0thfo", 
-  "Sword Name": "Legbiter",
-  "Sword Owner": "Magnus Barelegs"
+  "swordName": "Legbiter",
+  "swordOwner": "Magnus Barelegs"
 }
 ```
 
@@ -316,8 +316,8 @@ Expected response (identical to GET SHOW):
 ```javascript
 {
   "_id": "54875u4tytuyt0thfo", 
-  "Sword Name": "Legbiter",
-  "Sword Owner": "Magnus Barelegs"
+  "swordName": "Legbiter",
+  "swordOwner": "Magnus Barelegs"
 }
 ```
 
@@ -335,8 +335,8 @@ Expected response:
 
 ```javascript
 {
-  "Sword Name": "Assbiter",
-  "Sword Owner": "Magnus Bareass"
+  "swordName": "Assbiter",
+  "swordOwner": "Magnus Bareass"
 }
 ```
 
@@ -354,7 +354,7 @@ Expected response:
 []
 ```
 
-When Express is working with Postman, commit to GitHib. Now you are finished with Express and shouldn't have to make any additional changes.
+Commit to GitHib: "All Express routes working". Now you are finished with Express and shouldn't have to make any additional changes.
 
 
 #Angular App
