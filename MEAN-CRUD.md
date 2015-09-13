@@ -419,8 +419,10 @@ cd ..
 Add a link to the stylesheet to _index.html_.
 
 ```html
-<link rel="stylesheet" src="css/style.css">
+<link rel="stylesheet" href="css/style.css">
 ```
+
+This is _link_ and _href_, not _style_ and _src_.
 
 In the stylesheet:
 
