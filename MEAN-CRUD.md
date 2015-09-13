@@ -259,7 +259,7 @@ Check that the Express server is up.
 
 From the Chrome browser open Postman. (Install Postman if you don't already have it.) Test each route. 
 
-INDEX GET:
+INDEX:
 
 ```javascript
 GET http://localhost:8080/api/swords
@@ -271,7 +271,9 @@ Expected response:
 []
 ```
 
-INDEX POST:
+CREATE:
+
+Go to [https://en.wikipedia.org/wiki/List_of_historical_swords](https://en.wikipedia.org/wiki/List_of_historical_swords) and pick a sword.
 
 ```javascript
 POST http://localhost:8080/api/swords
@@ -281,13 +283,13 @@ Click _Body_, check _x-www-form-urlencoded_, and enter a key and a value. Expect
 
 ```javascript
 {
-  "Sword Name": "Skofnung",
-  "Sword Owner": "Hrólf Kracki",
+  "Sword Name": "Legbiter",
+  "Sword Owner": "Magnus Barelegs",
   "_id": "54875u4tytuyt0thfo"
 }
 ```
 
-SHOW GET
+SHOW
 
 ```javascript
 GET http://localhost:8080/api/swords/54875u4tytuyt0thfo
@@ -298,12 +300,12 @@ Expected response:
 ```javascript
 {
   "_id": "54875u4tytuyt0thfo", 
-  "Sword Name": "Skofnung",
-  "Sword Owner": "Hrólf Kracki"
+  "Sword Name": "Legbiter",
+  "Sword Owner": "Magnus Barelegs"
 }
 ```
 
-EDIT GET
+EDIT
 
 ```javascript
 GET http://localhost:8080/api/swords/54875u4tytuyt0thfo/edit
@@ -314,23 +316,27 @@ Expected response (identical to GET SHOW):
 ```javascript
 {
   "_id": "54875u4tytuyt0thfo", 
-  "Sword Name": "Skofnung",
-  "Sword Owner": "Hrólf Kracki"
+  "Sword Name": "Legbiter",
+  "Sword Owner": "Magnus Barelegs"
 }
 ```
 
-UPDATE PUT
+UPDATE
+
 
 ```javascript
-GET http://localhost:8080/api/swords/54875u4tytuyt0thfo
+PUT http://localhost:8080/api/swords/54875u4tytuyt0thfo
 ```
 
-Change the key and value. Expected response:
+Click _Body_, and check _x-www-form-urlencoded_. Change the _swordName_ to "Assbiter" and the _swordOwner_ to "Magnus Bareass". Expected response:
+
+
+Expected response:
 
 ```javascript
 {
-  "Sword Name": "Legbiter",
-  "Sword Owner": "Magnus Barelegs"
+  "Sword Name": "Assbiter",
+  "Sword Owner": "Magnus Bareass"
 }
 ```
 
