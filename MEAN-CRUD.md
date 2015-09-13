@@ -382,9 +382,7 @@ Check the latest Angular version at [https://angularjs.org](https://angularjs.or
   </head>
   <body>
 
-    <a href="https://en.wikipedia.org/wiki/List_of_historical_swords">
-      <h1>Historical Swords</h1>
-    </a>
+    <h1>Historical Swords</h1>
 
     <script type="text/javascript" src="app.js"></script>
   </body>
@@ -626,7 +624,7 @@ app.controller('NewController', ["$scope", '$http', '$location', function($scope
 
 Dependencies: $scope, $http, $location
 
-Add a sword, then use Postman with a GET request to see if the data made it to MongoDB. Commit to GitHub.
+Add a sword, then use Postman with a GET request to see if the data made it to MongoDB. Commit to GitHub: "Angular sending data to the database."
 
 ###Angular INDEX Route
 
@@ -652,12 +650,13 @@ Now display the data in _home.html_:
 
 ```html
 <div ng-repeat="sword in swords">
-    <div>{{sword.swordName}}</div>
-    <div>{{sword.swordOwner}}</div>
+    <span>{{sword.swordName}}</span>
+    <span>{{sword.swordOwner}}</span>
+    <br />
 </div>
 ```
 
-If your data displays then Angular is working with Express and MongoDB. Commit to GitHub.
+If your data displays then Angular is working with Express and MongoDB. Commit to GitHub: "Database saving and serving data to Angular."
 
 ###Angular NEW Route
 
@@ -680,9 +679,11 @@ app.controller('ShowController', ['$scope', '$http', '$routeParams', function($s
   console.log("Show controller.");
   $http.get('http://localhost:8080/api/swords/' + $routeParams.id).then(function(response) { // SHOW
     $scope.oneSword = response.data;
+    console.log($scope.oneSword);
   }, function(response) {
     console.log("Invalid URL");
   });
+}]);
 ```
 
 Dependencies: $scope, $http, $routeParams
@@ -690,14 +691,16 @@ Dependencies: $scope, $http, $routeParams
 In _show.html_:
 
 ```html
-Sword: {{oneSword.swordName}}<br />
-Owner: {{oneSword.swordOwner}}
+<table>
+<tr><td style="font-style: italic">Sword Name:</td><td>{{oneSword.swordName}}</td></tr>
+<tr><td style="font-style: italic">Sword Owner:</td><td>{{oneSword.swordOwner}}</td></tr>
+</table>
 ```
 
 In _home.html_ add an anchor link so that the user can click a sword and go to the show page for that sword:
 
 ```html
-<a ng-href="/#/{{sword._id}}">{{sword.swordName}}</a>
+<a ng-href="/#/{{sword._id}}"><span>{{sword.swordName}}</span></a>
 ```
 
 This will put the sword ID into the URL of the SHOW page, e.g., 
