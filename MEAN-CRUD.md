@@ -18,6 +18,15 @@ ls
 #GitHub, readme.md, npm init
 Set up a GitHub repository and get the URL. Follow the GitHub commands and make a readme.md file in the root directory. 
 
+```unix
+echo "# Swords-App" >> README.md
+git init
+git add README.md
+git commit -m "First commit."
+git remote add origin git@github.com:_username_/Swords-App.git
+git push -u origin master
+```
+
 Test with:
 
 ```unix
