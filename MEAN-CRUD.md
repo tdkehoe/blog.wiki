@@ -121,29 +121,30 @@ _module.exports = app_ at the end of the file is optional.
 
 
 ##Express routes
-In the routes file add:
+In the routes file start with:
 
 ```javascript
 var express = require('express');
 var router = express.Router();
-var db = require('monk')('localhost/quotes'); // make semantic
-var Quotes = db.get('quotes'); // make semantic
+var db = require('monk')('localhost/swords'); // this is the name of the database, make it semantic
+var Swords = db.get('swords'); // the name of the database
 
 module.exports = router;
 ```
 
+You don't need to create the database in Mongo. Mongo will create the database.
 
-Start the Express server:
+Start the Express server from the _express-app_ directory:
 
 ```unix
 nodemon
 ```
 
-You should get a console message and see "Cannot GET /" in the browser.
+You should get a console message and see "Cannot GET /" in the browser. Save to GitHub.
 
 ###Seven CRUD routes
 
-Add the seven CRUD routes to _routes.js_ (change _swords_ to your app) above _module.exports = router;_:
+Add the seven CRUD routes to _routes.js_ above _module.exports = router;_:
 
 ```javascript
 router.get('/', function(req, res) {  // INDEX
@@ -214,16 +215,11 @@ Note that the responses from the Express server are JSON objects, not webpages. 
 
 ###Test Routes with Postman
 
-Start mongod. Start mongo. Create a new database by switching to it:
-
-```mongo
-use swords
-```
+Start mongod. (Starting mongo isn't necessary.)
 
 Check that the Express server is up.
 
-From the Chrome browser open Postman. Test each route. After each successful test write "// tested" at the end of the route.
-
+From the Chrome browser open Postman. (Install Postman if you don't already have it.) Test each route. 
 
 INDEX GET:
 
@@ -314,7 +310,8 @@ Expected response:
 []
 ```
 
-When Express is working with Postman, commit to GitHib. Now you can set up Angular.
+When Express is working with Postman, commit to GitHib. Now you are finished with Express and shouldn't have to make any additional changes.
+
 
 #Angular App
 
@@ -327,7 +324,7 @@ touch index.html
 
 ##index.html
 
-Check the latest Angular version at https://angular.org in the blue _Download_ button.
+Check the latest Angular version at _https://angular.org_ in the blue _Download_ button.
 
 ```html
 <!DOCTYPE html>
@@ -361,9 +358,7 @@ From _angular-app_ start the Angular server:
 http-server -c-1 -o
 ```
 
-In the browser you should see your _index.html_ page.
-
-Now you can add the rest of Angular.
+In the browser you should see your _index.html_ page. Save to GitHub.
 
 ##Angular Directory Structure
 
@@ -382,7 +377,15 @@ Add the link to the stylesheet to _index.html_.
 <link rel="stylesheet" href="css/style.css">
 ```
 
-Test and continue.
+In the stylesheet:
+
+```css
+h1 {
+  color: red
+}
+```
+
+If the index page displays the header in red then the stylesheet is connected.
 
 
 ```unix
@@ -412,7 +415,7 @@ cd ..
 ```
 
 
-Test and continue.
+Test and commit to GitHub.
 
 You should see these folders and files in _angular-app_:
 
@@ -435,6 +438,8 @@ javascript/templates/show.html
 
 ##README.md
 
+Include instructions for starting your app.
+
 ```javascript
 express-app
 nodemon
@@ -446,8 +451,6 @@ http-server -c-1 -o
 test with Postman
 GET http://localhost:8080/api/swords/
 ```
-
-Commit to GitHub.
 
 
 ##Angular Routes
@@ -515,11 +518,11 @@ This route puts new data into the database.
 Set up _new.html_ with one form to send two pieces of data:
 
 ```html
-<form ng-submit="addQuote()" name="newQuote">
-  <label for="quoteText">Quote: </label>
-    <input type="text" name="quoteText" ng-model="quote.quoteText" />
-  <label for="quoteAuthor">Author: </label>
-    <input type="text" name="quoteAuthor" ng-model="quote.quoteAuthor" />
+<form ng-submit="addSword()" name="newSword">
+  <label for="swordName">Sword: </label>
+    <input type="text" name="swordName" ng-model="sword.swordName" />
+  <label for="swordOwner">Owner: </label>
+    <input type="text" name="swordOwner" ng-model="sword.swordOwner" />
 </form>
 ```
 
@@ -533,14 +536,14 @@ Set up _NewController.html_ to send the two pieces of data to Express:
 ```javascript
 app.controller('NewController', ["$scope", '$http', '$location', function($scope, $http, $location){
   console.log("New controller");
-  $scope.addQuote = function(quote){
-    var quote = {
-      quoteText:  $scope.quote.quoteText,
-      quoteAuthor: $scope.quote.quoteAuthor,
+  $scope.addSword = function(sword){
+    var sword = {
+      swordName:  $scope.sword.swordName,
+      swordOwner: $scope.sword.swordOwner,
       likes: 0
     }
-    $http.post('http://localhost:8080/api/quotes/', quote).then(function(response) { // NEW
-      console.log("Quote added.");
+    $http.post('http://localhost:8080/api/swords/', sword).then(function(response) { // NEW
+      console.log("Sword added.");
       $location.path( "/" );
     }, function(response) {
       console.log("Invalid URL");
@@ -551,7 +554,7 @@ app.controller('NewController', ["$scope", '$http', '$location', function($scope
 
 Dependencies: $scope, $http, $location
 
-Now use Postman with a GET request to see if the data made it to MongoDB. If so, commit to GitHub.
+Now use Postman with a GET request to see if the data made it to MongoDB. Commit to GitHub.
 
 ###Angular INDEX Route
 
@@ -563,8 +566,8 @@ Set up _HomeController.js_:
 ```javascript
 app.controller('HomeController', ['$scope', '$http', function($scope, $http){
   console.log("Home controller.");
-  $http.get('http://localhost:8080/api/quotes/').then(function(response) { // INDEX
-    $scope.quotes = response.data;
+  $http.get('http://localhost:8080/api/swords/').then(function(response) { // INDEX
+    $scope.swords = response.data;
   }, function(response) {
     console.log("Invalid URL");
   });
@@ -576,13 +579,13 @@ Dependencies: $scope, $http
 Now display the data in _home.html_:
 
 ```html
-<div ng-repeat="quote in quotes">
-    <div>{{quote.quoteText}}</div>
-    <div>{{quote.quoteAuthor}}</div>
+<div ng-repeat="sword in swords">
+    <div>{{sword.swordName}}</div>
+    <div>{{sword.swordOwner}}</div>
 </div>
 ```
 
-If your data displays then Angular is working with Express and MongoDB.
+If your data displays then Angular is working with Express and MongoDB. Commit to GitHub.
 
 ###Angular NEW Route
 
@@ -595,7 +598,7 @@ The NEW route takes the user to _new.html_. No Angular controller or Express rou
 
 ###Angular SHOW Route
 
-The SHOW route shows one record from the database.
+The SHOW route shows one sword from the database.
 
 
 In _ShowController.js_:
@@ -603,7 +606,7 @@ In _ShowController.js_:
 ```javascript
 app.controller('ShowController', ['$scope', '$http', '$routeParams', function($scope, $http, $routeParams) {
   console.log("Show controller.");
-  $http.get('http://localhost:8080/api/gOverflow/' + $routeParams.id).then(function(response) { // SHOW
+  $http.get('http://localhost:8080/api/swords/' + $routeParams.id).then(function(response) { // SHOW
     $scope.oneSword = response.data;
   }, function(response) {
     console.log("Invalid URL");
@@ -712,7 +715,7 @@ The page must be reloaded for the updated data to appear.
 
 ##Nested Comments
 
-Comments are associated with (a part of) a record in a database. A new comment doesn't use the NEW route. It uses the UPDATE route. The full record is updated whenever a comment is added or deleted.
+Comments are associated with (a part of) a record in a database. A new comment doesn't use the NEW route. It uses the UPDATE route. The full record is updated whenever a comment is added or deleted. I.e., adding a comment doesn't create a new sword, it updates an existing sword.
 
 ###Adding a New Comment
 
