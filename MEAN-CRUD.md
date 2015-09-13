@@ -364,11 +364,12 @@ In the _angular_app_ directory, make two files:
 ```unix
 touch app.js
 touch index.html
+ls
 ```
 
 ##index.html
 
-Check the latest Angular version at _https://angular.org_ in the blue _Download_ button.
+Check the latest Angular version at [https://angular.org](https://angular.org) in the blue _Download_ button.
 
 ```html
 <!DOCTYPE html>
