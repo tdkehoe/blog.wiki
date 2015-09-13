@@ -767,8 +767,9 @@ In the view this is usually a button:
 <button ng-click="deleteSword(sword)">Delete Sword</button>
 ```
 
+The button usually goes in the _ng-repeat_ in _home.html_.
 
-This route goes into a controller such as _HomeController.js_:
+This method goes into a controller such as _HomeController.js_:
 
 ```javascript
   $scope.deleteSword = function(sword) { // DESTROY
@@ -779,13 +780,12 @@ This route goes into a controller such as _HomeController.js_:
     }, function(response) {
       console.log("Failed to reload page.");
     });
-  }
+  };
 ```
 
 Dependencies: $scope, $http, $route
 
-The page must be reloaded for the updated data to appear.
-
+The page must be reloaded for the updated data to appear. Commit to GitHub: "All Angular CRUD methods working."
 
 
 ##Nested Comments
@@ -794,7 +794,7 @@ Comments are associated with (a part of) a record in a database. A new comment d
 
 ###Adding a New Comment
 
-In a view:
+In a view, such as in the _ng-repeat_ in _home.html_:
 
 ```html
 <form ng-submit="newComment(sword)"> // passes the full record including the comment
@@ -828,6 +828,8 @@ In a controller:
 ```
 
 Dependencies: $scope, $http
+
+Add a comment and use Postman to see if it goes into the database as part of its associated sword.
 
 ###Displaying Comments
 
