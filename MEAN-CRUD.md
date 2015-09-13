@@ -1,7 +1,7 @@
 #Two Directories
 Make a root directory for the project. cd into the project root directory and set up two directories, one for Express and one for Angular. The two apps are separate and communicate via an API.
 
-```
+```unix
 mkdir express-app
 mkdir angular-app
 ```
@@ -11,7 +11,7 @@ In the root directory, set up a GitHub repository and get the URL. Follow the Gi
 
 Test with:
 
-```
+```unix
 grv
 ```
 
@@ -19,14 +19,14 @@ grv
 
 In the Express directory:
 
-```
+```unix
 npm init
 ```
 
 Change "entry point" to _app.js_.
 Add the git repository.
 
-```
+```unix
 echo "node_modules" > .gitignore
 npm install express --save
 touch app.js
@@ -449,7 +449,6 @@ mongod
 angular-app
 http-server -c-1 -o  
 
-
 test with Postman
 GET http://localhost:8080/api/swords/
 ```
@@ -459,23 +458,27 @@ Commit to GitHub.
 
 ##Angular Routes
 
+A CRUD app with four views needs four routes and four controllers.
+
+The order of the routes matters. The SHOW route must be at the bottom, as it catches the other routes.
+
 ```
 app.config(function($routeProvider) {
 
   $routeProvider
-  .when('/', {
+  .when('/', { // INDEX
     templateUrl: 'javascript/templates/home.html',
     controller: 'HomeController'
   })
   .when('/new', { // must be above '/:id' otherwise it'll think that the ID is 'new'
-    templateUrl: 'javascript/templates/new.html',
+    templateUrl: 'javascript/templates/new.html', // NEW
     controller: 'NewController'
   })
-  .when('/:id/edit', {
+  .when('/:id/edit', { // UPDATE
     templateUrl: 'javascript/templates/edit.html',
     controller: 'EditController'
   })
-  .when('/:id', {
+  .when('/:id', { // SHOW
     templateUrl: 'javascript/templates/show.html',
     controller: 'ShowController'
   })
@@ -487,7 +490,7 @@ app.config(function($routeProvider) {
 Test each route and commit to GitHub.
 
 
-##Controllers
+## Test Controllers
 
 Set up each controller with just:
 
@@ -509,6 +512,12 @@ Test each route and you should see the header and "Connected!", except the EDIT 
 
 ##Connecting Angular to Express
 
+Each CRUD route in Angular requires three components: a route, a controller, and a view.
+
+###Angular CREATE Route
+
+This route puts new data into the database.
+
 Set up _new.html_ with one form to send two pieces of data:
 
 ```
@@ -528,15 +537,15 @@ Set up _NewController.html_ to send the two pieces of data to Express:
 
 
 ```
-app.controller('NewController', ["$scope", '$http', '$location', '$route', function($scope, $http, $location, $route){
+app.controller('NewController', ["$scope", '$http', '$location', function($scope, $http, $location){
   console.log("New controller");
-  $scope.addQuote = function(quote){ // NEW
+  $scope.addQuote = function(quote){
     var quote = {
       quoteText:  $scope.quote.quoteText,
       quoteAuthor: $scope.quote.quoteAuthor,
       likes: 0
     }
-    $http.post('http://localhost:8080/api/quotes/', quote).then(function(response) {
+    $http.post('http://localhost:8080/api/quotes/', quote).then(function(response) { // NEW
       console.log("Quote added.");
       $location.path( "/" );
     }, function(response) {
@@ -548,23 +557,16 @@ app.controller('NewController', ["$scope", '$http', '$location', '$route', funct
 
 Now use Postman with a GET request to see if the data made it to MongoDB. If so, commit to GitHub.
 
-###Display the Data in home.html
+###Angular INDEX Route
 
-Now try to display the data in _home.html_:
+This route displays the data in _home.html_.
 
-```
-<div ng-repeat="quote in quotes">
-    <div>{{quote.quoteText}}</div>
-    <div>{{quote.quoteAuthor}}</div>
-</div>
-```
-
-You'll need to set up _HomeController.js_:
+Set up _HomeController.js_:
 
 
 ```
-app.controller('HomeController', ['$scope', '$http', '$location', '$route', '$routeParams', function($scope, $http, $location, $route, $routeParams){
-  $scope.message = "Connected";
+app.controller('HomeController', ['$scope', '$http', function($scope, $http){
+  console.log("Home controller.");
   $http.get('http://localhost:8080/api/quotes/').then(function(response) { // INDEX
     $scope.quotes = response.data;
   }, function(response) {
@@ -573,7 +575,63 @@ app.controller('HomeController', ['$scope', '$http', '$location', '$route', '$ro
 }]);
 ```
 
+Now display the data in _home.html_:
+
+```
+<div ng-repeat="quote in quotes">
+    <div>{{quote.quoteText}}</div>
+    <div>{{quote.quoteAuthor}}</div>
+</div>
+```
+
 If your data displays then Angular is working with Express and MongoDB.
+
+###Angular NEW Route
+
+The NEW route takes the user to _new.html_. No Angular controller or Express route is needed because no data is fetched from the database. All you need is an anchor link in _home.html_:
+
+```
+<a href="/#/new"><button>Add a new sword</button></a>
+```
+
+
+###Angular SHOW Route
+
+The SHOW route shows one record from the database.
+
+
+In _ShowController.js_:
+
+```
+app.controller('ShowController', ['$scope', '$http', '$routeParams', function($scope, $http, $routeParams) {
+  console.log("Show controller.");
+  $http.get('http://localhost:8080/api/gOverflow/' + $routeParams.id).then(function(response) { // SHOW
+    $scope.oneSword = response.data;
+  }, function(response) {
+    console.log("Invalid URL");
+  });
+```
+
+In _show.html_:
+
+```
+Sword: {{oneSword.swordName}}<br />
+Owner: {{oneSword.swordOwner}}
+```
+
+In _home.html_ add an anchor link so that the user can click a sword and go to the show page for that sword:
+
+```
+<a ng-href="/#/{{sword._id}}">{{sword.swordName}}</a>
+```
+
+This will put the sword ID into the URL of the SHOW page, e.g., 
+
+```
+http://127.0.0.1:8081/#/55f47954dcdfb09a1c058883
+```
+
+
 
 ##Adding Comments
 
