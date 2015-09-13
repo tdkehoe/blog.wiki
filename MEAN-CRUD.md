@@ -405,9 +405,9 @@ http-server -c-1 -o
 
 In the browser you should see your _index.html_ page. Save to GitHub: "Angular server started".
 
-##Angular Directory Structure
+##Add the Stylesheet
 
-Make these folders and files:
+Double-check that you're in the _angular-app_ directory. Make these folders and files:
 
 ```unix
 mkdir css
@@ -416,7 +416,7 @@ touch style.css
 cd ..
 ```
 
-Add the link to the stylesheet to _index.html_.
+Add a link to the stylesheet to _index.html_.
 
 ```html
 <link rel="stylesheet" href="css/style.css">
@@ -433,6 +433,7 @@ h1 {
 If the index page displays the header in red then the stylesheet is connected.
 
 
+##Angular Directory Structure
 ```unix
 mkdir javascript
 cd javascript
