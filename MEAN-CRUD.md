@@ -555,6 +555,18 @@ Link to the router and controllers from _index.html_:
     <script type="text/javascript" src="javascript/controllers/ShowController.js"></script>
 ```
 
+Also put _ng-view_ into the _index.html_ body:
+
+```
+<ng-view>
+```
+
+or
+
+```
+<div ng-view></div>
+```
+
 and in each view set up:
 
 ```html
