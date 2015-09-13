@@ -573,6 +573,10 @@ app.controller('HomeController', ['$scope', '$http', '$location', '$route', '$ro
 
 If your data displays then Angular is working with Express and MongoDB.
 
+##Adding Comments
+
+
+
 
 ##Build Out the Views
 
