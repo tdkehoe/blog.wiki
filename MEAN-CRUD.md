@@ -175,8 +175,10 @@ router.post('/', function(req, res) { // CREATE
 })
 
 router.get('/new', function(req, res){ // NEW
-  // goes to forms page for user to enter a new sword
-  // this route isn't needed if a href anchor is used to go to the forms page
+  // goes to forms page for user to enter a new item
+  // this route isn't needed in Express because it 
+  // doesn't get any data from the database
+  // just use a href anchor in Angular to go to the forms page
 });
 
 router.get('/:id', function(req, res) { //SHOW
