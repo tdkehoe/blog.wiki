@@ -3,6 +3,8 @@ Make a root directory for the project:
 
 ```unix
 mkdir swords
+cd swords
+ls
 ```
 
 cd into the project root directory and set up two directories, one for Express and one for Angular. The two apps are separate and communicate via an API.
@@ -10,10 +12,11 @@ cd into the project root directory and set up two directories, one for Express a
 ```unix
 mkdir express-app
 mkdir angular-app
+ls
 ```
 
 #GitHub, readme.md, npm init
-In the root directory, set up a GitHub repository and get the URL. Follow the GitHub commands and make a readme.md file. 
+Set up a GitHub repository and get the URL. Follow the GitHub commands and make a readme.md file in the root directory. 
 
 Test with:
 
