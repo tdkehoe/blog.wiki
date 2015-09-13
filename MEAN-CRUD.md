@@ -671,15 +671,14 @@ The NEW route takes the user to _new.html_. No Angular controller or Express rou
 
 The SHOW route shows one sword from the database.
 
-
 In _ShowController.js_:
 
 ```javascript
-app.controller('ShowController', ['$scope', '$http', '$routeParams', function($scope, $http, $routeParams) {
+app.controller('ShowController', ['$scope', '$http', '$routeParams', '$location', function($scope, $http, $routeParams, $location) {
   console.log("Show controller.");
   $http.get('http://localhost:8080/api/swords/' + $routeParams.id).then(function(response) { // SHOW
-    $scope.oneSword = response.data;
-    console.log($scope.oneSword);
+    $scope.sword = response.data;
+    console.log($scope.sword);
   }, function(response) {
     console.log("Invalid URL");
   });
@@ -692,8 +691,8 @@ In _show.html_:
 
 ```html
 <table>
-<tr><td style="font-style: italic">Sword Name:</td><td>{{oneSword.swordName}}</td></tr>
-<tr><td style="font-style: italic">Sword Owner:</td><td>{{oneSword.swordOwner}}</td></tr>
+<tr><td style="font-style: italic">Sword Name:</td><td>{{sword.swordName}}</td></tr>
+<tr><td style="font-style: italic">Sword Owner:</td><td>{{sword.swordOwner}}</td></tr>
 </table>
 ```
 
@@ -720,7 +719,7 @@ In _EditController.js_:
 app.controller('EditController', ["$scope", '$http', '$routeParams', '$location', function($scope, $http, $routeParams, $location){
   console.log("Edit controller");
   $http.get('http://localhost:8080/api/swords/' + $routeParams.id + '/edit/').then(function(response) { // EDIT
-    $scope.editSword = response.data;
+    $scope.sword = response.data;
     console.log(response.data);
   }, function(response) {
     console.log("Invalid URL");
@@ -729,8 +728,8 @@ app.controller('EditController', ["$scope", '$http', '$routeParams', '$location'
   $scope.updateSword = function(quote) {
     console.log("Updating sword.");
     var sword = {
-      swordName:  $scope.editSword.swordName,
-      swordOwner: $scope.editSword.swordOwner
+      swordName:  $scope.sword.swordName,
+      swordOwner: $scope.sword.swordOwner
     };
     console.log($routeParams.id);
     $http.put('http://localhost:8080/api/swords/' + $routeParams.id, sword).then(function(response) { // UPDATE
@@ -750,9 +749,9 @@ _edit.html_ displays the data and forms to edit the data:
 ```html
 <form ng-submit="updateSword()">
   <label for="editSword">Edit Sword: </label>
-    <input type="text" name="editSword" ng-model="editSword.swordName"></label><br>
+    <input type="text" name="editSword" ng-model="sword.swordName"></label><br>
   <label for="swordOwner">Edit Owner: </label>
-    <input type="text" name="editOwner" ng-model="editSword.swordOwner"></label><br>
+    <input type="text" name="editOwner" ng-model="sword.swordOwner"></label><br>
   <input type="submit" value="Update Sword"></input>
 </form>
 ```
@@ -783,7 +782,7 @@ This method goes into a controller such as _HomeController.js_:
 
 Dependencies: $scope, $http, $route
 
-The page must be reloaded for the updated data to appear. Commit to GitHub: "All Angular CRUD methods working."
+_ $route.reload();_ reloads the page for the updated data to appear. Commit to GitHub: "All Angular CRUD methods working."
 
 
 ##Nested Comments
