@@ -52,17 +52,7 @@ package.json
 npm install --save body-parser cors monk
 ```
 
-If you didn't set this when installing express, in _package.json_ change _"main"_ from _"index.js"_ to _"app.js"_, and add the GitHub repository:
-
-```javascript
-,
-  "repository": {
-    "type": "git",
-    "url": "git@github.com:tdkehoe/express-angular-swords.git"
-  }
-```
-
-Check that the _package.json_ looks like this:
+If you didn't set this when installing express, in _package.json_ change _"main"_ from _"index.js"_ to _"app.js"_, and add the GitHub repository. Check that _package.json_ looks like this:
 
 ```javascript
 {
