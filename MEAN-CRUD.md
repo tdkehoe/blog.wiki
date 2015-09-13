@@ -382,7 +382,9 @@ Check the latest Angular version at [https://angularjs.org](https://angularjs.or
   </head>
   <body>
 
-    <h1>Historical Swords</h1>
+    <a href="https://en.wikipedia.org/wiki/List_of_historical_swords">
+      <h1>Historical Swords</h1>
+    </a>
 
     <script type="text/javascript" src="app.js"></script>
   </body>
@@ -575,7 +577,7 @@ and in each view set up:
 {{message}}
 ```
 
-Test each route and you should see the header and "Connected!", except the EDIT route should show the SHOW page. Commit to GitHub.
+Test each route and you should see the header and "Connected!", except the EDIT route should show the SHOW page. Commit to GitHub: "Angular serving views."
 
 ##Connecting Angular to Express
 
@@ -593,6 +595,7 @@ Set up _new.html_ with one form to send two pieces of data:
     <input type="text" name="swordName" ng-model="sword.swordName" />
   <label for="swordOwner">Owner: </label>
     <input type="text" name="swordOwner" ng-model="sword.swordOwner" />
+    <input type="submit" value="Add Sword"></input>
 </form>
 ```
 
@@ -600,7 +603,7 @@ _ng-submit_ and _name_ must be different.
 
 To send data to the controller you must use _ng-submit_, not _ng-click_.
 
-Set up _NewController.html_ to send the two pieces of data to Express:
+Set up _NewController.js_ to send the two pieces of data to Express:
 
 
 ```javascript
@@ -609,8 +612,7 @@ app.controller('NewController', ["$scope", '$http', '$location', function($scope
   $scope.addSword = function(sword){
     var sword = {
       swordName:  $scope.sword.swordName,
-      swordOwner: $scope.sword.swordOwner,
-      likes: 0
+      swordOwner: $scope.sword.swordOwner
     }
     $http.post('http://localhost:8080/api/swords/', sword).then(function(response) { // NEW
       console.log("Sword added.");
@@ -624,7 +626,7 @@ app.controller('NewController', ["$scope", '$http', '$location', function($scope
 
 Dependencies: $scope, $http, $location
 
-Now use Postman with a GET request to see if the data made it to MongoDB. Commit to GitHub.
+Add a sword, then use Postman with a GET request to see if the data made it to MongoDB. Commit to GitHub.
 
 ###Angular INDEX Route
 
@@ -901,7 +903,19 @@ To display likes in a view:
     </form>
 ```
 
-In a controller:
+In a controller, first add _likes_ to the _addSword_ method:
+
+```
+  $scope.addSword = function(sword){
+    var sword = {
+      swordName:  $scope.sword.swordName,
+      swordOwner: $scope.sword.swordOwner,
+      likes: 0
+    }
+```
+
+then add methods for liking and disliking:
+
 
 ```javascript
   $scope.upLike = function(sword) {
