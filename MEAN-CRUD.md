@@ -482,6 +482,9 @@ app.config(function($routeProvider) {
 
 ```
 
+Test each route and commit to GitHub.
+
+
 ##Controllers
 
 Set up each controller with just:
@@ -500,7 +503,78 @@ and in each view set up:
 {{message}}
 ```
 
-Test each route and you should see the header and "Connected!", except the EDIT route should show the SHOW page.
+Test each route and you should see the header and "Connected!", except the EDIT route should show the SHOW page. Commit to GitHub.
+
+##Connecting Angular to Express
+
+Set up _new.html_ with one form to send two pieces of data:
+
+```
+<form ng-submit="addQuote()" name="newQuote">
+  <label for="quoteText">Quote: </label>
+    <input type="text" name="quoteText" ng-model="quote.quoteText" />
+  <label for="quoteAuthor">Author: </label>
+    <input type="text" name="quoteAuthor" ng-model="quote.quoteAuthor" />
+</form>
+```
+
+_ng-submit_ and _name_ must be different.
+
+To send data to the controller you must use _ng-submit_, not _ng-click_.
+
+Set up _NewController.html_ to send the two pieces of data to Express:
+
+
+```
+app.controller('NewController', ["$scope", '$http', '$location', '$route', function($scope, $http, $location, $route){
+  console.log("New controller");
+  $scope.addQuote = function(quote){ // NEW
+    var quote = {
+      quoteText:  $scope.quote.quoteText,
+      quoteAuthor: $scope.quote.quoteAuthor,
+      likes: 0
+    }
+    $http.post('http://localhost:8080/api/quotes/', quote).then(function(response) {
+      console.log("Quote added.");
+      $location.path( "/" );
+    }, function(response) {
+      console.log("Invalid URL");
+    });
+  }
+}]);
+```
+
+Now use Postman with a GET request to see if the data made it to MongoDB. If so, commit to GitHub.
+
+###Display the Data in home.html
+
+Now try to display the data in _home.html_:
+
+```
+<div ng-repeat="quote in quotes">
+    <div>{{quote.quoteText}}</div>
+    <div>{{quote.quoteAuthor}}</div>
+</div>
+```
+
+You'll need to set up _HomeController.js_:
+
+
+```
+app.controller('HomeController', ['$scope', '$http', '$location', '$route', '$routeParams', function($scope, $http, $location, $route, $routeParams){
+  $scope.message = "Connected";
+  $http.get('http://localhost:8080/api/quotes/').then(function(response) { // INDEX
+    $scope.quotes = response.data;
+  }, function(response) {
+    console.log("Invalid URL");
+  });
+}]);
+```
+
+If your data displays then Angular is working with Express and MongoDB.
+
+
+
 
 Now start building the _home.html_ and other views from the wireframes. Add controller functions as needed.
 
