@@ -117,7 +117,7 @@ then line 3 must include
 
 The "javascript/" and ".js" are left off.
 
-_module.exports = app_ at the end seems to be optional.
+_module.exports = app_ at the end of the file is optional.
 
 
 ##Express routes
