@@ -958,10 +958,30 @@ Add a link back to _index.html_.
 
 It's possible to put this link into _index.html_ with ng-show set to a variable that connects to a controller method that checks $location.$$path to see if the homepage is displayed (the homepage link shouldn't display on the homepage. The problem is that checking $location.$$path is done after a view loads, so the view has to be reloaded with $route.reload();, however, _index.html_ doesn't reload.
 
-###Other Links
+###Images
 
+Use _ng-src_ for images:
 
+```
+<img class="audrey" ng-src="http://blog.syracuse.com/shelflife/2008/09/anna.jpg" alt="Audrey Hepburn in 'War and Peace' (1955)" />
+```
 
+###Google Fonts
 
+Google has many attractive fonts at [https://www.google.com/fonts](https://www.google.com/fonts). Load them in the header of _index.html_:
 
-Finish the views with CSS and Angular directives.
+```
+    <link rel="stylesheet" type="text/css" href="http://fonts.googleapis.com/css?family=Tangerine">
+    <link rel="stylesheet" type="text/css" href="http://fonts.googleapis.com/css?family=Cinzel+Decorative">
+    <link rel="stylesheet" type="text/css" href="http://fonts.googleapis.com/css?family=Expletus+Sans">
+```
+
+Note that spaces in the font name are replaced with a +.
+
+In _style.css_ pick a default font:
+
+```
+body {
+  font-family: Cinzel Decorative, sans-serif;
+}
+```
