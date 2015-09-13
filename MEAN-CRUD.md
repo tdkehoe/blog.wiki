@@ -388,6 +388,7 @@ Add the link to the stylesheet to _index.html_.
 
 Test and continue.
 
+
 ```
 mkdir javascript
 cd javascript
@@ -414,9 +415,11 @@ touch edit.html
 cd ..
 ```
 
+
 Test and continue.
 
 You should see these folders and files in _angular-app_:
+
 
 ```
 app.js
