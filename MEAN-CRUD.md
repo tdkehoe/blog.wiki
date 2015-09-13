@@ -797,7 +797,7 @@ Comments are associated with (a part of) a record in a database. A new comment d
 In a view, such as in the _ng-repeat_ in _home.html_:
 
 ```html
-<form ng-submit="newComment(sword)"> // passes the full record including the comment
+<form ng-submit="newComment(sword)">
   <input type="text" name="commentText" ng-model="sword.newComment.commentText">
   <input type="text" name="commentAuthor" ng-model="sword.newComment.commentAuthor">
   <input type="submit" value="Submit Comment"></input>
@@ -813,7 +813,7 @@ In a controller:
       commentText: sword.newComment.commentText,
       commentTimestamp: Date.now(),
     };
-    var comments = quote.comments || [];
+    var comments = sword.comments || [];
     comments.push(comment); // push comment to local $scope
     sword.newComment.commentAuthor = null; // needed to prevent autofilling fields
     sword.newComment.commentText = null; // needed to prevent autofilling fields
@@ -824,7 +824,6 @@ In a controller:
       console.log("Invalid URL");
     });
   };
-
 ```
 
 Dependencies: $scope, $http
