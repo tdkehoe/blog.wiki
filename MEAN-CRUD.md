@@ -371,7 +371,7 @@ In the browser you should see your _index.html_ page.
 
 Now you can add the rest of Angular.
 
-##More Angular Files
+##Angular Directory Structure
 
 Make these folders and files:
 
