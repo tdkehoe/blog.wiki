@@ -407,7 +407,7 @@ In the browser you should see your _index.html_ page. Save to GitHub: "Angular s
 
 ##Add the Stylesheet
 
-Double-check that you're in the _angular-app_ directory. Make these folders and files:
+Double-check that you're in the _angular-app_ directory. Make this folder and file:
 
 ```unix
 mkdir css
@@ -434,6 +434,9 @@ If the index page displays the header in red then the stylesheet is connected.
 
 
 ##Angular Directory Structure
+
+Double-check that you're in the _angular-app_ directory. Make these folders and files:
+
 ```unix
 mkdir javascript
 cd javascript
