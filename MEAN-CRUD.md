@@ -909,7 +909,7 @@ To display likes in a view:
 
 In a controller, first add _likes_ to the _addSword_ method:
 
-```
+```javascript
   $scope.addSword = function(sword){
     var sword = {
       swordName:  $scope.sword.swordName,
