@@ -419,7 +419,7 @@ cd ..
 Add a link to the stylesheet to _index.html_.
 
 ```html
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" src="css/style.css">
 ```
 
 In the stylesheet:
@@ -533,17 +533,24 @@ app.config(function($routeProvider) {
 
 ```
 
-Test each route and commit to GitHub.
-
-
 ## Test Controllers
 
-Set up each controller with just:
+Set up each controller with just (change the name of each controller):
 
 ```javascript
 app.controller('HomeController', ['$scope', function($scope) {
   $scope.message = "Connected";
 }]);
+```
+
+Link to the router and controllers from _index.html_:
+
+```html
+    <script type="text/javascript" src="javascript/routes/routes.js"></script>
+    <script type="text/javascript" src="javascript/controllers/EditController.js"></script>
+    <script type="text/javascript" src="javascript/controllers/HomeController.js"></script>
+    <script type="text/javascript" src="javascript/controllers/NewController.js"></script>
+    <script type="text/javascript" src="javascript/controllers/ShowController.js"></script>
 ```
 
 and in each view set up:
