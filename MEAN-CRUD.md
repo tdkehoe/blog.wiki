@@ -369,7 +369,7 @@ ls
 
 ##index.html
 
-Check the latest Angular version at [https://angular.org](https://angular.org) in the blue _Download_ button.
+Check the latest Angular version at [https://angularjs.org](https://angularjs.org) in the blue _Download_ button.
 
 ```html
 <!DOCTYPE html>
