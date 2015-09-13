@@ -956,6 +956,8 @@ Add a link back to _index.html_.
 <a ng-href="/#/"><p style="font-style: italic">Return to index route</p></a>
 ```
 
+It's possible to put this link into _index.html_ with ng-show set to a variable that connects to a controller method that checks $location.$$path to see if the homepage is displayed (the homepage link shouldn't display on the homepage. The problem is that checking $location.$$path is done after a view loads, so the view has to be reloaded with $route.reload();, however, _index.html_ doesn't reload.
+
 ###Other Links
 
 
