@@ -1042,3 +1042,10 @@ Make the comments smaller and italicize the comment authors:
 }
 ```
 
+###Style H1
+
+```
+h1 {
+    text-shadow: 4px 4px 4px #aaa;
+}
+```
