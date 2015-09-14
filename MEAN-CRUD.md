@@ -1022,6 +1022,23 @@ Make the comments smaller and italicize the comment authors:
 }
 ```
 
+###Style Buttons
 
+```
+.button {
+  /*background-color: #ADD8E6;*/
+  -webkit-border-radius: 10;
+  -moz-border-radius: 10;
+  border-radius: 10px;
+  color: black;
+  font-size: 20px;
+  padding: 10px 20px 10px 20px;
+  text-decoration: none;
+}
 
+.button:hover {
+  background: #3cb0fd;
+  text-decoration: none;
+}
+```
 
