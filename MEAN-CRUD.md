@@ -985,3 +985,43 @@ body {
   font-family: Cinzel Decorative, sans-serif;
 }
 ```
+
+###Sword Box
+
+To make a light gray box around each sword, make a _<div>_ inside the _ng-repeat_ Give it the class _swordBox_:
+
+```html
+<div ng-repeat="sword in swords">
+  <div class="swordBox">
+    <div>
+      <a ng-href="/#/{{sword._id}}"><span>{{sword.swordName}}:</span></a>
+```
+
+In _style.css_ give it some styling:
+
+```javascript
+.swordBox {
+  border: 1px solid #d3d3d3;
+  border-radius: 5px;
+  width: 640px;
+  margin: 2px;
+  padding: 10px
+}
+```
+
+Make the comments smaller and italicize the comment authors:
+
+```javascript
+.comment {
+  font-size: smaller;
+  font-family: Expletus Sans, sans-serif;
+}
+
+.commentAuthor {
+  font-style: italic;
+}
+```
+
+
+
+
