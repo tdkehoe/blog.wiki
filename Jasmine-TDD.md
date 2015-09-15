@@ -19,6 +19,8 @@ touch spec/spec.js
 touch app.js
 ```
 
+If your app uses a Constructor function, name the filename to match the Constructor, e.g., _car.js_.
+
 The directory should now look like:
 
 ```
@@ -53,6 +55,67 @@ module.exports = {
 The line _console.log("Connected!");_ will indicate whether _spec.js_ and _app.js_ are hooked up.
 
 Each method must return something. The name of the returned variable doesn't matter.
+
+With a Constructor function, define the Constructor on the first line. The first line can be any of the following:
+
+```javascript
+var Car = function (mpg) {
+function Car (mpg) {
+var Car = function Car (mpg) {
+```
+
+The latter is very clear.
+
+Then on the last line set _module.exports_ equal to the Constructor"
+
+```javascript
+module.exports = Car;
+```
+
+There are two ways to include a method in a Constructor function. It can be defined in the declaration:
+
+```javascript
+var Car = function Car (mpg) {
+  this.gallons = 0;
+  this.fill = function (gallons) {
+    this.gallons += gallons;
+  };
+};
+
+module.exports = Car;
+```
+
+This is simple and clear but has problems with inheritance. Inheritance works better if the method is declared  outside the Constructor function, using _prototype_ and the Constructor name instead of _this_:
+
+```javascript
+var Car = function Car (mpg) {
+  this.gallons = 0;
+};
+
+Car.prototype.fill = function (gallons) {
+  this.gallons += gallons;
+};
+
+module.exports = Car;
+```
+
+The latter is preferred 
+
+
+
+
+```javascript
+var Car = function Car (mpg) {
+  this.gallons = 0;
+};
+
+Car.prototype.fill = function (gallons) {
+  this.gallons += gallons;
+};
+
+module.exports = Car;
+```
+
 
 #spec.js
 In _spec.js_:
