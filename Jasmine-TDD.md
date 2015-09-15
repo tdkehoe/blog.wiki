@@ -30,7 +30,7 @@ app.js
 #app.js
 _app.js_ is an object of keys and methods. The name of the object is _module.exports_.
 
-```
+```javascript
 module.exports = {
   helloWorld: function() {
     console.log("Connected!");
@@ -57,7 +57,7 @@ Each method must return something. The name of the returned variable doesn't mat
 #spec.js
 In _spec.js_:
 
-```
+```javascript
 var app = require('./../app.js');
 
 describe('Test helloWorld', function() {
@@ -86,7 +86,7 @@ describe('Test upperCASE', function() {
 
 You can write the test on one line:
 
-```
+```javascript
     expect(app.nameOfTest(inputData)).toEqual(outputData);
 ```
 
@@ -99,4 +99,29 @@ Run the tests from the root directory with the command
 
 ```
 jasmine
+```
+
+##Nested Functions
+
+If you're testing methods of a Constructor function/object/class then next the methods in the Constructor function:
+
+```javascript
+var Car = require('./../car.js');
+
+describe('Car', function() {
+
+  describe('car.fill', function() {
+    it("gives the car gas", function() {
+      var car = new Car(10);
+      expect(car.gallons).toEqual(0);
+
+      car.fill(5);
+      expect(car.gallons).toEqual(5);
+
+      car.fill(6);
+      expect(car.gallons).toEqual(11);
+    });
+  });
+
+});
 ```
