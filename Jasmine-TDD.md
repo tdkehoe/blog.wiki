@@ -101,7 +101,9 @@ Car.prototype.fill = function (gallons) {
 module.exports = Car;
 ```
 
+_prototype_ is a method on every object. It enables inheritance.
 
+What's the difference between _Car.fill_ and _Car.prototype.fill_?
 
 
 
