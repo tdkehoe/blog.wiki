@@ -56,6 +56,8 @@ The line _console.log("Connected!");_ will indicate whether _spec.js_ and _app.j
 
 Each method must return something. The name of the returned variable doesn't matter.
 
+## Constructor Functions
+
 With a Constructor function, define the Constructor on the first line. The first line can be any of the following:
 
 ```javascript
