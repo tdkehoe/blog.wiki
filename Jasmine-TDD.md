@@ -101,22 +101,8 @@ Car.prototype.fill = function (gallons) {
 module.exports = Car;
 ```
 
-The latter is preferred 
 
 
-
-
-```javascript
-var Car = function Car (mpg) {
-  this.gallons = 0;
-};
-
-Car.prototype.fill = function (gallons) {
-  this.gallons += gallons;
-};
-
-module.exports = Car;
-```
 
 
 #spec.js
