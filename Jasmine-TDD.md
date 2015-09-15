@@ -66,13 +66,35 @@ function Car (mpg) {
 var Car = function Car (mpg) {
 ```
 
-The latter is very clear.
+The latter is very clear. Capitalize the Constructor.
+
+Include arguments to pass through from calling the function.
 
 Then on the last line set _module.exports_ equal to the Constructor"
 
 ```javascript
 module.exports = Car;
 ```
+
+###Properties of Constructors
+
+Declare properties in the Constructor, using _this_:
+
+```javascript
+
+this.model = model;
+this.gallons = 0;
+```
+
+The Constructor is a function, not an object, so it uses _=_ and _;_ instead of _:_ and _,_.
+
+_this_ refers to the Constructor, similar to _self_ in Ruby. It's better than saying _Car.model = model;_ etc.(Why?)
+
+Values passed in as arguments are declared as properties, in the format _this.arg = arg_. 
+
+Values that are declared instead of passed in are just declared, e.g., _this.value = 25_.
+
+###Methods of Constructors
 
 There are two ways to include a method in a Constructor function. It can be defined in the declaration:
 
