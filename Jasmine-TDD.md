@@ -199,3 +199,23 @@ describe('Car', function() {
 
 });
 ```
+
+###New Instance of Constructor
+
+In the test, create a new instance of the Constructor class/object/function:
+
+```javascript
+var car = new Car(10);
+```
+
+Then call a method of the Constructor:
+
+```javascript
+car.fill(5);
+```
+
+In the _expect_ declaration, use methods of the Constructor:
+
+```javascript
+expect(car.gallons).toEqual(5)
+```
