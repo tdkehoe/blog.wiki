@@ -108,6 +108,9 @@ What's the difference between _Car.fill_ and _Car.prototype.fill_?
 
 
 #spec.js
+
+The Jasmine keywords are _describe_, _it_, _xit_, _expect_, and _toEqual_.
+
 In _spec.js_:
 
 ```javascript
@@ -146,6 +149,24 @@ You can write the test on one line:
 However, the nested parentheses can be confusing. Breaking this into two lines makes the parentheses more clear. If you get the error message "undefined is not a function" on this line, then you may have a parentheses nesting problem.
 
 _xit_ comments out a test. Remove the x to run the test.
+
+##Constructor Function Testing
+
+To reduce confusion, make the first part of the first line of the test match the first part of the first line of app.js:
+
+
+```javascript
+var Car =
+```
+
+Then put in _require_ and the path:
+
+
+```javascript
+var Car = require('../car');
+```
+
+The path goes to the _app.js_ file.
 
 #Run jasmine
 Run the tests from the root directory with the command
