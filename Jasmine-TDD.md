@@ -227,14 +227,24 @@ describe('Car', function() {
 In the test, create a new instance of the Constructor class/object/function:
 
 ```javascript
-var car = new Car(10);
+var car = new Car("Honda Civic", 1992, 10);
 ```
+
+These arguments could represent the make and model, the year, and the mpg.
 
 Then call a method of the Constructor:
 
 ```javascript
 car.fill(5);
 ```
+
+or
+
+```javascript
+console.log(car.fill(5));
+```
+
+The argument could represent the gallons to fill the car.
 
 In the _expect_ declaration, use methods of the Constructor:
 
