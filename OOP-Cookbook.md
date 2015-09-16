@@ -26,7 +26,7 @@ _this_ is a kadigan or placeholder for new Constructor names. It enables flexibl
 
 #Add More Properties and Methods
 
-Look in _spec.js_ for properties and methods. Look for lines that start with _expect_, then the name of the new Constructor object, then the name of the property or method.
+Look in _spec.js_ for properties and methods. Look for lines that start with _expect_, then the name of the new Constructor object, then the name of the property or method. Then if there are parentheses it's a method.
 
 ##Add Properties
 If there's a property in _spec.js_ add it to the Constructor in _app.js_, similar to above.
@@ -40,15 +40,54 @@ this.method = function () {
 };
 ```
 
-Use a _protptype_ outside the Constructor function:
+Use _prototype_ outside the Constructor function:
 
 ```javascript
 Constructor.prototype.method = function() {
 };
 ```
 
-Calling _prototype_ enables prototypal inheritance. Putting methods in a Constructor function with _this_ cuases problems with inheritance.
+Calling _prototype_ enables prototypal inheritance. Putting methods in a Constructor function with _this_ causes problems with inheritance.
+
+#Set Values of Variables and Methods
+
+If there are variables and methods in _spec.js_ then set their values in _app.js_.
+
+##Set Variable Values
+In _app.js_ set variables in the Constructor function with the values in _spec.js_. 
+With variables _toEqual_ means _=_:
+
+```javascript
+// spec.js
+expect(car.gallons).toEqual(0);
+
+// app.js
+var Car = function Car (mpg) {
+  this.mpg = mpg;
+  this.gallons = 0;
+};
+```
+
+##Set Method Values
+In _app.js_ set methods in the Constructor function with the values in _spec.js_.
+
+With variables _toEqual_ means _return_.
+
+If a new Constructor object is declared in _spec.js_, look for a value passed in as an argument. This sets the value of properties in the Constructor function in _app.js_. In Constructor.prototype.method just return the property:
+
+```javascript
+// spec.js
+var robot = new Robot(17);
+
+// app.js
+var Robot = function (startCharge) {
+  this.startCharge = startCharge;
+};
+
+Robot.prototype.battery = function() {
+  return this.startCharge;
+};
+```
 
 
 
-If there are parentheses then it's a method.
