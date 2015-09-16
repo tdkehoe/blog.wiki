@@ -79,6 +79,8 @@ If a new Constructor object is declared in _spec.js_, look for a value passed in
 // spec.js
 var robot = new Robot(17);
 
+expect(robot.battery()).toEqual(17);
+
 // app.js
 var Robot = function (startCharge) {
   this.startCharge = startCharge;
@@ -89,5 +91,22 @@ Robot.prototype.battery = function() {
 };
 ```
 
+If _spec.js_ expects a method to return a value that's not passed in as an argument, set the value on a property in the Constructor. Make a new name for the variable to avoid confusion with the method name:
 
+```javascript
+_spec.js_
+var robot = new Robot(17);
 
+expect(robot.position()).toEqual([0,0]);
+
+_app.js_
+
+var Robot = function (startCharge) {
+  this.startCharge = startCharge;
+  this.robotPosition = [0,0];
+};
+
+Robot.prototype.position = function() {
+  return this.robotPosition;
+};
+```
