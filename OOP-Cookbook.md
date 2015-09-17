@@ -73,7 +73,7 @@ var Car = function Car (mpg) {
 ##Set Method Values
 In _app.js_ set methods in the Constructor function with the values in _spec.js_.
 
-With variables _toEqual_ means _return_.
+With variables _toEqual_ means _toReturn_.
 
 If a new Constructor object is declared in _spec.js_, look for a value passed in as an argument. This sets the value of properties in the Constructor function in _app.js_. In Constructor.prototype.method just return the property:
 
