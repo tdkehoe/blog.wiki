@@ -113,7 +113,7 @@ Robot.prototype.position = function() {
 };
 ```
 
-#Two Types of Methods
+#Two Types of Methods (Jeff Deans's Talk)
 
 There are two types of methods: methods that return things and methods that mutate things.
 
