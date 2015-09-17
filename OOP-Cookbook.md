@@ -35,7 +35,7 @@ If there's a property in _spec.js_ add it to the Constructor in _app.js_, simila
 If there's a method in _spec.js_ add it to _app.js_. Don't add it to the Constructor function:
 
 ```javascript
-// don't do this
+// don't do this in ECMA5
 this.method = function () {
 };
 ```
@@ -48,6 +48,8 @@ Constructor.prototype.method = function() {
 ```
 
 Calling _prototype_ enables prototypal inheritance. Putting methods in a Constructor function with _this_ causes problems with inheritance.
+
+ECMA6 fixes this issue. In ECMA6 put methods in the Constructor.
 
 #Set Values of Variables and Methods
 
