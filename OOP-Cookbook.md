@@ -5,7 +5,7 @@ From the project root directory, run
 jasmine
 ```
 
-Check that Jasmine runs and you get a big red F*. If not, check the path, etc. If you don't remember how to set up and use Jasmine see my tutorial [Jasmine-TDD](https://github.com/tdkehoe/blog/wiki/Jasmine-TDD)
+Check that Jasmine runs and you get a big red F*. If not, check the path, etc. If you don't remember how to set up and use Jasmine see my tutorial [Jasmine-TDD](https://github.com/tdkehoe/blog/wiki/Jasmine-TDD).
 
 #Constructor Properties
 In the _app.js_ file, if the Constructor function has a parameter, define the variable as
