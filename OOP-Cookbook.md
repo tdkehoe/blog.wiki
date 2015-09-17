@@ -5,7 +5,7 @@ From the project root directory, run
 jasmine
 ```
 
-Check that Jasmine runs and you get a big red F. If not, check the path, etc.
+Check that Jasmine runs and you get a big red F*. If not, check the path, etc.
 
 #Constructor Properties
 In the _app.js_ file, if the Constructor function has a parameter, define the variable as
@@ -124,3 +124,6 @@ In between a method that mutates something and a method that returns something t
 A Constructor can have many state variables vs. one state variable with algorthms to derive the other state variables. Many state variables are less abstract are easier to write, but increase the likelihood of bugs. A single state variable is more abstract and harder to conceptualize and write, but reduces bugs.
 
 Start _properties (state variables) with an underscore when the state variable should be accessed via its method. The underscore indicates that it shouldn't be changed directly by other methods.
+
+--
+* The Big Red F Restaurant Group owns Jax Fish House, Zolo Grill, Centro, West End, and other noisy establishments.
