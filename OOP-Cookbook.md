@@ -115,8 +115,12 @@ Robot.prototype.position = function() {
 
 There are two types of methods: methods that return things and methods that mutate things.
 
-Methods that return things can be identified visually by chaining a dot (e.g., returns an object), or accessing an expression.
+Methods that return things can be identified visually by chaining a dot (e.g., returns an object), or is part of an expression, e.g., an type of, delete, etc.
 
-When it's not obvious that a method returns a value, it likely mutates something.
+An assignment operator indicates a method that mutates things, e.,g., =. When it's not obvious that a method returns a value, it likely mutates something.
 
 In between a method that mutates something and a method that returns something there's usually a state variable such as an object or an array of objects. The state variable usually starts with _this._.
+
+A Constructor can have many state variables vs. one state variable with algorthms to derive the other state variables. Many state variables are less abstract are easier to write, but increase the likelihood of bugs. A single state variable is more abstract and harder to conceptualize and write, but reduces bugs.
+
+Start _properties (state variables) with an underscore when the state variable should be accessed via its method. The underscore indicates that it shouldn't be changed directly by other methods.
