@@ -110,3 +110,11 @@ Robot.prototype.position = function() {
   return this.robotPosition;
 };
 ```
+
+#Two Types of Methods
+
+There are two types of methods: methods that return things and methods that mutate things.
+
+chaining a dot
+accessesing an expression
+When it's not obvious that a method returns a value, it likely mutates something.
