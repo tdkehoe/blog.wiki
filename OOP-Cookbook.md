@@ -115,6 +115,8 @@ Robot.prototype.position = function() {
 
 There are two types of methods: methods that return things and methods that mutate things.
 
-chaining a dot
-accessesing an expression
+Methods that return things can be identified visually by chaining a dot (e.g., returns an object), or accessing an expression.
+
 When it's not obvious that a method returns a value, it likely mutates something.
+
+In between a method that mutates something and a method that returns something there's usually a state variable such as an object or an array of objects. The state variable usually starts with _this._.
