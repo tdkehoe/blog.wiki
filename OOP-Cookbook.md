@@ -1,4 +1,4 @@
-#Check that Spec Is Hooked Up
+#1. Check that Spec Is Hooked Up
 From the project root directory, run 
 
 ```javascript
@@ -7,12 +7,14 @@ jasmine
 
 Check that Jasmine runs and you get a big red F*. If not, check the path, etc. If you don't remember how to set up and use Jasmine see my tutorial [Jasmine-TDD](https://github.com/tdkehoe/blog/wiki/Jasmine-TDD).
 
-#Constructor Properties
-In the _app.js_ file, if the Constructor function has a parameter, define the variable as
+#2. Constructor Arguments
+In the _app.js_ file, if the Constructor function has an argument, define the variable as
 
 ```javascript
 this.parameter = parameter;
 ```
+
+_this_ specifies the scope of a variable. Here _this_ sets the scope of the variable to the Constructor function.
 
 Don't do this:
 
@@ -21,18 +23,43 @@ Don't do this:
 Constructor.parameter = parameter;
 ```
 
-_this_ is a kadigan or placeholder for new Constructor names. It enables flexible naming of new objects.
 
-
-#Add More Properties and Methods
+#3. Add More Properties and Methods
 
 Look in _spec.js_ for properties and methods. Look for lines that start with _expect_, then the name of the new Constructor object, then the name of the property or method. Then if there are parentheses it's a method.
 
-##Add Properties
+##Add Properties and Set Values
 If there's a property in _spec.js_ add it to the Constructor in _app.js_, similar to above.
 
+```javascript
+// spec.js
+expect(car.gallons).toEqual(0);
+
+//app.js
+var Car = function Car (mpg) {
+  this.mpg = mpg;
+  this.gallons = 0;
+```
+
+_toEqual_ is semantic, just change _toEqual_ t0 _=_ and change _car_ to _this.
+
+
 ##Add Methods
-If there's a method in _spec.js_ add it to _app.js_. Don't add it to the Constructor function:
+A method in _spec.js_ looks like this:
+
+```javascript
+expect(robot.position()).toEqual([0,0]);
+```
+
+This is not semantic. Don't do this:
+
+```javascript
+// don't do this in ECMA5
+this.position = [0,0];
+};
+```
+
+In ECMA5 you don't add the method to the Constructor function:
 
 ```javascript
 // don't do this in ECMA5
@@ -40,7 +67,7 @@ this.method = function () {
 };
 ```
 
-Use _prototype_ outside the Constructor function:
+In ECMA5 you use _prototype_ outside the Constructor function:
 
 ```javascript
 Constructor.prototype.method = function() {
@@ -51,41 +78,25 @@ Calling _prototype_ enables prototypal inheritance. Putting methods in a Constru
 
 ECMA6 fixes this issue. In ECMA6 put methods in the Constructor.
 
-#Set Values of Variables and Methods
+#4. Return Methods vs. Mutator Methods
 
-If there are variables and methods in _spec.js_ then set their values in _app.js_.
+There are two types of methods: methods that return variables and methods that mutate variables.
 
-##Set Variable Values
-In _app.js_ set variables in the Constructor function with the values in _spec.js_. 
-With variables _toEqual_ means _=_:
+Methods that don't call other methods are methods that return variables. Just make add Constructor.prototype.method returning the methods in _spec.js_.
 
 ```javascript
 // spec.js
-expect(car.gallons).toEqual(0);
+  it('starts off at position 0,0 and the battery power given', function () {
+    var robot = new Robot(17);
+
+    expect(robot.position()).toEqual([0,0]);
+
+    expect(robot.battery()).toEqual(17);
+  });
 
 // app.js
-var Car = function Car (mpg) {
-  this.mpg = mpg;
-  this.gallons = 0;
-};
-```
-
-##Set Method Values
-In _app.js_ set methods in the Constructor function with the values in _spec.js_.
-
-With variables _toEqual_ means _toReturn_.
-
-If a new Constructor object is declared in _spec.js_, look for a value passed in as an argument. This sets the value of properties in the Constructor function in _app.js_. In Constructor.prototype.method just return the property:
-
-```javascript
-// spec.js
-var robot = new Robot(17);
-
-expect(robot.battery()).toEqual(17);
-
-// app.js
-var Robot = function (startCharge) {
-  this.startCharge = startCharge;
+Robot.prototype.position = function() {
+  return this.robotPosition;
 };
 
 Robot.prototype.battery = function() {
@@ -93,39 +104,68 @@ Robot.prototype.battery = function() {
 };
 ```
 
-If _spec.js_ expects a method to return a value that's not passed in as an argument, set the value on a property in the Constructor. Make a new name for the variable to avoid confusion with the method name:
+A method that calls other methods may mutate variables, e.g., 
 
 ```javascript
-_spec.js_
-var robot = new Robot(17);
+// spec.js
+  it("can move up", function () {
+    var robot = new Robot(8);
 
-expect(robot.position()).toEqual([0,0]);
+    robot.moveUp();
+    expect(robot.position()).toEqual([0, 1]);
 
-_app.js_
+    robot.moveUp();
+    expect(robot.position()).toEqual([0, 2]);
+  });
 
-var Robot = function (startCharge) {
-  this.startCharge = startCharge;
-  this.robotPosition = [0,0];
-};
-
-Robot.prototype.position = function() {
-  return this.robotPosition;
+// app.js
+Robot.prototype.moveUp = function() {
+  this.robotPosition[1] = this.robotPosition[1] + 1;
+  this.robotHistory.push("up");
 };
 ```
 
-#Two Types of Methods (Jeff Deans's Talk)
+Mutator methods don't return anything. There's no _return_ at the end. Mutator methods have JavaScript doing things to variables.
 
-There are two types of methods: methods that return things and methods that mutate things.
+Put the return methods above the mutator methods.
 
-Methods that return things can be identified visually by chaining a dot (e.g., returns an object), or is part of an expression, e.g., an type of, delete, etc.
+What about this test:
 
-An assignment operator indicates a method that mutates things, e.,g., =. When it's not obvious that a method returns a value, it likely mutates something.
+```javascript
+// spec.js
+  it("can record their history", function () {
+    robot = new Robot(8);
 
-In between a method that mutates something and a method that returns something there's usually a state variable such as an object or an array of objects. The state variable usually starts with _this._.
+    expect(robot.history()).toEqual([]);
 
-A Constructor can have many state variables vs. one state variable with algorthms to derive the other state variables. Many state variables are less abstract are easier to write, but increase the likelihood of bugs. A single state variable is more abstract and harder to conceptualize and write, but reduces bugs.
+    robot.moveLeft();
+    expect(robot.history()).toEqual(["left"]);
+
+    robot.moveUp();
+    expect(robot.history()).toEqual(["left", "up"]);
+  });
+
+//app.js
+Robot.prototype.history = function() {
+  return this.robotHistory;
+};
+```
+
+This is a return method. ```expect(robot.history()).toEqual([]);``` is obviously a return method. ```robot.moveLeft();``` and ```robot.moveUp();``` are calling mutator methods we created in other tests, and don't require making a new mutator. Therefore this a return method.
+
+#5. Many State Variables vs. Single State Variable with Algorithms
+
+In between mutator methods and return methods there are state variables. State variables start with _this._.
+
+A Constructor can have many state variables, or you can make a single state variable with algorithms to derive the other state variables. Many state variables are less abstract are easier to write, but increase the likelihood of bugs. A single state variable is more abstract and harder to conceptualize and write, but reduces bugs.
+
+Start with many state variables, then refactor with a single state variable.
 
 Start _properties (state variables) with an underscore when the state variable should be accessed via its method. The underscore indicates that it shouldn't be changed directly by other methods.
+
+With many state variables the mutator methods need to update each variable separately. The return methods simply return the variables.
+
+A single state variable is an object with many properties. The mutator methods change the variables. The return methods access a property from the object.
 
 --
 * The Big Red F Restaurant Group owns Jax Fish House, Zolo Grill, Centro, West End, and other noisy establishments.
