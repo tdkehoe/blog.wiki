@@ -11,7 +11,7 @@ Check that Jasmine runs and you get a big red F*. If not, check the path, etc. I
 In the _app.js_ file, if the Constructor function has an argument, define the variable as
 
 ```javascript
-this.parameter = parameter;
+this.argument = argument;
 ```
 
 _this_ specifies the scope of a variable. Here _this_ sets the scope of the variable to the Constructor function.
@@ -20,8 +20,10 @@ Don't do this:
 
 ```javascript
 // don't do this
-Constructor.parameter = parameter;
+Constructor.argument = argument;
 ```
+
+That will set the variable to Constructor, which will be a problem if you use _new_ with a different object name.
 
 
 #3. Add More Properties and Methods
