@@ -41,7 +41,7 @@ var Car = function Car (mpg) {
   this.gallons = 0;
 ```
 
-_toEqual_ is semantic, just change _toEqual_ t0 _=_ and change _car_ to _this.
+_toEqual_ is semantic, just change _toEqual_ to _=_ and change _car_ to _this.
 
 
 ##Add Methods
