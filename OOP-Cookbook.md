@@ -26,12 +26,9 @@ Constructor.argument = argument;
 That will set the variable to Constructor, which will be a problem if you use _new_ with a different object name.
 
 
-#3. Add More Properties and Methods
+#3. Add More Properties
 
-Look in _spec.js_ for properties and methods. Look for lines that start with _expect_, then the name of the new Constructor object, then the name of the property or method. Then if there are parentheses it's a method.
-
-##Add Properties and Set Values
-If there's a property in _spec.js_ add it to the Constructor in _app.js_, similar to above.
+Look in _spec.js_ for properties. 
 
 ```javascript
 // spec.js
@@ -43,10 +40,41 @@ var Car = function Car (mpg) {
   this.gallons = 0;
 ```
 
+Add the property to the Constructor in _app.js_, similar to above.
+
 _toEqual_ is semantic, just change _toEqual_ to _=_ and change _car_ to _this.
 
 
-##Add Methods
+#4. Add Methods
+
+Look in _spec.js_ for methods. Look for two types of methods:
+
+```javascript
+directory.write("foo.txt", "w00t!");
+expect(directory.ls()).toEqual(["foo.txt"]);
+```
+
+The first is a _mutator_ method. The second is a _return_ method. 
+
+##Mutator Methods
+
+Mutator methods change state variables. Generally, mutator methods change values in objects and add objects to arrays. Mutator methods don't end in _return_. Mutator methods sometimes call other methods.
+
+Mutator methods go at the bottom of _app.js_. Add mutator methods to _app.js_in this form:
+
+```javascript
+Directory.prototype.mutator = function (arg1, arg2) {
+  // Change values in objects
+  // Add objects to arrays
+};
+```
+
+##Return Methods
+
+Return methods find a value in a state variable, and return it. Generally, return methods access values in objects in arrays. Return methods end in _return_. 
+
+##ECMA5 vs ECMA6 Methods in Constructors
+
 A method in _spec.js_ looks like this:
 
 ```javascript
@@ -79,81 +107,6 @@ Constructor.prototype.method = function() {
 Calling _prototype_ enables prototypal inheritance. Putting methods in a Constructor function with _this_ causes problems with inheritance.
 
 ECMA6 fixes this issue. In ECMA6 put methods in the Constructor.
-
-#4. Return Methods vs. Mutator Methods
-
-There are two types of methods: methods that return variables and methods that mutate variables.
-
-Methods that don't call other methods are methods that return variables. Just make add Constructor.prototype.method returning the methods in _spec.js_.
-
-```javascript
-// spec.js
-  it('starts off at position 0,0 and the battery power given', function () {
-    var robot = new Robot(17);
-
-    expect(robot.position()).toEqual([0,0]);
-
-    expect(robot.battery()).toEqual(17);
-  });
-
-// app.js
-Robot.prototype.position = function() {
-  return this.robotPosition;
-};
-
-Robot.prototype.battery = function() {
-  return this.startCharge;
-};
-```
-
-A method that calls other methods may mutate variables, e.g., 
-
-```javascript
-// spec.js
-  it("can move up", function () {
-    var robot = new Robot(8);
-
-    robot.moveUp();
-    expect(robot.position()).toEqual([0, 1]);
-
-    robot.moveUp();
-    expect(robot.position()).toEqual([0, 2]);
-  });
-
-// app.js
-Robot.prototype.moveUp = function() {
-  this.robotPosition[1] = this.robotPosition[1] + 1;
-  this.robotHistory.push("up");
-};
-```
-
-Mutator methods don't return anything. There's no _return_ at the end. Mutator methods have JavaScript doing things to variables.
-
-Put the return methods above the mutator methods.
-
-What about this test:
-
-```javascript
-// spec.js
-  it("can record their history", function () {
-    robot = new Robot(8);
-
-    expect(robot.history()).toEqual([]);
-
-    robot.moveLeft();
-    expect(robot.history()).toEqual(["left"]);
-
-    robot.moveUp();
-    expect(robot.history()).toEqual(["left", "up"]);
-  });
-
-//app.js
-Robot.prototype.history = function() {
-  return this.robotHistory;
-};
-```
-
-This is a return method. ```expect(robot.history()).toEqual([]);``` is obviously a return method. ```robot.moveLeft();``` and ```robot.moveUp();``` are calling mutator methods we created in other tests, and don't require making a new mutator. Therefore this a return method.
 
 #5. Many State Variables vs. Single State Variable with Algorithms
 
