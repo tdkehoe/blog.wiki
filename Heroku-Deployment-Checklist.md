@@ -37,6 +37,9 @@ Push to heroku master:
 git init // if you didn't clone from GitHub
 git add -A
 git commit -m "Initial commit"
+
+git remote add origin // your heroku git repository
+
 git push heroku master
 ```
 
