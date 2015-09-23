@@ -106,7 +106,7 @@ require('dotenv').load();
 var db = require('monk')(process.env.MONGOLAB_URI);
 ```
 
-go into the files from which the database is accessed, typically _app.js_ or the routes file. Don't put these lines into files that don't access the database (e.g., if you move routes from _app.js_ to routes files, remove the access URI lines from _app.js_. 
+go into the files from which the database is accessed, typically _app.js_ or the routes file. Don't put these lines into files that don't access the database (e.g., if you move routes from _app.js_ to routes files, remove the access URI lines from _app.js_). 
 
 Set your access URI in _.env_.
 
