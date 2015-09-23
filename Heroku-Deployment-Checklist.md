@@ -46,7 +46,7 @@ Now run
 ```heroku open```
 
 
-Heroku will tell the URL of your app. Open it and check it your app deployed. Copy and paste the URL in your _readme.md_ file so you don't lose it.
+Heroku will show the URL of your app. Open it and check it your app deployed. Copy and paste the URL in your _readme.md_ file so you don't lose it.
 
 
 ###Push Changes To Heroku
