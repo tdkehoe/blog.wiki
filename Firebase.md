@@ -7,7 +7,8 @@ In _index.html_:
 <script src="https://cdn.firebase.com/libs/angularfire/1.0.0/angularfire.min.js"></script>
 ```
 
-Latest version of Angular: [https://angularjs.org/](https://angularjs.org/).
+Latest version of Angular and angular-route: [https://angularjs.org/](https://angularjs.org/).
 
 Latest version of Firebase: [https://www.firebase.com/docs/web/changelog.html](https://www.firebase.com/docs/web/changelog.html).
 
+Latest version of angularfire: [https://github.com/firebase/angularfire/releases](https://github.com/firebase/angularfire/releases).
