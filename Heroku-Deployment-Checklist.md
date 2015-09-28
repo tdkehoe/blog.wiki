@@ -11,6 +11,8 @@ Make a file named _Procfile_ in the project root directory, with one line:
 web: node app.js
 ```
 
+Procfile may not be required?
+
 ###Configure package.json
 
 This step may crash your Express server and may not be necessary.
