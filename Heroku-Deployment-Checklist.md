@@ -85,11 +85,7 @@ If necessary set your environmental variables in Heroku.
 heroku config:set process.env.PORT 8080
 ```
 
-If you make a mistake use
 
-```
-heroku config: unset ...
-```
 
 To check an environmental variable:
 
