@@ -11,7 +11,7 @@ Make a file named _Procfile_ in the project root directory, with one line:
 web: node app.js
 ```
 
-Procfile may not be required?
+Procfile may not be required if you use process variables such as ```process.env.PORT```.
 
 ###Configure package.json
 
@@ -83,6 +83,12 @@ If necessary set your environmental variables in Heroku.
 
 ```
 heroku config:set process.env.PORT 8080
+```
+
+If you make a mistake use
+
+```
+heroku config: unset ...
 ```
 
 To check an environmental variable:
