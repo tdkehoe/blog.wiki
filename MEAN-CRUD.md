@@ -22,7 +22,7 @@ ls
 ```
 
 #GitHub, readme.md, npm init
-Set up a GitHub repository and get the URL. Follow the GitHub commands and make a readme.md file in the root directory. 
+Set up a GitHub repository and get the URL. Follow the GitHub commands and make a readme.md file in the project root directory. 
 
 ```unix
 echo "# Swords-App" >> README.md
