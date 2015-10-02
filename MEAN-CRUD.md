@@ -1,6 +1,6 @@
 # View Finished App
 
-This app is deployed at [http://development.capstone-project.divshot.io/examples/videochat/index.html[(http://development.capstone-project.divshot.io/examples/videochat/index.html)
+This app is deployed at [http://development.capstone-project.divshot.io/examples/videochat/index.html](http://development.capstone-project.divshot.io/examples/videochat/index.html)
 
 The finished code is at [https://github.com/tdkehoe/jobsly](https://github.com/tdkehoe/jobsly)
 
