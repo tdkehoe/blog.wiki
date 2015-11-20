@@ -51,3 +51,16 @@ SET PASSWORD = PASSWORD('pwd');
 
 You can change ```pwd``` to any password you want.
 
+#Exiting MySQL Command Line Interface
+
+To get out of entry mode:
+
+```
+    -> \c
+```
+
+To get out of MySQL:
+
+```
+mysql> exit
+```
