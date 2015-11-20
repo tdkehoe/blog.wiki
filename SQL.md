@@ -43,4 +43,11 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 mysql> 
 ```
 
+Next, MySQL will demand that you change the password before you can do anything:
+
+```
+SET PASSWORD = PASSWORD('pwd');
+```
+
+You can change ```pwd``` to any password you want.
 
