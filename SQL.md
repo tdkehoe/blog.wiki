@@ -73,4 +73,4 @@ Additionally, entry mode has two sub-modes: double-quote mode and single-quote m
 
 Then enter a double-quote ```"``` to return to the standard prompt ```->```
 
-If your prompt is ```'>``` to return to the standard prompt ```->```
+If your prompt is ```'>``` then enter a single-quote ```'``` to return to the standard prompt ```->```
