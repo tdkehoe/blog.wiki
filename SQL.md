@@ -12,11 +12,35 @@ After installing the software, look in your System Preferences for the MySQL Pre
 
 Click the MySQL Preference Pane to start the server.
 
-In the terminal set up the path. These commands should work:
+You may need to set up a path in the terminal. These commands should work:
 
 ```
 alias mysql=/usr/local/mysql/bin/mysql
 alias mysqladmin=/usr/local/mysql/bin/mysqladmin
+```
+
+To use MySQL from the terminal as root:
+
+```
+mysql -u root -p
+```
+
+You'll then be prompted for a password. The MySQL Installer should have given you a password. Copy and paste it (it won't be visible in the terminal). You should then see:
+
+```
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 75
+Server version: 5.7.9
+
+Copyright (c) 2000, 2015, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> 
 ```
 
 
