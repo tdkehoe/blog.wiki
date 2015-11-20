@@ -64,3 +64,13 @@ To get out of MySQL:
 ```
 mysql> exit
 ```
+
+Additionally, entry mode has two sub-modes: double-quote mode and single-quote mode. If your prompt is
+
+```
+    ">
+```
+
+Then enter a double-quote ```"``` to return to the standard prompt ```->```
+
+If your prompt is ```'>``` to return to the standard prompt ```->```
