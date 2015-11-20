@@ -51,6 +51,20 @@ SET PASSWORD = PASSWORD('pwd');
 
 You can change ```pwd``` to any password you want.
 
+#Starting MySQL Command Line Interface
+
+To enter as root:
+
+```
+mysql -u root -p
+```
+
+To enter as a user:
+
+```
+mysql -u username -p;
+```
+
 #Exiting MySQL Command Line Interface
 
 To get out of entry mode:
