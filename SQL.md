@@ -138,7 +138,7 @@ Exit or quit.
 exit;
 ```
 
-#Create a Table
+#Login As a User
 
 Login as a user:
 
@@ -158,3 +158,22 @@ Alternatively combine these two commands:
 mysql -u lrngsql -p humans
 ```
 
+#Create a Table
+
+Use Atom to write long commands. Save the file with ```.sql``` or select SQL from the file type menu.
+
+```
+CREATE TABLE person 
+ (person_id SMALLINT UNSIGNED,
+  fname VARCHAR(20),
+  lname VARCHAR(20),
+  gender CHAR(1),
+  birth_date DATE,
+  street VARCHAR(30),
+  city VARCHAR(20),
+  state VARCHAR(20),
+  country VARCHAR(20),
+  postal_code VARCHAR(20),
+  CONSTRAINT pk_person PRIMARY KEY (person_id)
+);
+```
