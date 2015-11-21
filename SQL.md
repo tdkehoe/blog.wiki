@@ -109,3 +109,52 @@ If your prompt is ```'>``` then enter a single-quote ```'``` to return to the st
 ```
 mysql> source /Users/TDK/playground/mysql/LearningSQLExample.sql
 ```
+
+#Create a Database
+
+Login as root:
+
+```
+mysql -u root -p
+```
+
+Enter password. ```pwd```
+
+Create a database:
+
+```
+create database humans;
+```
+
+Grant access to a user:
+
+```
+grant all privileges on humans.* to 'lrngsql'@'localhost' identified by 'xyz';
+```
+
+Exit or quit.
+
+```
+exit;
+```
+
+#Create a Table
+
+Login as a user:
+
+```
+mysql -u lrngsql -p
+```
+
+Then use a database:
+
+```
+use humans;
+```
+
+Alternatively combine these two commands:
+
+```
+mysql -u lrngsql -p humans
+```
+
