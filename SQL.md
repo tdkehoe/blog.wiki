@@ -19,6 +19,13 @@ alias mysql=/usr/local/mysql/bin/mysql
 alias mysqladmin=/usr/local/mysql/bin/mysqladmin
 ```
 
+Alternatively, open the file ```.zshrc``` in your home directory. In Atom use ```command-shift-period``` to see hidden files. Add these lines at the bottom:
+
+```
+# Added for MySQL
+export PATH="/usr/local/mysql/bin:$PATH"
+```
+
 To use MySQL from the terminal as root:
 
 ```
