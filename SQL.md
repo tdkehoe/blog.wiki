@@ -60,6 +60,8 @@ You can change ```pwd``` to any password you want.
 
 #Starting MySQL Command Line Interface
 
+Start the MySQL server from the Preference Pane.
+
 To enter as root:
 
 ```
