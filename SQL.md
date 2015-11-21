@@ -88,6 +88,12 @@ To get out of MySQL:
 mysql> exit
 ```
 
+or
+
+```
+mysql> quit
+```
+
 Additionally, entry mode has two sub-modes: double-quote mode and single-quote mode. If your prompt is
 
 ```
