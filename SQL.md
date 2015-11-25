@@ -72,6 +72,7 @@ To enter as a user:
 
 ```
 mysql -u username -p;
+mysql -u lrngsql -p; //xyz
 ```
 
 #Exiting MySQL Command Line Interface
