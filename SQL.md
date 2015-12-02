@@ -178,3 +178,10 @@ CREATE TABLE person
   CONSTRAINT pk_person PRIMARY KEY (person_id)
 );
 ```
+
+#Insert Data
+
+```
+INSERT INTO users (name)
+values ('jeff')
+```
