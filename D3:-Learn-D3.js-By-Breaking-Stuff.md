@@ -654,6 +654,10 @@ d3.json("food.json", function(error, dataset) {
 
 Note that we have nested D3 statements. The outer statement ```d3.json()``` loads the data and passes it to the inner statement ```d3.select("body")...```
 
+###Exercise: Display all the data from a JSON object
+
+
+
 ##Binding Functions as Data
 
 See _Data Visualization with D3.js Cookbook_, by Nick Qi Zhu, pages 51-54.
