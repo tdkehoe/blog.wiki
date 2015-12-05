@@ -654,8 +654,27 @@ d3.json("food.json", function(error, dataset) {
 
 Note that we have nested D3 statements. The outer statement ```d3.json()``` loads the data and passes it to the inner statement ```d3.select("body")...```
 
-###Exercise: Display all the data from a JSON object
+###Exercise: Display all the foods from the JSON object
 
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/foods.png)
+
+####Solution
+
+```javascript
+d3.json("food.json", function(error, dataset) {
+  if (error) {
+    console.log(error);
+  } else {
+    console.log(dataset);
+    d3.select("body").selectAll("p")
+    .data(dataset)
+    .enter().append("p")
+    .text(function(d) {
+      return d.Food;
+    });
+  }
+});
+```
 
 
 ##Binding Functions as Data
