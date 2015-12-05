@@ -597,57 +597,62 @@ d3.csv("food.csv", function(data) {
 Rename the file ```food.csv``` to ```notfood.csv```.
 
 
-###Exercise: Load a JSON file and display the contents in the browser console.
+##Binding JSON Objects, er, Arrays
+
+I thought that JSON objects were enclosed in curly brackets. D3 can only read JSON objects enclosed in square brackets. Here is an example of what D3 thinks is a JSON object:
 
 ```json
-{
-  "0": {
+[
+  {
     "Food": "Apples",
     "Deliciousness": 9
   },
-  "1": {
+  {
     "Food": "Green Beans",
     "Deliciousness": 5
   },
-  "2": {
+  {
     "Food": "Egg Salad Sandwich",
     "Deliciousness": 4
   },
-  "3": {
+  {
     "Food": "Cookies",
     "Deliciousness": 10
   },
-  "4": {
+  {
     "Food": "Vegemite",
     "Deliciousness": 0.2
   },
-  "5": {
+  {
     "Food": "Burrito",
     "Deliciousness": 7
   }
-}
+]
 ```
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/data_json.png)
+###Exercise: Display one element from a JSON object
 
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/apples.png)
 
 ####Solution:
 
-Put the data in a file called ```food.json```.
+Put the JSON object in a file called ```food.json```.
 
 ```javascript
-d3.json("food.json", function(error, data) {
+d3.json("food.json", function(error, dataset) {
   if (error) {
     console.log(error);
   } else {
-    console.log(data);
+    console.log(dataset);
+    d3.select("body")
+    .data(dataset)
+    .append("p")
+    .text(dataset[0].Food);
   }
 });
 ```
 
-###Exercise: Display JSON data
-
-
+Note that we have nested D3 statements. The outer statement ```d3.json()``` loads the data and passes it to the inner statement ```d3.select("body")...```
 
 ##Binding Functions as Data
 
