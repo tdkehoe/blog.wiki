@@ -149,6 +149,8 @@ d3.select("body")
 ...
 ```
 
+_data()_ only binds arrays of data.
+
 ##Displaying Data
 
 Instead of viewing data in the console, let's display the data on the webpage. We'll change ```.text("Hello, world.")``` to the dataset:
