@@ -723,27 +723,13 @@ d3.json("food.json", function(error, dataset) {
 
 #Consuming APIs
 
-APIs generally provide (provision?) JSON objects with curly brackets. D3 can only read JSON objects with square brackets. To fix this problem you have to make an array, then push your JSON object with curly brackets into the array.
+Some APIs return JSON objects with curly brackets, some with square brackets. D3 can only read JSON objects with square brackets.
+
+##APIs With Curly Brackets
+To load an API that returns a JSON object with curly brackets, push your JSON object into an array:
 
 ```javascript
-...
-var dataArray = [];
-    dataArray.push(dataset);
-    d3.select("body").selectAll("p")
-    .data(dataArray)
-...
-```
-
-###Exercise: Read one value from an API
-
-I accessed the Bonus.ly API but any API will do. In this case, "true" indicates that data was successfully downloaded.
-
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/API_true.png)
-
-####Solution
-
-```javascript
-d3.json("https://bonus.ly/api/v1/users?access_token=API_KEY", function(error, dataset) {
+d3.json("http://soda.demo.socrata.com/resource/earthquakes.json?$where=magnitude > 5.5", function(error, dataset) {
   if (error) {
     console.log(error);
   } else {
@@ -760,6 +746,16 @@ d3.json("https://bonus.ly/api/v1/users?access_token=API_KEY", function(error, da
   }
 });
 ```
+
+###Exercise: Make a bar chart of earthquake magnitudes
+
+Use this API:
+
+```
+http://soda.demo.socrata.com/resource/earthquakes.json?$where=magnitude > 5.5
+```
+
+to make this:
 
 
 
