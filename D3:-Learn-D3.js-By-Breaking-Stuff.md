@@ -515,7 +515,7 @@ The first parameter is the red value (0), the second parameter is the green valu
 
 #Other Data Formats
 
-D3 works with many file types and formats.
+_data()_ only accepts arrays. However, D3 has various methods to read other file types and formats and reformat them into arrays..
 
 ##CSV and TSV Files
 
