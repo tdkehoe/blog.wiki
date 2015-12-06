@@ -794,7 +794,7 @@ d3.json("http://soda.demo.socrata.com/resource/earthquakes.json?$where=magnitude
     .enter().append("div")
     .attr("class", "bar")
     .style("width", function(d) {
-      var barWidth = (d.magnitude -5) * 500; //Scale up by factor of 5
+      var barWidth = (d.magnitude -5) * 500;
       return barWidth + "px";
     })
     .text(function(d) {
