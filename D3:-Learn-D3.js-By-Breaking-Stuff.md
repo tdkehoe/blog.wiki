@@ -238,6 +238,8 @@ d3.selectAll("p")
 
 That didn't work because there are no paragraphs to select. Nothing is displayed. We need to use a new statement: ```.enter()```. This statement compares the number of selected DOM elements to the number of data elements. If there aren't sufficient DOM elements it passes this information down to ```append()``` to make new paragraphs and place them in the DOM.
 
+A third statement goes with _enter()_ and _append()_. _exit() again compared the number of selected DOM elements to the number of data elements, and removes any DOM elements that aren't bound to data elements. This is useful if data is changing. Our data isn't changing so we don't need _exit()_.
+
 Because _enter()_ and _append()_ go together let's put them on the same line.
 
 ```javascript
