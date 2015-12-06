@@ -721,6 +721,46 @@ d3.json("food.json", function(error, dataset) {
 });
 ```
 
+#Consuming APIs
+
+APIs generally provide (provision?) JSON objects with curly brackets. D3 can only read JSON objects with square brackets. To fix this problem you have to make an array, then push your JSON object with curly brackets into the array.
+
+```javascript
+...
+var dataArray = [];
+    dataArray.push(dataset);
+    d3.select("body").selectAll("p")
+    .data(dataArray)
+...
+```
+
+###Exercise: Read one value from an API
+
+I accessed the Bonus.ly API but any API will do. In this case, "true" indicates that data was successfully downloaded.
+
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/API_true.png)
+
+####Solution
+
+```javascript
+d3.json("https://bonus.ly/api/v1/users?access_token=API_KEY", function(error, dataset) {
+  if (error) {
+    console.log(error);
+  } else {
+    console.log(dataset);
+    var dataArray = [];
+    dataArray.push(dataset);
+    console.log(dataArray);
+    d3.select("body").selectAll("p")
+    .data(dataArray)
+    .enter().append("p")
+    .text(function(d) {
+      return (d.success);
+    });
+  }
+});
+```
+
 
 
 ##Binding Functions as Data
