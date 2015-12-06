@@ -675,7 +675,7 @@ d3.json("food.json", function(error, dataset) {
 });
 ```
 
-Note that we have nested D3 statements. The outer statement ```d3.json()``` loads the data and passes it to the inner statement ```d3.select("body")...```
+Note that we have two D3 statements. The first statement ```d3.json()``` loads the data. When the data is loaded the callback function executes. The second D3 statement is in the callback function. We don't want D3 to make a chart before the data loads.
 
 ###Exercise: Display all the foods from the JSON file
 
