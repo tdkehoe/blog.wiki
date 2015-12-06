@@ -517,7 +517,7 @@ The first parameter is the red value (0), the second parameter is the green valu
 
 _data()_ only accepts arrays. However, D3 has various methods to read other file types and formats and reformat them into arrays..
 
-##CSV and TSV Files
+##CSV, TSV, and DSV Files
 
 Here is a sample CSV file, saved as ```food.csv```:
 
@@ -541,13 +541,15 @@ d3.csv("food.csv", function(data) {
 });
 ```
 
-```.csv``` takes two arguments: the filename (with its path), and a callback function. The callback function exceutes after the data loads. The callback function's parameter is the data that was loaded.
+```csv()``` takes two arguments: the filename (with its path), and a callback function. The callback function exceutes after the data loads. The callback function's parameter is the data that was loaded.
 
 The csv file is converted into an array of objects. Only six objects were created, despite the file having seven lines. The first line becomes the keys of the objects. There are two elements in the first line ("Food," "Deliciousness") so each object has two key-value pairs (_properties_). The following six lines then provide the values for the properties.
 
-```.csv``` stores all keys and values as strings.
+```csv()``` stores all keys and values as strings.
 
-For tab-separated values use ```d3.tsv()```.
+For tab-separated values use ```tsv()```.
+
+```dsv()``` allows you to specify the delimiter. For example, you could specify semi-colons delimiting data.
 
 ##Error Handling
 
