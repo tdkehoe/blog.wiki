@@ -1,10 +1,29 @@
 #The Basics: Make a Bar Chart
 
 
-
 ##Installing D3.js
 
 Go to ```https://d3js.org``` and either download the library or use the script link.
+
+Your HTML page must include
+
+```html
+<meta charset="utf-8">
+```
+
+or
+
+```html
+<script charset="utf-8" type="text/javascript" src="d3.js"></script>
+```
+
+or
+
+```html
+<script type="text/javascript" src="d3.min.js"></script>
+```
+
+The minified D3 library doesn't need the UTF-8 character set.
 
 ##Chaining
 
