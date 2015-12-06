@@ -128,7 +128,7 @@ http-server -c-1 -o
 
 A browser window should open showing this:
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/hello_world.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/hello_world.png)
 
 
 ##Data
@@ -147,7 +147,7 @@ Load this array and view it in the browser console. To use the console, in the C
 var dataset = [ 5, 10, 15, 20, 25 ];
 ```
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/data_array.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/data_array.png)
 
 Solution:
 
@@ -184,7 +184,7 @@ d3.select("body")
 .text(dataset);
 ```
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/text(dataset).png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/text(dataset).png)
 
 
 ###Exercise: Breaking Stuff
@@ -217,7 +217,7 @@ d3.select("body")
 });
 ```
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/just_5.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/just_5.png)
 
 Hmm, that only displayed the first data element. We tried to bind five date elements to one DOM element. Each data element needs to have a corresponding DOM element. One DOM element can only display one data element.
 
@@ -234,7 +234,7 @@ d3.selectAll("p")
 });
 ```
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/display_nothing.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/display_nothing.png)
 
 That didn't work because there are no paragraphs to select. Nothing is displayed. We need to use a new statement: ```.enter()```. This statement compares the number of selected DOM elements to the number of data elements. If there aren't sufficient DOM elements it passes this information down to ```append()``` to make new paragraphs and place them in the DOM.
 
@@ -253,7 +253,7 @@ d3.selectAll("p")
 });
 ```
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/enter.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/enter.png)
 
 
 That worked, sort of. When you inspect the elements in Chrome Dev Tools, you see that the ```<p>``` elements were added after the ```</body>```. Chrome can handle this mistake but it's bad HTML. Let's select both the body and the paragraphs:
@@ -270,11 +270,11 @@ d3.select("body").selectAll("p")
 });
 ```
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/select_body.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/select_body.png)
 
 Why did we have to _select()_ the body and _selectAll()_ the paragraphs (which don't exist yet)? Let's try using ```select("body")``` and ```enter()```:
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/select_body_enter.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/select_body_enter.png)
 
 That's strange! We bound the data to the body, then _enter()_ compared the number of selected DOM elements (one) to the number of data elements (five), and decided that four more DOM elements needed to be created. We stated ```append("p")``` to create four new paragraphs. The four new paragraphs were appended after the body. We had five DOM elements (the body and four paragraphs) but my guess is that the problem was the elements were different types. It looks like D3 can either bind the 5 to the body or bind the following four data elements to the four paragraphs, but not both.
 
@@ -284,7 +284,7 @@ When we use both ```select("body")``` and ```selectAll("p")``` we're first selec
 
 Make this:
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/i_can_count_up_to_25.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/i_can_count_up_to_25.png)
 
 ####Solution:
 
@@ -303,7 +303,7 @@ d3.select("body").selectAll("p")
 
 Let's add ```.style("color", "red")``` to the chain to make the data red:
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/red.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/red.png)
 
 ```javascript
 var dataset = [ 5, 10, 15, 20, 25 ];
@@ -321,7 +321,7 @@ d3.select("body").selectAll("p")
 
 Make this:
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/alternate_black_and_red.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/alternate_black_and_red.png)
 
 ####Solution:
 
@@ -358,7 +358,7 @@ div.bar {
 
 If you were to put a ```<div class="bar"></div>``` in your HTML file you'd see this (you don't have to do this):
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/rectangle.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/rectangle.png)
 
 Let's hook up this CSS style to our D3 chain using ```.attr("class", "bar")``. Also change ```"p"``` to ```"div"``` on lines three and six:
 
@@ -371,7 +371,7 @@ d3.select("body").selectAll("div")
 .attr("class", "bar");
 ```
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/teal_box.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/teal_box.png)
 
 The five data elements produced five rectangles, next to each other.
 
@@ -385,13 +385,13 @@ Let's override the 75px height in the CSS file with this function:
 
 You should see:
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/small_stairs.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/small_stairs.png)
 
 ###Exercise: Make Columns Taller
 
 Make the columns taller, and add a few pixels between the columns:
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/siggraph.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/siggraph.png)
 
 ####Solution:
 
@@ -424,7 +424,7 @@ div.bar {
 
 Make this:
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/bar_chart.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/bar_chart.png)
 
 ####Solution:
 
@@ -474,13 +474,13 @@ d3.select("body").selectAll("div")
 });
 ```
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/bar_chart_labels.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/bar_chart_labels.png)
 
 ###Exercise: White labels, on right
 
 Change ```style.css``` to make the labels white, on the right, with a little padding:
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/labels_white.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/labels_white.png)
 
 ####Solution:
 
@@ -509,7 +509,7 @@ You can override the teal background color with a data-driven color by adding
 
 The first parameter is the red value (0), the second parameter is the green value (0), and the third parameter is the blue value, which is the value of the data times ten.
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/rgb_data_driven.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/rgb_data_driven.png)
 
 
 
@@ -590,7 +590,7 @@ Vegemite,0.2
 Burrito,7
 ```
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/data_csv.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/data_csv.png)
 
 ####Solution:
 
@@ -613,7 +613,7 @@ d3.csv("food.csv", function(data) {
 
 ###Exercise: Load a CSV file and get an error message:
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/error_csv.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/error_csv.png)
 
 ####Solution:
 
@@ -655,7 +655,7 @@ I thought that JSON objects were enclosed in curly brackets. D3 can only read JS
 
 ###Exercise: Display one element from a JSON object
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/apples.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/apples.png)
 
 ####Solution:
 
@@ -679,7 +679,7 @@ Note that we have two D3 statements. The first statement ```d3.json()``` loads t
 
 ###Exercise: Display all the foods from the JSON file
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/foods.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/foods.png)
 
 ####Solution
 
@@ -701,7 +701,7 @@ d3.json("food.json", function(error, dataset) {
 
 ###Exercise: Display all data from a JSON file
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/apples9.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/apples9.png)
 
 ####Solution
 
@@ -738,7 +738,7 @@ var dataArray = [];
 
 I accessed the Bonus.ly API but any API will do. In this case, "true" indicates that data was successfully downloaded.
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/API_true.png)
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/API_true.png)
 
 ####Solution
 
