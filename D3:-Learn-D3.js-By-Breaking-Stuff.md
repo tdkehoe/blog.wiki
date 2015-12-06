@@ -770,3 +770,5 @@ _Data Visualization with D3.js Cookbook_, by Nick Qi Zhu, pages 23-38.
 ##Tree
 
 ##Enclosure Diagram
+
+#Filtering Data With _filter()_
