@@ -759,6 +759,33 @@ to make this:
 
 
 
+####Solution
+
+Start by loading the API and binding _magnitude_ to the DOM:
+
+```javascript
+d3.json("http://soda.demo.socrata.com/resource/earthquakes.json?$where=magnitude > 5.5", function(error, dataset) {
+  if (error) {
+    console.log(error);
+  } else {
+    console.log(dataset);
+    d3.select("body").selectAll("p")
+    .data(dataset)
+    .enter().append("p")
+    .text(function(d) {
+      return (d.magnitude);
+    });
+  }
+});
+```
+
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/earthquake_magnitude_numbers.png)
+
+
+
+
+
+
 ##Binding Functions as Data
 
 See _Data Visualization with D3.js Cookbook_, by Nick Qi Zhu, pages 51-54.
