@@ -927,12 +927,44 @@ d3.select("body")
 .style("stroke-width", "2");
 ```
 
+###Exercise: Bar chart with mean
 
+Make this bar chart. The red lines indicate the mean. (The average of 5 + 10 + 15 + 20 + 25 = 15.)
 
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/bar_graph_with_mean.png)
 
+####Solution
 
+```javascript
+var dataset = [ 5, 10, 15, 20, 25 ];
 
+var scaleX = d3.scale.linear()
+    .domain([0, d3.max(dataset)])
+    .range([0, 420]);
 
+console.log(scaleX);
+
+d3.select("body").selectAll("div")
+.data(dataset)
+.enter().append("div")
+.attr("class", "bar")
+.style("width", function(d) {
+  var barWidth = scaleX(d);
+  return barWidth + "px";
+})
+.append("div")
+.style("position", "absolute")
+.append("svg")
+.attr("width", 420)
+.attr("height", 20)
+.append("line")
+.attr("x1", scaleX(d3.mean(dataset)))
+.attr("y1", 0)
+.attr("x2", scaleX(d3.mean(dataset)))
+.attr("y2", 20)
+.style("stroke", "red")
+.style("stroke-width", "3");
+```
 
 ##Advanced Selection
 
