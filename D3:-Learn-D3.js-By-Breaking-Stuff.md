@@ -895,9 +895,44 @@ See _Data Visualization with D3.js Cookbook_, by Nick Qi Zhu, pages 51-54.
 
 ##SVG
 
-Scalable Vector Graphics (SVG) is a vector image format with support for interactivity and animation. SVG graphics have more capabilities than the HTML/CSS graphics we used for the bar charts. Learn more at
+Scalable Vector Graphics (SVG) is a vector image format with support for interactivity and animation. SVG graphics have more capabilities than the HTML/CSS graphics we used for the bar charts.
 
-_Interactive Date Visualization for the Web_, by Scott Murray, pages 49-58 and 89-92.
+In your _index.html_ file, add this line:
+
+```html
+<svg width="50" height="50">
+  <circle cx="25" cy="25" r="22" fill="blue" stroke="gray" stroke-width="2"/>
+</svg>
+```
+
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/blue_circle.png)
+
+The element ```<svg width="50" height="50"></svg>``` creates a canvas for the SVG image. If you'll inspect the elements you'll see this highlighted. SVG images are placed in this canvas, relative to the upper left corner of the canvas.
+
+The element ```<circle cx="25" cy="25" r="22" fill="blue" stroke="gray" stroke-width="2"/>``` creates a circle whose center is 25 pixels right and 25 pixels down from the upper left corner of the canvas, and a radius of 22 pixels. The fill color is blue. The stroke color is gray and 2 pixels wide.
+
+Now we'll move this circle to the D3 file:
+
+```javascript
+d3.select("body")
+.append("svg")
+.attr("width", 50)
+.attr("height", 50)
+.append("circle")
+.attr("cx", 25)
+.attr("cy", 25)
+.attr("r", 22)
+.style("fill", "blue")
+.style("stroke", "gray")
+.style("stroke-width", "2");
+```
+
+
+
+
+
+
+
 
 ##Advanced Selection
 
