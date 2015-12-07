@@ -589,7 +589,15 @@ Note that _scaleX_ isn't a number so we can't write ```d * scaleX```. The consol
 
 #Other Data Formats
 
-_data()_ only accepts arrays. However, D3 has various methods to read other file types and formats and reformat them into arrays..
+_data()_ only accepts arrays. However, D3 has various methods to read other file types and formats and reformat them into arrays.
+
+If you set the range of the scale, the range must be calculated in the callback function, after the data loads:
+
+```javascript
+d3.json("data.json", type, function(error, data) {
+  x.domain([0, d3.max(data, function(d) { return d.value; })]);
+...
+```
 
 ##CSV, TSV, and DSV Files
 
