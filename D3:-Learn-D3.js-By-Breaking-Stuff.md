@@ -518,16 +518,28 @@ The first parameter is the red value (0), the second parameter is the green valu
 
 The line ```var barWidth = d * 5;``` uses 5 as a _magic number_ to make the bar widths look right in the container (e.g., the browser window). It'd be better to calculate this number instead of hard-coding it. This is a _scale_. The two values of a scale are the _domain_ and the _range_. _Domain_ is our data's largest value. _Range_ is the width of the container. Let's assume for now that the range is known and fixed, i.e., we're not doing responsive design for devices ranging from 4" phones to 27" monitors. 
 
-Let's make our container (and range) 420 pixels wide. The largest number in the dataset is 25, i.e., the domain.
+Let's make our container (and range) 420 pixels wide: ```.range([0, 420])```.
 
+The domain is calculated from the data: ```.domain([0, d3.max(data)])```.
 
+We'll make a variable ```scaleX``` for the horizontal scale:
 
+```javascript
+var scaleX = d3.scale.linear()
+    .domain([0, d3.max(data)])
+    .range([0, 420]);
+```
 
+Putting it together:
 
-
-
-
-
+```javascript
+d3.select(".chart")
+  .selectAll("div")
+    .data(data)
+  .enter().append("div")
+    .style("width", function(d) { return x(d) + "px"; })
+    .text(function(d) { return d; });
+```
 
 #Other Data Formats
 
