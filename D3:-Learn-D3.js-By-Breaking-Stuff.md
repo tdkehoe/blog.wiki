@@ -43,7 +43,24 @@ d3.select("body")
 .text("Hello, world.");
 ```
 
-Each statement in the chain takes an input and produces an output. The input is the statement's argument. The output is passed to the next statement in the chain.
+This saves writing this:
+
+```javascript
+d3.select("body").style("color", "black");
+d3.select("body").style("background-color", "white");
+...
+```
+
+Instead you can write:
+
+```javascript
+d3.select("body")
+.style("color", "black")
+.style("background-color", "white")
+...
+
+
+More importantly, each statement in the chain takes an input and produces an output. The input is the statement's argument. The output is passed to the next statement in the chain. This is straightforward if the same value is passed on. But some statements pass on an output different from the input, in which case you may want to break the chain and save the output as a variable.
 
 Start D3 chains with ```d3```:
 
