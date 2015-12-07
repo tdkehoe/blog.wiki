@@ -952,8 +952,6 @@ d3.select("body").selectAll("div")
   var barWidth = scaleX(d);
   return barWidth + "px";
 })
-.append("div")
-.style("position", "absolute")
 .append("svg")
 .attr("width", 420)
 .attr("height", 20)
@@ -965,6 +963,9 @@ d3.select("body").selectAll("div")
 .style("stroke", "red")
 .style("stroke-width", "3");
 ```
+
+We append the SVG element to each div. We could hardcode ```.attr("x1", 15``` but instead we can let D3 calculate the mean with ```d3.mean(dataset)```, then scale it with ```scaleX(d3.mean(dataset))```.
+
 
 ##Advanced Selection
 
