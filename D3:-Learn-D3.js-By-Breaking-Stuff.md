@@ -187,7 +187,7 @@ d3.select("body")
 ![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/text(dataset).png)
 
 
-###Exercise: Breaking Stuff
+###Exercise: Breaking Stuff with _select()_ and _selectAll()
 
 Try binding the data before selecting a DOM element:
 
@@ -279,6 +279,17 @@ Why did we have to _select()_ the body and _selectAll()_ the paragraphs (which d
 That's strange! We bound the data to the body, then _enter()_ compared the number of selected DOM elements (one) to the number of data elements (five), and decided that four more DOM elements needed to be created. We stated ```append("p")``` to create four new paragraphs. The four new paragraphs were appended after the body. We had five DOM elements (the body and four paragraphs) but my guess is that the problem was the elements were different types. It looks like D3 can either bind the 5 to the body or bind the following four data elements to the four paragraphs, but not both.
 
 When we use both ```select("body")``` and ```selectAll("p")``` we're first selecting the body as where we want our stuff. Then we're selecting paragraph as the type of element we want to bind the data to. We bind the data, then _enter()_ checks how many paragraphs need to be made, then _append()_ creates the necessary DOM elements. Finally the _text()_ function displays the data.
+
+Note that in JavaScript you generally work with one DOM element at a time:
+
+```javascript
+var div = document.createElement("div");
+div.innerHTML = "Hello, world!";
+document.body.appendChild(div);
+```
+
+In D3 (and jQuery) you generally work with groups of DOM elements, bound to sets (arrays) of data. If you find yourself trying to select a single DOM element and a single data element, you're probably doing something wrong. In other words, D3 is sort of like a _forEach_ loop that iterates through arrays.
+
 
 ###Exercise: I can count up to 25
 
