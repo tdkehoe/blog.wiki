@@ -533,13 +533,31 @@ var scaleX = d3.scale.linear()
 Putting it together:
 
 ```javascript
-d3.select(".chart")
-  .selectAll("div")
-    .data(data)
-  .enter().append("div")
-    .style("width", function(d) { return x(d) + "px"; })
-    .text(function(d) { return d; });
+var dataset = [ 5, 10, 15, 20, 25 ];
+
+var scaleX = d3.scale.linear()
+    .domain([0, d3.max(dataset)])
+    .range([0, 420]);
+
+console.log(scaleX);
+
+d3.select("body").selectAll("div")
+.data(dataset)
+.enter().append("div")
+.attr("class", "bar")
+.style("width", function(d) {
+  var barWidth = scaleX(d);
+  return barWidth + "px";
+})
+.text(function(d) {
+  return d;
+});
 ```
+
+Note that _scaleX_ isn't a number so we can't write ```d * scaleX```. The console log shows that it's a function so we write ```scaleX(d)```.
+
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/scale420.png)
+
 
 #Other Data Formats
 
