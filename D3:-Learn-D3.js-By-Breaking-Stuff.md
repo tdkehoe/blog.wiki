@@ -1293,6 +1293,58 @@ Success!
 
 The lesson is to CSS position the SVG _canvas_, not the SVG _element_. The element is positioned in the canvas, and the canvas is positioned with CSS.
 
+Let's remove the repeated code:
+
+```javascript
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.style("position", "absolute")
+
+.append("rect")
+.attr("x", 0)
+.attr("y", 0)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "purple")
+
+.append("rect")
+.attr("x", 20)
+.attr("y", 5)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "blue")
+
+.append("rect")
+.attr("x", 40)
+.attr("y", 10)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "green")
+
+.append("rect")
+.attr("x", 60)
+.attr("y", 15)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "yellow")
+
+.append("rect")
+.attr("x", 80)
+.attr("y", 20)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "red");
+```
+
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/svg_child_elements.png
+
+Whoops, that broke it. The lesson is that each SVG element must have its own canvas. You can't append multiple SVG elements to a single SVG canvas.
+
+
+
+
 ##Advanced Selection
 
 In addition to _select()_ and _selectAll()_, you may want to do advanced data selection:
