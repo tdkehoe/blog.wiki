@@ -1223,11 +1223,7 @@ d3.select("body")
 .style("position", "absolute");
 ```
 
-No difference. 
-
-!
-
-Inspecting the elements, note that _position: absolute_ is in the rectangles, not in the SVGs. Let's try something:
+No difference. Inspecting the elements, note that _position: absolute_ is in the rectangles, not in the SVGs. Let's try something:
 
 ```javascript
 d3.select("body")
@@ -1293,7 +1289,7 @@ d3.select("body")
 
 Success!
 
-!
+!screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/absolute_svgs.png
 
 ##Advanced Selection
 
