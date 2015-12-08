@@ -897,6 +897,8 @@ See _Data Visualization with D3.js Cookbook_, by Nick Qi Zhu, pages 51-54.
 
 Scalable Vector Graphics (SVG) is a vector image format with support for interactivity and animation. SVG graphics have more capabilities than the HTML/CSS graphics we used for the bar charts.
 
+The official documentation for SVG is at (https://developer.mozilla.org/en-US/docs/Web/SVG)[https://developer.mozilla.org/en-US/docs/Web/SVG]. A tutorial is at (https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial)[https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial].
+
 In your _index.html_ file, add this line:
 
 ```html
@@ -965,6 +967,328 @@ d3.select("body").selectAll("div")
 ```
 
 We append the SVG element to each div. We could hardcode ```.attr("x1", 15``` but instead we can let D3 calculate the mean with ```d3.mean(dataset)```, then scale it with ```scaleX(d3.mean(dataset))```.
+
+##Layering SVGs
+
+SVGs can be layered:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Layered Squares</title>
+</head>
+<body>
+
+  <svg width="500" height="50">
+    <rect x="0" y="0" width="30" height="30" fill="purple"/>
+    <rect x="20" y="5" width="30" height="30" fill="blue"/>
+    <rect x="40" y="10" width="30" height="30" fill="green"/>
+    <rect x="60" y="15" width="30" height="30" fill="yellow"/>
+    <rect x="80" y="20" width="30" height="30" fill="red"/>
+  </svg>
+
+</body>
+</html>
+```
+
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/layered_squares.png)
+
+Doing the same thing in D3 appears to be impossible.
+
+```javascript
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 0)
+.attr("y", 0)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "purple");
+
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 20)
+.attr("y", 5)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "blue");
+
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 40)
+.attr("y", 10)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "green");
+
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 60)
+.attr("y", 15)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "yellow");
+
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 80)
+.attr("y", 20)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "red");
+```
+
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/svg_squares.png)
+
+Let's try this another way:
+
+```javascript
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+
+.append("rect")
+.attr("x", 0)
+.attr("y", 0)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "purple")
+
+.append("rect")
+.attr("x", 20)
+.attr("y", 5)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "blue")
+
+.append("rect")
+.attr("x", 40)
+.attr("y", 10)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "green")
+
+.append("rect")
+.attr("x", 60)
+.attr("y", 15)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "yellow")
+
+.append("rect")
+.attr("x", 80)
+.attr("y", 20)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "red");
+```
+
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/purple_square.png)
+
+That's worse! Let's try something else:
+
+```javascript
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 0)
+.attr("y", 0)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "purple")
+
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 20)
+.attr("y", 5)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "blue")
+
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 40)
+.attr("y", 10)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "green")
+
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 60)
+.attr("y", 15)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "yellow")
+
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 80)
+.attr("y", 20)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "red");
+```
+
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/another_purple_square.png)
+
+That's no different. Let's trying CSS _position: absolute_:
+
+```javascript
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 0)
+.attr("y", 0)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "purple")
+.style("position", "absolute");
+
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 20)
+.attr("y", 5)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "blue")
+.style("position", "absolute");
+
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 40)
+.attr("y", 10)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "green")
+.style("position", "absolute");
+
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 60)
+.attr("y", 15)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "yellow")
+.style("position", "absolute");
+
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.append("rect")
+.attr("x", 80)
+.attr("y", 20)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "red")
+.style("position", "absolute");
+```
+
+No difference. Inspecting the elements, note that _position: absolute_ is in the rectangles, not in the SVGs. Let's try something:
+
+```javascript
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.style("position", "absolute")
+.append("rect")
+.attr("x", 0)
+.attr("y", 0)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "purple");
+
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.style("position", "absolute")
+.append("rect")
+.attr("x", 20)
+.attr("y", 5)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "blue");
+
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.style("position", "absolute")
+.append("rect")
+.attr("x", 40)
+.attr("y", 10)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "green");
+
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.style("position", "absolute")
+.append("rect")
+.attr("x", 60)
+.attr("y", 15)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "yellow");
+
+d3.select("body")
+.append("svg")
+.attr("width", 500)
+.attr("height", 50)
+.style("position", "absolute")
+.append("rect")
+.attr("x", 80)
+.attr("y", 20)
+.attr("width", 30)
+.attr("height", 30)
+.attr("fill", "red");
+```
+
+Success!
+
 
 
 ##Advanced Selection
