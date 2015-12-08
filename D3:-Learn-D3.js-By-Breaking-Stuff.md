@@ -1289,7 +1289,9 @@ d3.select("body")
 
 Success!
 
-!screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/absolute_svgs.png
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/absolute_svgs.png
+
+The lesson is to CSS position the SVG _canvas_, not the SVG _element_. The element is positioned in the canvas, and the canvas is positioned with CSS.
 
 ##Advanced Selection
 
