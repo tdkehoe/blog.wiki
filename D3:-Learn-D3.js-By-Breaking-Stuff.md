@@ -995,7 +995,7 @@ SVGs can be layered:
 
 ![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/layered_squares.png)
 
-Doing the same thing in D3 appears to be impossible.
+Let's try to do the same thing in D3.
 
 ```javascript
 d3.select("body")
