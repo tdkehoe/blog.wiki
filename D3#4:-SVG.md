@@ -448,3 +448,43 @@ d3.select("body")
 Whoops, that broke it. The lesson is that each SVG element must have its own canvas. You can't append multiple SVG elements to a single SVG canvas.
 
 Let's try reducing the repeated code by putting the values into a JSON object.
+
+```javascript
+[
+  {
+    "x": 0,
+    "y": 0,
+    "width": 30,
+    "height": 30,
+    "fill": "purple"
+  },
+  {
+    "x": 20,
+    "y": 5,
+    "width": 30,
+    "height": 30,
+    "fill": "blue"
+  },
+  {
+    "x": 40,
+    "y": 10,
+    "width": 30,
+    "height": 30,
+    "fill": "green"
+  },
+  {
+    "x": 60,
+    "y": 15,
+    "width": 30,
+    "height": 30,
+    "fill": "yellow"
+  },
+  {
+    "x": 80,
+    "y": 20,
+    "width": 30,
+    "height": 30,
+    "fill": "red"
+  }
+]
+```
