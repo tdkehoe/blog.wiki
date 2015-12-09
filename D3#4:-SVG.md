@@ -512,3 +512,4 @@ div.bar {
 }
 ```
 
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/rgb_data_driven.png)
