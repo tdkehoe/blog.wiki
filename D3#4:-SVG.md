@@ -472,3 +472,43 @@ makeSquare(500, 50, "absolute", 40, 10, 30, 30, "green");
 makeSquare(500, 50, "absolute", 60, 15, 30, 30, "yellow");
 makeSquare(500, 50, "absolute", 80, 20, 30, 30, "red");
 ```
+
+##Mixing HTML and SVG
+
+Let's return to our bar chart.
+
+app.js:
+
+```javascript
+var dataset = [ 5, 10, 15, 20, 25 ];
+
+d3.select("body").selectAll("div")
+.data(dataset)
+.enter().append("div")
+.attr("class", "bar")
+.style("width", function(d) {
+  var barWidth = d * 5; //Scale up by factor of 5
+  return barWidth + "px";
+})
+.style("background-color", function(d) {
+  return "rgb(0, 0, " + (d * 10) + ")";
+})
+.text(function(d) {
+  return d;
+});
+```
+
+style.css:
+```javascript
+div.bar {
+  display: block;
+  height: 20px;
+  background-color: teal;
+  margin-bottom: 2px;
+  color: white;
+  text-align: right;
+  padding-right: 3px;
+  box-sizing: border-box;
+}
+```
+
