@@ -488,3 +488,79 @@ Let's try reducing the repeated code by putting the values into a JSON object.
   }
 ]
 ```
+
+Now write JavaScript to access the data and make the squares:
+
+```javascript
+d3.json("squares.json", function(error, dataset) {
+  if (error) {
+    console.log(error);
+  } else {
+    console.log(dataset[0].x);
+    d3.select("body")
+    .data(dataset)
+    .append("svg")
+    .attr("width", 500)
+    .attr("height", 50)
+    .style("position", "absolute")
+    .append("rect")
+    .attr("x", dataset[0].x)
+    .attr("y", dataset[0].y)
+    .attr("width", dataset[0].width)
+    .attr("height", dataset[0].height)
+    .attr("fill", dataset[0].fill);
+
+    d3.select("body")
+    .data(dataset)
+    .append("svg")
+    .attr("width", 500)
+    .attr("height", 50)
+    .style("position", "absolute")
+    .append("rect")
+    .attr("x", dataset[1].x)
+    .attr("y", dataset[1].y)
+    .attr("width", dataset[1].width)
+    .attr("height", dataset[1].height)
+    .attr("fill", dataset[1].fill);
+
+    d3.select("body")
+    .data(dataset)
+    .append("svg")
+    .attr("width", 500)
+    .attr("height", 50)
+    .style("position", "absolute")
+    .append("rect")
+    .attr("x", dataset[2].x)
+    .attr("y", dataset[2].y)
+    .attr("width", dataset[2].width)
+    .attr("height", dataset[2].height)
+    .attr("fill", dataset[2].fill);
+
+    d3.select("body")
+    .data(dataset)
+    .append("svg")
+    .attr("width", 500)
+    .attr("height", 50)
+    .style("position", "absolute")
+    .append("rect")
+    .attr("x", dataset[3].x)
+    .attr("y", dataset[3].y)
+    .attr("width", dataset[3].width)
+    .attr("height", dataset[3].height)
+    .attr("fill", dataset[3].fill);
+
+    d3.select("body")
+    .data(dataset)
+    .append("svg")
+    .attr("width", 500)
+    .attr("height", 50)
+    .style("position", "absolute")
+    .append("rect")
+    .attr("x", dataset[4].x)
+    .attr("y", dataset[4].y)
+    .attr("width", dataset[4].width)
+    .attr("height", dataset[4].height)
+    .attr("fill", dataset[4].fill);
+  }
+});
+```
