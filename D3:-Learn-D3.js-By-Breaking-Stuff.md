@@ -1289,7 +1289,7 @@ d3.select("body")
 
 Success!
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/absolute_svgs.png
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/absolute_svgs.png)
 
 The lesson is to CSS position the SVG _canvas_, not the SVG _element_. The element is positioned in the canvas, and the canvas is positioned with CSS.
 
@@ -1338,7 +1338,7 @@ d3.select("body")
 .attr("fill", "red");
 ```
 
-![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/svg_child_elements.png
+![screenshot](https://github.com/tdkehoe/D3-my-book/blob/master/pictures/svg_child_elements.png)
 
 Whoops, that broke it. The lesson is that each SVG element must have its own canvas. You can't append multiple SVG elements to a single SVG canvas.
 
