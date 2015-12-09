@@ -591,8 +591,9 @@ That didn't work! The SVG canvases went onto the next lines, below the numbers. 
 
 Adding ```.attr("position", "absolute")``` to the SVG canvas doesn't help. I don't know any way to fix this problem. My guess is that _text()_ is not doing what I expect. Let's look at the [documentation](https://github.com/mbostock/d3/wiki/Selections#text): "setting the text content will replace any existing child elements." This seems to say that the div has been replaced by the text, so the SVG canvases become children of the text instead of the divs.
 
+###Exercise: Move labels to left of bars
 
-
+Let's move the labels to the left of the bars.
 
 
 
