@@ -1025,7 +1025,11 @@ In _show.html_:
 In _home.html_ add an anchor link so that the user can click a sword and go to the show page for that sword:
 
 ```html
-<a ng-href="/#/{{sword._id}}"><span>{{sword.swordName}}</span></a>
+<div ng-repeat="sword in swords">
+    <span>{{sword.swordOwner}}</span>
+    <a ng-href="/#/{{sword._id}}"><span>{{sword.swordName}}</span></a>
+    <br />
+</div>
 ```
 
 This will put the sword ID into the URL of the SHOW page, e.g., 
