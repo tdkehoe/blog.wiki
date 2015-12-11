@@ -478,18 +478,25 @@ You should see these folders and files in _angular-app_:
 
 ```unix
 app.js
-css/style.css
-index.html
-javascript/controllers/EditController.js
-javascript/controllers/HomeController.js
-javascript/controllers/NewController.js
-javascript/controllers/ShowController.js
-javascript/routes/routes.js
-javascript/services
-javascript/templates/edit.html
-javascript/templates/home.html
-javascript/templates/new.html
-javascript/templates/show.html
+├── css
+│   └── style.css
+├── index.html
+└── javascript
+    ├── controllers
+    │   ├── EditController.js
+    │   ├── HomeController.js
+    │   ├── IndexController.js
+    │   ├── NewController.js
+    │   └── ShowController.js
+    ├── routes
+    │   └── routes.js
+    ├── services
+    │   └── services.js
+    └── templates
+        ├── edit.html
+        ├── home.html
+        ├── new.html
+        └── show.html
 ```
 
 ##README.md
