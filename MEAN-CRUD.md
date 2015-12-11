@@ -581,7 +581,7 @@ From the Chrome browser open Postman. (Install Postman if you don't already have
 INDEX:
 
 ```javascript
-GET http://localhost:8080/api/swords
+GET http://localhost:8080/api/swords/
 ```
 
 Expected response: 
