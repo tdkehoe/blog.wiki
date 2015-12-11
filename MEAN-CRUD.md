@@ -1080,7 +1080,7 @@ _edit.html_ displays the data and forms to edit the data:
 <form ng-submit="updateSword()">
   <label for="editSword">Edit Sword: </label>
     <input type="text" name="editSword" ng-model="sword.swordName"></label><br>
-  <label for="swordOwner">Edit Owner: </label>
+  <label for="editOwner">Edit Owner: </label>
     <input type="text" name="editOwner" ng-model="sword.swordOwner"></label><br>
   <input type="submit" value="Update Sword"></input>
 </form>
