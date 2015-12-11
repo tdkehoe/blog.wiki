@@ -72,10 +72,323 @@ ls
 You should see in the _express_ directory:
 
 ```unix
-app.js
-/node_modules
-package.json
-/routes/routes.js
+├── app.js
+├── node_modules
+│   └── express
+│       ├── History.md
+│       ├── LICENSE
+│       ├── Readme.md
+│       ├── index.js
+│       ├── lib
+│       │   ├── application.js
+│       │   ├── express.js
+│       │   ├── middleware
+│       │   │   ├── init.js
+│       │   │   └── query.js
+│       │   ├── request.js
+│       │   ├── response.js
+│       │   ├── router
+│       │   │   ├── index.js
+│       │   │   ├── layer.js
+│       │   │   └── route.js
+│       │   ├── utils.js
+│       │   └── view.js
+│       ├── node_modules
+│       │   ├── accepts
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   ├── node_modules
+│       │   │   │   ├── mime-types
+│       │   │   │   │   ├── HISTORY.md
+│       │   │   │   │   ├── LICENSE
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── index.js
+│       │   │   │   │   ├── node_modules
+│       │   │   │   │   │   └── mime-db
+│       │   │   │   │   │       ├── HISTORY.md
+│       │   │   │   │   │       ├── LICENSE
+│       │   │   │   │   │       ├── README.md
+│       │   │   │   │   │       ├── db.json
+│       │   │   │   │   │       ├── index.js
+│       │   │   │   │   │       └── package.json
+│       │   │   │   │   └── package.json
+│       │   │   │   └── negotiator
+│       │   │   │       ├── HISTORY.md
+│       │   │   │       ├── LICENSE
+│       │   │   │       ├── README.md
+│       │   │   │       ├── index.js
+│       │   │   │       ├── lib
+│       │   │   │       │   ├── charset.js
+│       │   │   │       │   ├── encoding.js
+│       │   │   │       │   ├── language.js
+│       │   │   │       │   └── mediaType.js
+│       │   │   │       └── package.json
+│       │   │   └── package.json
+│       │   ├── array-flatten
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── array-flatten.js
+│       │   │   └── package.json
+│       │   ├── content-disposition
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   ├── content-type
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   ├── cookie
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   ├── cookie-signature
+│       │   │   ├── History.md
+│       │   │   ├── Readme.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   ├── debug
+│       │   │   ├── History.md
+│       │   │   ├── Makefile
+│       │   │   ├── Readme.md
+│       │   │   ├── bower.json
+│       │   │   ├── browser.js
+│       │   │   ├── component.json
+│       │   │   ├── debug.js
+│       │   │   ├── node.js
+│       │   │   ├── node_modules
+│       │   │   │   └── ms
+│       │   │   │       ├── History.md
+│       │   │   │       ├── LICENSE
+│       │   │   │       ├── README.md
+│       │   │   │       ├── index.js
+│       │   │   │       └── package.json
+│       │   │   └── package.json
+│       │   ├── depd
+│       │   │   ├── History.md
+│       │   │   ├── LICENSE
+│       │   │   ├── Readme.md
+│       │   │   ├── index.js
+│       │   │   ├── lib
+│       │   │   │   └── compat
+│       │   │   │       ├── buffer-concat.js
+│       │   │   │       ├── callsite-tostring.js
+│       │   │   │       └── index.js
+│       │   │   └── package.json
+│       │   ├── escape-html
+│       │   │   ├── LICENSE
+│       │   │   ├── Readme.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   ├── etag
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   ├── finalhandler
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   ├── node_modules
+│       │   │   │   └── unpipe
+│       │   │   │       ├── HISTORY.md
+│       │   │   │       ├── LICENSE
+│       │   │   │       ├── README.md
+│       │   │   │       ├── index.js
+│       │   │   │       └── package.json
+│       │   │   └── package.json
+│       │   ├── fresh
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   ├── merge-descriptors
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   ├── methods
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   ├── on-finished
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   ├── node_modules
+│       │   │   │   └── ee-first
+│       │   │   │       ├── LICENSE
+│       │   │   │       ├── README.md
+│       │   │   │       ├── index.js
+│       │   │   │       └── package.json
+│       │   │   └── package.json
+│       │   ├── parseurl
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   ├── path-to-regexp
+│       │   │   ├── History.md
+│       │   │   ├── LICENSE
+│       │   │   ├── Readme.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   ├── proxy-addr
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   ├── node_modules
+│       │   │   │   ├── forwarded
+│       │   │   │   │   ├── HISTORY.md
+│       │   │   │   │   ├── LICENSE
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── index.js
+│       │   │   │   │   └── package.json
+│       │   │   │   └── ipaddr.js
+│       │   │   │       ├── Cakefile
+│       │   │   │       ├── LICENSE
+│       │   │   │       ├── README.md
+│       │   │   │       ├── bower.json
+│       │   │   │       ├── ipaddr.min.js
+│       │   │   │       ├── lib
+│       │   │   │       │   └── ipaddr.js
+│       │   │   │       ├── package.json
+│       │   │   │       ├── src
+│       │   │   │       │   └── ipaddr.coffee
+│       │   │   │       └── test
+│       │   │   │           └── ipaddr.test.coffee
+│       │   │   └── package.json
+│       │   ├── qs
+│       │   │   ├── CHANGELOG.md
+│       │   │   ├── CONTRIBUTING.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── bower.json
+│       │   │   ├── lib
+│       │   │   │   ├── index.js
+│       │   │   │   ├── parse.js
+│       │   │   │   ├── stringify.js
+│       │   │   │   └── utils.js
+│       │   │   ├── package.json
+│       │   │   └── test
+│       │   │       ├── parse.js
+│       │   │       ├── stringify.js
+│       │   │       └── utils.js
+│       │   ├── range-parser
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   ├── send
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   ├── node_modules
+│       │   │   │   ├── destroy
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── index.js
+│       │   │   │   │   └── package.json
+│       │   │   │   ├── http-errors
+│       │   │   │   │   ├── HISTORY.md
+│       │   │   │   │   ├── LICENSE
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── index.js
+│       │   │   │   │   ├── node_modules
+│       │   │   │   │   │   └── inherits
+│       │   │   │   │   │       ├── LICENSE
+│       │   │   │   │   │       ├── README.md
+│       │   │   │   │   │       ├── inherits.js
+│       │   │   │   │   │       ├── inherits_browser.js
+│       │   │   │   │   │       ├── package.json
+│       │   │   │   │   │       └── test.js
+│       │   │   │   │   └── package.json
+│       │   │   │   ├── mime
+│       │   │   │   │   ├── LICENSE
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── build
+│       │   │   │   │   │   ├── build.js
+│       │   │   │   │   │   └── test.js
+│       │   │   │   │   ├── cli.js
+│       │   │   │   │   ├── mime.js
+│       │   │   │   │   ├── package.json
+│       │   │   │   │   └── types.json
+│       │   │   │   ├── ms
+│       │   │   │   │   ├── History.md
+│       │   │   │   │   ├── LICENSE
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── index.js
+│       │   │   │   │   └── package.json
+│       │   │   │   └── statuses
+│       │   │   │       ├── LICENSE
+│       │   │   │       ├── README.md
+│       │   │   │       ├── codes.json
+│       │   │   │       ├── index.js
+│       │   │   │       └── package.json
+│       │   │   └── package.json
+│       │   ├── serve-static
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   ├── type-is
+│       │   │   ├── HISTORY.md
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   ├── node_modules
+│       │   │   │   ├── media-typer
+│       │   │   │   │   ├── HISTORY.md
+│       │   │   │   │   ├── LICENSE
+│       │   │   │   │   ├── README.md
+│       │   │   │   │   ├── index.js
+│       │   │   │   │   └── package.json
+│       │   │   │   └── mime-types
+│       │   │   │       ├── HISTORY.md
+│       │   │   │       ├── LICENSE
+│       │   │   │       ├── README.md
+│       │   │   │       ├── index.js
+│       │   │   │       ├── node_modules
+│       │   │   │       │   └── mime-db
+│       │   │   │       │       ├── HISTORY.md
+│       │   │   │       │       ├── LICENSE
+│       │   │   │       │       ├── README.md
+│       │   │   │       │       ├── db.json
+│       │   │   │       │       ├── index.js
+│       │   │   │       │       └── package.json
+│       │   │   │       └── package.json
+│       │   │   └── package.json
+│       │   ├── utils-merge
+│       │   │   ├── LICENSE
+│       │   │   ├── README.md
+│       │   │   ├── index.js
+│       │   │   └── package.json
+│       │   └── vary
+│       │       ├── HISTORY.md
+│       │       ├── LICENSE
+│       │       ├── README.md
+│       │       ├── index.js
+│       │       └── package.json
+│       └── package.json
+├── package.json
+└── routes
+    └── routes.js
 ```
 
 ##Express Modules
