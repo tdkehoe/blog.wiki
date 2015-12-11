@@ -472,7 +472,7 @@ then line 3 must include
 './routes/routes'
 ```
 
-The "javascript/" and ".js" are left off.
+The "express-app/" and ".js" are left off.
 
 _module.exports = app_ at the end of the file is optional.
 
