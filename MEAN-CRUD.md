@@ -463,7 +463,7 @@ console.log('Server started on localhost://8080');
 Line 3 must match the path to the routes file. E.g., if the routes are in
 
 ```unix
-/javascript/routes/routes.js
+/express-app/routes/routes.js
 ```
 
 then line 3 must include
