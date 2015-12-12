@@ -1019,6 +1019,7 @@ In _show.html_:
 <table>
 <tr><td style="font-style: italic">Sword Name:</td><td>{{sword.swordName}}</td></tr>
 <tr><td style="font-style: italic">Sword Owner:</td><td>{{sword.swordOwner}}</td></tr>
+<tr><td><a href="/#/swords/{{sword._id}}/edit"><button>Edit Sword</button></a></td></tr>
 </table>
 ```
 
