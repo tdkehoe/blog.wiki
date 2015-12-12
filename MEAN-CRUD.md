@@ -1056,7 +1056,7 @@ app.controller('EditController', ["$scope", '$http', '$routeParams', '$location'
     console.log("Invalid URL");
   });
 
-  $scope.updateSword = function(quote) {
+  $scope.updateSword = function(sword) {
     console.log("Updating sword.");
     var sword = {
       swordName:  $scope.sword.swordName,
@@ -1254,7 +1254,7 @@ then add methods for liking and disliking:
     console.log("Liked!");
     var likes = sword.likes || 0;
     sword.likes += 1;
-    $http.put('http://localhost:8080/api/quotes/' + quote._id, quote).then(function(response) { // UPDATE
+    $http.put('http://localhost:8080/api/swords/' + sword._id, sword).then(function(response) { // UPDATE
       console.log("Upliked.");
     }, function(response) {
       console.log("Invalid URL");
