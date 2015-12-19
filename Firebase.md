@@ -84,6 +84,18 @@ cd ..
 tree
 ```
 
+#.gitignore
+
+```
+.DS_Store
+angular.min.js
+bower_components
+angular
+angular-route
+angularfire
+firebase
+```
+
 #INDEX
 
 The INDEX route displays all the posts.
