@@ -100,6 +100,12 @@ https://www.firebase.com/
 https://www.firebase.com/docs/web/libraries/angular/
 ```
 
+Or just find the latest version numbers:
+
+* Latest version of Angular and angular-route: [https://angularjs.org/](https://angularjs.org/).
+* Latest version of Firebase: [https://www.firebase.com/docs/web/changelog.html](https://www.firebase.com/docs/web/changelog.html).
+* Latest version of angularfire: [https://github.com/firebase/angularfire/releases](https://github.com/firebase/angularfire/releases).
+
 The angular-route library version should match the angular version.
 
 I suggest also installing the libraries in case you lose Internet connection. Install the libraries using bower from the command line.
@@ -183,6 +189,34 @@ The _Delete_ button with each post runs the method _$deletePost()_ when the user
 ##HomeController.js
 
 ```javascript
+app.controller('HomeController', ['$scope', '$firebaseArray',
+function($scope, $firebaseArray) {
+  console.log("HomeController.");
+  // set up Firebase
+  var ref = new Firebase("https://my-angularfire-blog.firebaseio.com/");
+  $scope.posts = $firebaseArray(ref);
+
+  $scope.deletePost = function(post) { // DESTROY
+    console.log("Deleting post.");
+    $scope.posts.$remove(post).then(function() {
+      console.log("Post deleted.")
+    });
+  };
+
+}]);
+```
+
+We inject the dependency _$firebaseArray_ because we will remove posts to the array. 
+
+_deletePost()_ passes in the selected post, then _$remove(post)_ finds the object in the array and deletes it.
+
+#NEW 
+
+##new.html
+
+##NewController.js
+
+```javascript
 app.controller('HomeController', ['$scope', '$firebaseArray', '$location',
 function($scope, $firebaseArray, $location) {
   console.log("HomeController.");
@@ -206,36 +240,12 @@ function($scope, $firebaseArray, $location) {
       $location.path( "/" );
     });
   };
-
-  $scope.deletePost = function(post) { // DESTROY
-    console.log("Deleting post.");
-    $scope.posts.$remove(post).then(function() {
-      console.log("Post deleted.")
-    });
-  };
-
 }]);
 ```
 
+We inject the dependency _$firebaseArray_ because we will add posts to the array. 
+
+We inject the dependency _$location because we will change routes after adding the new post, to return to the home page. 
 
 
 
-
-_ng-repeat="post in posts"_ displays all t
-
-
-
-In _index.html_:
-
-```javascript
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.4.6/angular.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.4.6/angular-route.js"></script>
-<script src="https://cdn.firebase.com/js/client/2.2.1/firebase.js"></script>
-<script src="https://cdn.firebase.com/libs/angularfire/1.0.0/angularfire.min.js"></script>
-```
-
-Latest version of Angular and angular-route: [https://angularjs.org/](https://angularjs.org/).
-
-Latest version of Firebase: [https://www.firebase.com/docs/web/changelog.html](https://www.firebase.com/docs/web/changelog.html).
-
-Latest version of angularfire: [https://github.com/firebase/angularfire/releases](https://github.com/firebase/angularfire/releases).
