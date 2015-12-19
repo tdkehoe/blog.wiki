@@ -10,15 +10,11 @@ A [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) app uses
 * _UPDATE_: You can view, edit, and update a record. This route is called _EDIT_.
 * _DESTROY_: You can delete a record. This route is called _DESTROY_.
 
-CRUD is similar to Representational State Transfer (REST). 
-
-
-
-
+A CRUD app is a simple exercise for learning many aspects of databases.
 
 #Why Firebase and AngularFire?
 
-In another tutorial I explained how to make a CRUD app 
+In another tutorial I explained how to make a CRUD app using the MEAN stack: MongoDB, Express, Angular, and Node.
 
 
 
