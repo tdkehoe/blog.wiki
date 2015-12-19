@@ -62,7 +62,7 @@ touch index.html
 touch .gitignore
 mkdir javascript
 cd javascript
-mkdor controllers
+mkdir controllers
 cd controllers
 touch EditController.js
 touch HomeController.js
