@@ -35,6 +35,7 @@ Set up these directories:
 ├── css
 │   └── style.css
 ├── index.html
+├── .gitignore
 └── javascript
     ├── controllers
     │   ├── EditController.js
@@ -49,6 +50,36 @@ Set up these directories:
         ├── home.html
         ├── new.html
         └── show.html
+```
+
+```
+touch app.js
+mkdir css
+cd css
+touch style.css
+cd ..
+touch index.html
+touch .gitignore
+mkdir javascript
+cd javascript
+mkdor controllers
+cd controllers
+touch EditController.js
+touch HomeController.js
+touch NewController.js
+touch ShowController.js
+cd ..
+mkdir routes
+cd routes
+touch routes.js
+cd ..
+mkdir services
+mkdir templates
+cd templates
+touch edit.html
+touch home.html
+touch new.html
+touch show.html
 ```
 
 #index.html
@@ -246,6 +277,5 @@ function($scope, $firebaseArray, $location) {
 We inject the dependency _$firebaseArray_ because we will add posts to the array. 
 
 We inject the dependency _$location because we will change routes after adding the new post, to return to the home page. 
-
 
 
