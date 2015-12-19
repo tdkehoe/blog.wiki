@@ -5,10 +5,10 @@
 
 A CRUD app uses a database to persist data. It includes four operations:
 
--_CREATE_: You can make a new record. This route is a called _NEW_.
--_READ_: You can view one record (the _SHOW_ route) or all records (the _INDEX_ route).
--_UPDATE_: You can view, edit, and update a record. This route is called _EDIT_.
--_DESTROY_: You can delete a record. This route is called _DESTROY_.
+*_CREATE_: You can make a new record. This route is a called _NEW_.
+*_READ_: You can view one record (the _SHOW_ route) or all records (the _INDEX_ route).
+*_UPDATE_: You can view, edit, and update a record. This route is called _EDIT_.
+*_DESTROY_: You can delete a record. This route is called _DESTROY_.
 
 
 
