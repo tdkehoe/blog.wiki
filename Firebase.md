@@ -80,6 +80,8 @@ touch edit.html
 touch home.html
 touch new.html
 touch show.html
+cd ..
+tree
 ```
 
 #INDEX
