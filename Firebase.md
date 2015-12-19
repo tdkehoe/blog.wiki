@@ -82,6 +82,10 @@ touch new.html
 touch show.html
 ```
 
+#INDEX
+
+The INDEX route displays all the posts.
+
 #index.html
 
 Set up your _index.html_ file with Angular:
