@@ -3,7 +3,7 @@
 
 #What's a CRUD app?
 
-A (CRUD)[https://en.wikipedia.org/wiki/Create,_read,_update_and_delete] app uses a database to persist data. It includes four operations:
+A [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) app uses a database to persist data. It includes four operations:
 
 * _CREATE_: You can make a new record. This route is a called _NEW_.
 * _READ_: You can view one record (the _SHOW_ route) or all records (the _INDEX_ route).
