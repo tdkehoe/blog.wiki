@@ -14,8 +14,15 @@ A CRUD app is a simple exercise for learning many aspects of databases.
 
 #Why Firebase and AngularFire?
 
-In another tutorial I explained how to make a CRUD app using the MEAN stack: MongoDB, Express, Angular, and Node.
+In another [tutorial](https://github.com/tdkehoe/blog/wiki/MEAN-CRUD) I explained how to make a CRUD app using the MEAN stack: MongoDB, Express, Angular, and Node.
 
+The advantages of Firebase and AngularFire over MongoDB, Express, and Node are:
+
+* No back end. AngularFire connects Angular directly to the database, without HTTP requests to a back end server.
+* Three-way data binding. Angular includes two-way data binding, keeping the view and $scope in sync. In other words, when a user makes changes in the view, the local variables in the $scope stay in sync. Conversely, when your JavaScript updates a local variable the view stays in sync. AngularFire keeps the remote database in sync with the view and $scope.
+* Five-way data binding, and seven-way, nine-way, etc. I made a tic-tac-toe game using AngularFire. Two players can play together, with the two views updating the two $scopes and the cloud database. You could make a game with three or more players, all sharing one Firebase database.
+* AngularFire's OAuth2 library makes authorization easy with Facebook, GitHub, Google, Twitter, tokens, and passwords.
+* Cloud-based. Firebase is a cloud database, accessible anywhere on the Internet. Firebase can also host your app.
 
 
 
