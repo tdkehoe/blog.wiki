@@ -1,6 +1,6 @@
 # View Finished App
 
-This app is deployed at [http://development.jobsly-angular.divshot.io/#/jobsly/](http://development.jobsly-angular.divshot.io/#/jobsly/)
+This app is deployed at [https://jobsly-angular.firebaseapp.com/#/jobsly/](https://jobsly-angular.firebaseapp.com/#/jobsly/)
 
 The finished code is at [https://github.com/tdkehoe/jobsly](https://github.com/tdkehoe/jobsly)
 
