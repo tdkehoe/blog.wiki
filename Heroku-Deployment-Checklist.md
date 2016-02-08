@@ -11,7 +11,7 @@ Make a file named _Procfile_ in the project root directory, with one line:
 web: node app.js
 ```
 
-Procfile may not be required if you use process variables such as ```process.env.PORT```.
+Procfile may not be required if you use process variables such as ```process.env.PORT``` at the bottom of your app.js. 
 
 ###Configure package.json
 
