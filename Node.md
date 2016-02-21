@@ -14,4 +14,14 @@ brew upgrade node
 npm install -g npm
 ```
 
-How To Make a Node Server
+#How To Make a Node Server
+
+A Node server has four parts:
+
+1. Interactions, defined as variables and included with ```require```.
+2. Create a server with ```createServer```, attached as a method to the ```http``` interaction.
+3. Functions for handling requests.
+4. Specify a port with ```listen```.
+
+```require``` various things you need and define them as variables.
+
