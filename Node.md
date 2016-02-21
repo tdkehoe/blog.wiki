@@ -29,4 +29,4 @@ A Node server has four parts:
 
 ```eval()``` translates data in and out of JSON objects. As data becomes complex ```eval()``` has translation and security problems.
 
-```JSON.parse``` is better.
+```JSON.parse()``` is better.
