@@ -21,6 +21,8 @@ for (var i = 0; i <9; i++) {
 * <code>for...in</code> iterates over the keys of the properties in the object. It was in the original JavaScript.
 * <code>for...of</code> iterates over the values of the properties in the object. <code>for...of</code> was new in ES2015.
 
+It's best to use <code>let</code> instead of <code>var</code> in <code>for...in</code> loops.
+
 <code>forEach()</code> iterates over arrays. It was new in ES5.1.
 
 
@@ -32,7 +34,7 @@ for (var i = 0; i <9; i++) {
 <pre><code>
 var posts = [a:"Best Nut Recipes", b:"Click-Baiting for Small-Brain Bass", c:"Escalator Running"];
 
-for (var post in posts) {
+for (let post in posts) {
    console.log(post);
 }
 </code></pre>
