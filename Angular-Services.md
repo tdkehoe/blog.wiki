@@ -1,4 +1,4 @@
-`$scope` shares data between controllers and templates. It doesn't share data between controllers. To share data between controllers you use a _service_.
+`$scope` shares data between controllers and templates. It doesn't share data between controllers. To share data between controllers you use a _service_. If you're having issues with child scopes and parent scopes, maybe you should be using a service.
 
 Angular has three types of services:
 * **Factories** are the most often used service. They make lots of the same thing, i.e., every time you call the service you get another copy, all the same.
@@ -13,3 +13,22 @@ A basic factory looks like this:
   `return bettyScope;`
 `});`
 
+This file could be called `bettyFactory.js`. It needs to be _linked_ and _registered_. Linking is in `index.html`:
+
+`<script type="text/javascript" src="javascript/services/bettyFactory.js"></script>`
+
+Registering or _dependency injection_ is in the controller that you want to data to pass through to:
+
+`app.controller('MyController', ['$scope', '$location', 'bettyFactory', function($scope, $location, bettyFactory) {`
+  `...`
+
+This won't work:
+
+`app.factory('bettyFactory', function($scope) {`
+  `console.log("Betty factory running!");`
+  `$scope.bettyScope = 'betty';`
+`});`
+
+You can't inject `$scope` into services. Think about it, the purpose of a service is to pass data between controllers, and each controller has its own `$scope`. Services have to be outside of all the scopes. Instead you use `return` to pass data out of a service.
+
+How do you pass data into a service?
