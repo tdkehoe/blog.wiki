@@ -1,10 +1,32 @@
 `$scope` shares data between controllers and templates. It doesn't share data between controllers. To share data between controllers you use a _service_. If you're having issues with child scopes and parent scopes, maybe you should be using a service.
 
-Angular has three types of services:
-* **Factories** are the most often used service. They make lots of the same thing, i.e., every time you call the service you get another copy, all the same.
+Angular has five types of services:
+* **Value** returns a value.
+* **Factory** is the most often used service. They make lots of the same thing, i.e., every time you call the service you get another copy, all the same.
 * **Service** use the new keyword and create a singleton service, i.e., a unique instance of the service.
 * **Providers** do something with `.config`.
+* **Constant**
 
+## Value
+`app.value("message", "Hello world!");`
+
+You inject the value as a dependency thus, and then call it:
+
+`app.controller("myController", ["$scope", "message", function ($scope, message) {`
+`console.log(message);`
+`}];`
+
+Listing the dependency twice is done in case you intend to minimize your code. If you don't intend to minimize your code, save time and complexity:
+
+`app.controller("myController", "function ($scope, message) {`
+`console.log(message);` // Hello, world!
+`};`
+
+You also need to link the file in `index.html`:
+
+`<script type="text/javascript" src="javascript/services/messageValue.js"></script>`
+
+## Factory
 A basic factory looks like this:
 
 `app.factory('bettyFactory', function() {`
