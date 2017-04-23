@@ -1,4 +1,4 @@
-`$scope` shares data between controllers and templates. It doesn't share data between controllers. To share data between controllers you use a _service_. If you're having issues with child scopes and parent scopes, maybe you should be using a service.
+Services are typically said to be a good idea because they modularize your code. But there's a more important reason to use services. `$scope` shares data between controllers and templates. It doesn't share data between controllers. To share data between controllers you use a _service_. If you're having issues with child scopes and parent scopes, maybe you should be using a service.
 
 Angular has five types of services:
 * **Value** returns a value.
@@ -27,6 +27,8 @@ You also need to link the file in `index.html`:
 `<script type="text/javascript" src="javascript/services/messageValue.js"></script>`
 
 ## Factory
+Factories are like values except that they inject a function instead of a value.
+
 A basic factory looks like this:
 
 `app.factory('bettyFactory', function() {`
