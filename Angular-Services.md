@@ -29,30 +29,49 @@ You also need to link the file in `index.html`:
 ## Factory
 Factories are like values except that they inject a function instead of a value.
 
-A basic factory looks like this:
+The factory syntax is:
 
-`app.factory('bettyFactory', function() {`
-  `console.log("Betty factory running!");`
-  `bettyScope = 'betty';`
-  `return bettyScope;`
+`app.factory('myFactory', function() {`
+...
 `});`
 
-This file could be called `bettyFactory.js`. It needs to be _linked_ and _registered_. Linking is in `index.html`:
+If you need to inject dependencies:
 
-`<script type="text/javascript" src="javascript/services/bettyFactory.js"></script>`
-
-Registering or _dependency injection_ is in the controller that you want to data to pass through to:
-
-`app.controller('MyController', ['$scope', '$location', 'bettyFactory', function($scope, $location, bettyFactory) {`
-  `...`
-
-This won't work:
-
-`app.factory('bettyFactory', function($scope) {`
-  `console.log("Betty factory running!");`
-  `$scope.bettyScope = 'betty';`
+`app.factory('myFactory', function(dependency, anotherDependency) {`
+...
 `});`
 
 You can't inject `$scope` into services. Think about it, the purpose of a service is to pass data between controllers, and each controller has its own `$scope`. Services have to be outside of all the scopes. Instead you use `return` to pass data out of a service.
 
-How do you pass data into a service?
+Again inject the dependency into your controller and link the factory in `index.html`:
+
+`<script type="text/javascript" src="javascript/services/myFactory.js"></script>`
+
+All factories must return something. This is how data is passed out of a factory, to a controller:
+
+`app.factory('myFactory', function(dependency, anotherDependency) {`
+`var something = null;`
+`return something;`
+`});`
+
+You call the factory from your controller as if it were a variable, not a function:
+
+`app.controller("myController", "function ($scope, myFactory) {`
+$scope.thing = something;
+`};`
+
+We could also display our factory in the template:
+
+<div ng-controller="myController">
+{{thing}}
+</div>
+
+Note that we don't call the factory directly from the template. Services are called only from controllers.
+
+You can pass data into a factory through dependencies.
+
+## Service
+
+## Provider
+
+## Constant
