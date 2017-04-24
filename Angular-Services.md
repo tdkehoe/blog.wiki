@@ -107,20 +107,9 @@ Factory called!
 This is just after the factory is called.
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Service
+
+A service can pass data between controllers.
 
 ## Provider
 
