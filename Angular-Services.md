@@ -68,9 +68,9 @@ $scope.thing = something.myThing;
 
 We could also display our factory in the template:
 
-<div ng-controller="myController">
-{{thing}}
-</div>
+`<div ng-controller="myController">`
+`{{thing}}`
+`</div>`
 
 Note that we don't call the factory directly from the template. Services are called only from controllers.
 
