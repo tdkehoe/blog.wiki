@@ -63,6 +63,7 @@ Inject the dependency into your controller and link the factory in `index.html`:
 ```
 <script type="text/javascript" src="javascript/services/myFactory.js"></script>
 ```
+You can pass data into a factory through dependencies.
 
 All factories must return something. This is how data is passed out of a factory, to a controller:
 
@@ -108,33 +109,16 @@ This is just after the factory is called.
 
 
 
-You call the factory from your controller as if it were a variable, not a function:
 
-```
-app.controller("myController", "function ($scope, myFactory) {
-$scope.thing = something;
-};
-```
 
-Factory functions execute when a controller loads to which the factory is a dependent, and when the factory is called. To control when a function executes, put a function within the factory (a function in a function) and call it with dot notation:
 
-```
-app.controller("myController", "function ($scope, myFactory) {
-$scope.thing = something.myThing;
-};
-```
 
-We could also display our factory in the template:
 
-```
-<div ng-controller="myController">
-{{thing}}
-</div>
-```
 
-Note that we don't call the factory directly from the template. Services are called only from controllers.
 
-You can pass data into a factory through dependencies.
+
+
+
 
 ## Service
 
