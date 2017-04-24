@@ -41,6 +41,8 @@ If you need to inject dependencies:
 ...
 `});`
 
+### No $scope in factories
+
 You can't inject `$scope` into services. Think about it, the purpose of a service is to pass data between controllers, and each controller has its own `$scope`. Services have to be outside of all the scopes. Instead you use `return` to pass data out of a service.
 
 Inject the dependency into your controller and link the factory in `index.html`:
@@ -53,6 +55,8 @@ All factories must return something. This is how data is passed out of a factory
 `var something = null;`
 `return something;`
 `});`
+
+### Calling your factory
 
 You call the factory from your controller as if it were a variable, not a function:
 
