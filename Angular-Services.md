@@ -43,7 +43,7 @@ If you need to inject dependencies:
 
 You can't inject `$scope` into services. Think about it, the purpose of a service is to pass data between controllers, and each controller has its own `$scope`. Services have to be outside of all the scopes. Instead you use `return` to pass data out of a service.
 
-Again inject the dependency into your controller and link the factory in `index.html`:
+Inject the dependency into your controller and link the factory in `index.html`:
 
 `<script type="text/javascript" src="javascript/services/myFactory.js"></script>`
 
