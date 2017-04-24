@@ -56,7 +56,34 @@ All factories must return something. This is how data is passed out of a factory
 `return something;`
 `});`
 
-### Calling your factory
+### Call your factory
+
+Angular factories use "lazy instantiation." That means that a factory executes when it's injected as a dependency, not when it's called. What's lazy about this I don't know, maybe the Angular developers were too lazy to make factories execute when you want them to. To make a factory execute when it's called you must create an object called `return` within the factory:
+
+`app.factory("myFactory", function() {`
+  `console.log("Factory injected!");`
+
+  `return {`
+    `executeMyFactory: function() {`
+      `console.log("Factory executed!");`
+    `}`
+  `}`
+
+`});`
+
+In the controller you then call the object:
+
+`console.log("This is just before the factory is called.")`
+`authorizedUserFactory.queryGetRecord(); // call factory`
+`console.log("This is just after the factory is called.")`
+    
+You should then see:
+
+`This is just before the factory is called.`
+`Factory called!`
+`This is just after the factory is called.`
+
+
 
 You call the factory from your controller as if it were a variable, not a function:
 
