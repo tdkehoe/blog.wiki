@@ -79,9 +79,11 @@ In the controller you then call the object:
     
 You should then see:
 
-```This is just before the factory is called.
+```
+This is just before the factory is called.
 Factory called!
-This is just after the factory is called.```
+This is just after the factory is called.
+```
 
 
 
