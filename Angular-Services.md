@@ -60,6 +60,12 @@ You call the factory from your controller as if it were a variable, not a functi
 $scope.thing = something;
 `};`
 
+Factory functions execute when a controller loads to which the factory is a dependent, and when the factory is called. To control when a function executes, put a function within the factory (a function in a function) and call it with dot notation:
+
+`app.controller("myController", "function ($scope, myFactory) {`
+$scope.thing = something.myThing;
+`};`
+
 We could also display our factory in the template:
 
 <div ng-controller="myController">
