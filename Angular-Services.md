@@ -54,6 +54,8 @@ app.factory('myFactory', function(dependency, anotherDependency) {
 });
 ```
 
+And remember to link the factory from `index.html`.
+
 ### No $scope in factories
 
 You can't inject `$scope` into services. Think about it, the purpose of a service is to pass data between controllers, and each controller has its own `$scope`. Services have to be outside of all the scopes. Instead you use `return` to pass data out of a service.
