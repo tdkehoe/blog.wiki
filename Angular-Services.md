@@ -24,7 +24,7 @@ console.log(message);
 Listing the dependency twice is done in case you intend to minimize your code. If you don't intend to minimize your code, save time and complexity:
 
 ```
-app.controller("myController", "function ($scope, message) {
+app.controller("myController", function ($scope, message) {
 console.log(message); // Hello, world!
 };
 ```
