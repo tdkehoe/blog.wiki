@@ -117,18 +117,18 @@ app.factory('myFactory', function() {
 
    let myData = null;
 
-   let fromController = function(data) {
-      myData = data;
+   let fromController = function(data) { // 'ting' comes from first controller here
+      myData = data; // 'ting' transfers to the local variable
       console.log(data); // ting, when user clicks button
    };
 
    let toController = function() {
-      return myData;
+      return myData; // returns the local variable, which is now 'ting'
    };
 
-   return {
-      fromController: fromController,
-      toController: toController
+   return { // this entire object is returned if the controller calls myFactory()
+      fromController: fromController, // this executes fromController and gets the data
+      toController: toController // this returns just the data if the controller uses dot notation to call myFactory.toController()
    }
 
 });
@@ -138,46 +138,17 @@ app.factory('myFactory', function() {
 app.controller('MyController', function(sharingFactory) {
    $scope.some = function(data) {
       console.log(data); // ting
-      myFactory.fromController(data); // sends data to the factory
-      let ting = myFactory.toController(); // returns data from the factory
+      myFactory.fromController(data); // sends data to the factory, this could be a first controller
+      let ting = myFactory.toController(); // returns data from the factory, this could be a second controller; remember parentheses to execute the function
       console.log(ting); // ting
    }
 };
 ```
 
-```
-app.factory('sharingFactory', function() {
+The matching key: value pairs in the return enable you to call the functions in the factory from the controller. The keys are what you call in the controller, the values are the names of the functions in the factory,
 
-// receive data from a controller
-let fromController = function(data) {
-   myData = data;
-}
 
-// send data to a controller
-let toController = function() {
-   return myData;
-}
 
-return {
-   fromController = fromController,
-   toController = toController
-};
-
-});
-```
-
-In the first controller, we send the data with:
-
-```
-sharingFactory.fromController(data) = 9001;
-```
-
-To receive data into the second controller:
-
-```
-let myData = sharingFactory();
-console.log(myData);
-```
 
 
 
