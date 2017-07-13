@@ -17,6 +17,10 @@ Angular has five types of services:
 <script type="text/javascript" src="javascript/services/myValue.js"></script>
 ```
 
+```
+<script type="text/javascript" src="javascript/services/myFactory.js"></script>
+```
+
 5. Inject the service as a dependency into the controller, either 
 
 You inject the value as a dependency thus, and then call it:
@@ -37,26 +41,30 @@ app.controller("myController", function ($scope, myValue) {
 
 6. Now you can write your service. 
 
-## Value
+## Value and Constant
 
 The service is the second parameter. For a value it's just the value:
 
 ```
-app.value("message", "Hello world!");
+app.value("myValue", 9001);
 ```
 
-`message` is the name of the value. `Hello world!` is the value.
+```
+app.value("myValue", "Hello world!");
+```
+
+`myValue` is the name of the value. `9001` or `Hello world!` is the value.
 
 To call the value from the controller, use the name of the service:
 
 ```
-$scope.theMessage = message;
+$scope.powerValue = myValue;
 ```
 
 The value can be an object:
 
 ```
-app.value("message", {
+app.value("myObject", {
    animal: cat,
    food: mice.
    sound: purr
@@ -67,15 +75,13 @@ app.value("message", {
 Then you can call properties:
 
 ```
-$scope.theAnimal = message.animal;
+$scope.myAnimal = myObject.animal;
 ```
 
-
+The difference between values and constants has to do with configurations and decorators.
 
 ## Factory
-Factories are like values except that the second parameter is a function.
-
-The factory syntax is:
+Factories are like values except that the second parameter is a function. The factory syntax is:
 
 ```
 app.factory('myFactory', function() {
@@ -83,7 +89,7 @@ app.factory('myFactory', function() {
 });
 ```
 
-If you need to inject dependencies:
+You can inject dependencies:
 
 ```
 app.factory('myFactory', function(dependency, anotherDependency) {
@@ -91,27 +97,42 @@ app.factory('myFactory', function(dependency, anotherDependency) {
 });
 ```
 
-And remember to link the factory from `index.html`.
-
 ### No $scope in factories
 
-You can't inject `$scope` into services. Think about it, the purpose of a service is to pass data between controllers, and each controller has its own `$scope`. Services have to be outside of all the scopes. Instead you use `return` to pass data out of a service.
+But you can't inject `$scope` into services. The purpose of a service is to pass data between controllers, and each controller has its own `$scope`. Services have to be outside of all the scopes. Instead you use `return` to pass data out of a service.
 
-Inject the dependency into your controller and link the factory in `index.html`:
-
-```
-<script type="text/javascript" src="javascript/services/myFactory.js"></script>
-```
 You can pass data into a factory through dependencies.
 
-All factories must return something. This is how data is passed out of a factory, to a controller:
+### Use a factory to pass data between controllers
 
 ```
-app.factory('myFactory', function(dependency, anotherDependency) {
-var something = null;
-return something;
+app.factory('sharingFactory', function() {
+
+// receive data from a controller
+let fromController = function(data) {
+   myData = data;
+}
+
+// send data to a controller
+let toController = function() {
+   return myData;
+}
+
+return {
+   fromController = fromController,
+   toController = toController
+};
+
 });
 ```
+
+In the first controller, we send the data with:
+
+```
+sharingFactory.data = 9001;
+```
+
+
 
 ### Call your factory
 
