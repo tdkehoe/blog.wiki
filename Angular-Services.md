@@ -1,42 +1,79 @@
 Services are typically said to be a good idea because they modularize your code. But there's a more important reason to use services. `$scope` shares data between controllers and templates. It doesn't share data between controllers. To share data between controllers you use a _service_. If you're having issues with child scopes and parent scopes, maybe you should be using a service.
 
 Angular has five types of services:
-* **Value** returns a value.
-* **Factory** is the most often used service. They make lots of the same thing, i.e., every time you call the service you get another copy, all the same.
-* **Service** use the new keyword and create a singleton service, i.e., a unique instance of the service.
-* **Providers** do something with `.config`.
-* **Constant**
+* **Value** and **Constant** returns a value. They always return the same value.
+* A **factory** receives a value, runs a function using the value, and returns a new value.
+* A **service** creates a new function (using the `new` keyword). This is useful for object-oriented programming (OOP).
+* **Providers** do the same things as the above services but with more verbose syntax, enabling more control, including using `.config`.
 
-## Value
+## Provider Checklist
+
+1. Make a file for the service, starting with `app.value();`, `app.factory();` etc.
+2. Name the service, e.g., `app.value('message');`.
+3. Save the file in the `services` directory. Name it with `myValue.js`, `myFactory.js`, etc.
+4. Link from `index.html` to the service, e.g., 
 
 ```
-app.value("message", "Hello world!");
+<script type="text/javascript" src="javascript/services/myValue.js"></script>
 ```
+
+5. Inject the service as a dependency into the controller, either 
 
 You inject the value as a dependency thus, and then call it:
 
 ```
-app.controller("myController", ["$scope", "message", function ($scope, message) {
-console.log(message);
+app.controller("myController", ["$scope", "myValue", function ($scope, myValue) {
+...
 }];
 ```
 
 Listing the dependency twice is done in case you intend to minimize your code. If you don't intend to minimize your code, save time and complexity:
 
 ```
-app.controller("myController", function ($scope, message) {
-console.log(message); // Hello, world!
+app.controller("myController", function ($scope, myValue) {
+...
 };
 ```
 
-You also need to link the file in `index.html`:
+6. Now you can write your service. 
+
+## Value
+
+The service is the second parameter. For a value it's just the value:
 
 ```
-<script type="text/javascript" src="javascript/services/messageValue.js"></script>
+app.value("message", "Hello world!");
 ```
+
+`message` is the name of the value. `Hello world!` is the value.
+
+To call the value from the controller, use the name of the service:
+
+```
+$scope.theMessage = message;
+```
+
+The value can be an object:
+
+```
+app.value("message", {
+   animal: cat,
+   food: mice.
+   sound: purr
+}
+);
+```
+
+Then you can call properties:
+
+```
+$scope.theAnimal = message.animal;
+```
+
+
 
 ## Factory
-Factories are like values except that they inject a function instead of a value.
+Factories are like values except that the second parameter is a function.
 
 The factory syntax is:
 
