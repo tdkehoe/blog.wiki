@@ -103,7 +103,47 @@ But you can't inject `$scope` into services. The purpose of a service is to pass
 
 You can pass data into a factory through dependencies.
 
-### Use a factory to pass data between controllers
+### Passing data in and out of factories
+
+Our user story is that the user clicks a button in the view, which passes a value to the controller, which passes the value to a factory, which returns the value to the controller. We'll add logic to the factory later.
+
+```
+<button type="button" ng-click="some('ting')">Ting!</button>
+```
+
+```
+app.factory('myFactory', function() {
+   console.log("My factory!") // logs early, when controller loads
+
+   let myData = null;
+
+   let fromController = function(data) {
+      myData = data;
+      console.log(data); // ting, when user clicks button
+   };
+
+   let toController = function() {
+      return myData;
+   };
+
+   return {
+      fromController: fromController,
+      toController: toController
+   }
+
+});
+```
+
+```
+app.controller('MyController', function(sharingFactory) {
+   $scope.some = function(data) {
+      console.log(data); // ting
+      myFactory.fromController(data); // sends data to the factory
+      let ting = myFactory.toController(); // returns data from the factory
+      console.log(ting); // ting
+   }
+};
+```
 
 ```
 app.factory('sharingFactory', function() {
@@ -129,7 +169,14 @@ return {
 In the first controller, we send the data with:
 
 ```
-sharingFactory.data = 9001;
+sharingFactory.fromController(data) = 9001;
+```
+
+To receive data into the second controller:
+
+```
+let myData = sharingFactory();
+console.log(myData);
 ```
 
 
