@@ -154,7 +154,7 @@ The matching key: value pairs in the return enable you to call the functions in 
 
 ### Call your factory
 
-Angular factories use "lazy instantiation." That means that a factory executes when it's injected as a dependency, not when it's called. What's lazy about this I don't know, maybe the Angular developers were too lazy to make factories execute when you want them to. To make a factory execute when it's called you must create an object called `return` within the factory:
+Angular factories use "lazy instantiation." That means that a factory executes when it's injected as a dependency, not when it's called. This is why the `console.log` executes when the factory loads as a dependency. Calling the factory makes your data pass through and return data:
 
 ```
 app.factory("myFactory", function() {
