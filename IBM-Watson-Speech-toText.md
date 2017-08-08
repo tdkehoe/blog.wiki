@@ -5,12 +5,14 @@ curl -X GET --user af02b2e3-064c-46f0-922c-56ae6a1e7854:LUHc0mlK002x \
 --output token \
 "https://stream.watsonplatform.net/authorization/api/v1/token?url=https://stream.watsonplatform.net/speech-to-text/api"
 `
+Tokens expire in one hour.
+
 The session steps are:
 
-1.Open a session.
-2.Starting transcribing.
-3.Stop transcribing.
-4.Close session.
+1. Open a session.
+2. Starting transcribing.
+3. Stop transcribing.
+4. Close session.
 
 You also need to log messages:
 
