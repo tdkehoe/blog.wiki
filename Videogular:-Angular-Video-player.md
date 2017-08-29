@@ -106,3 +106,8 @@ To make your video player responsive add this CSS to your style sheet:
 #Advanced Stuff
 
 Videogular has many advanced features and settings. You can customize the controls, set a poster, etc.
+
+# File Conversion
+Final Cut Pro X will save files as .mp4 format. Under "Share > Master" select "Computer" instead of "Web."
+
+To save files as .webm format use the Faasoft convertor.
