@@ -35,7 +35,7 @@ var app = angular.module("MyApp", ['ngSanitize', 'com.2fdevs.videogular']);
 
 The order of CDNs or links should be: AngularJS, AngularJS Sanitize, Videogular, and Videogular Plugins.
 
-##Controller
+## Controller
 
 In your controller make an object:
 
@@ -53,7 +53,7 @@ $scope.videoObject = {
   };
 ```
 
-#View
+# View
 
 In your HTML template put in this code:
 
