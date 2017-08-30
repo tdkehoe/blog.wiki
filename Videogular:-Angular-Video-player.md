@@ -101,7 +101,7 @@ To make your video player responsive add this CSS to your style sheet:
 }
 ```
 
-#Advanced Stuff
+# Advanced Stuff
 
 Videogular has many advanced features and settings. You can customize the controls, set a poster, etc.
 
