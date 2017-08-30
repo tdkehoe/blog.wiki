@@ -1,5 +1,3 @@
-# Videogular: Angular Video player
-
 Angular doesn't include a video player. Videogular (http://www.videogular.com/) is an HTML5 (not Flash) video player module for Angular.
 
 ## Installation
