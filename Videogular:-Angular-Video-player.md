@@ -67,7 +67,7 @@ In your HTML template put in this code:
 
 Open up your browser and it should work!
 
-#CSS
+# CSS
 
 To make your video player responsive add this CSS to your style sheet:
 
