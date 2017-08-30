@@ -42,7 +42,7 @@ This will print:
 
 This is because _forEach_ always returns _undefined_.
 
-#forEach in a Function
+# forEach in a Function
 
     var myHerd = [true,  true,  true,  false,
         true,  true,  true,  true ,
@@ -67,7 +67,7 @@ Note that the two nested functions. The second (nested) function is needed to sp
 
 A new variable _cows_ is declared to run the function, then is used in the printout. This variable isn't necessary but somehow makes the code more reliable.
 
-##forEach Is a High Order Function
+## forEach Is a High Order Function
 
 Note that this example has two functions in addition to the _forEach_ method. The named function _countCows_ take one parameter, the array. The _forEach_ method is nested in the named function. Inside the _forEach_ method is an anonymous function. The anonymous function is almost always used with _forEach_. The anonymous function takes three parameters: _element value_, _element index_, and the _array_ being traversed. In this case we specify the _element value_ (cow), leave the index empty (forEach will supply an iterator), and the array is specified via dot notation. However the following function doesn't work:
 
@@ -80,7 +80,7 @@ Note that this example has two functions in addition to the _forEach_ method. Th
 
 _forEach_ must append an array via dot notation.
 
-##Iterating Two Arrays With One forEach Method
+## Iterating Two Arrays With One forEach Method
 This program inputs two arrays and outputs one object, with one array inserting the names and the second array inserting the values of the object.
 
     var array1 = [ "cat", "dog", "fish" ],
@@ -110,7 +110,7 @@ What doesn't work is _myObject.array1[index] = array2[index];_. This doesn't wor
 
 _myObject.ele = array2[index];_ also doesn't work. It returns _Object {ele: "trout"}_. Dot notation treats the name as a string, not as a variable name, i.e., functionally the same as _myObject["ele"] = array2[index]_. The forEach() method iterates through the array, inserting the values from array2. But duplicate names aren't allowed, so only one property remains in the object, with the final value.
 
-#every() and some()
+# every() and some()
 
 Two methods are related to forEach():
 
